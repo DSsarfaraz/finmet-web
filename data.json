@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-11-27T19:30:06.050Z",
+  "updated_at": "2026-11-30T14:43:34.404Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25607.2,
-      "change_pct": -0.82
+      "value": 26150.55,
+      "change_pct": 2.12
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83339.26,
-      "change_pct": -0.71
+      "value": 85021.02,
+      "change_pct": 2.02
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 82.98,
-      "change_pct": -0.84,
+      "value": 84.65,
+      "change_pct": 1.89,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109665,
-      "change_pct": 3.75,
+      "value": 108269,
+      "change_pct": 0.22,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3668.5,
-      "change_pct": 3.75,
+      "value": 3647.7,
+      "change_pct": 0.22,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22652.7,
-      "change_pct": 0.27
+      "price": 23037.7,
+      "change_pct": 1.7
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19481.3,
-      "change_pct": 0.56
+      "price": 19660.55,
+      "change_pct": 0.92
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63040.9,
-      "change_pct": -1.04
+      "price": 64787.15,
+      "change_pct": 2.77
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32758.1,
-      "change_pct": 1.71
+      "price": 33443.7,
+      "change_pct": 2.09
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28199.9,
-      "change_pct": -2.16
+      "price": 28741,
+      "change_pct": 1.92
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 49212.45,
-      "change_pct": -1.86
+      "price": 49632.1,
+      "change_pct": 0.85
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11878,
-      "change_pct": 2.59
+      "price": 11990.35,
+      "change_pct": 0.95
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 59898.89,
-      "change_pct": -0.98
+      "price": 59212.9,
+      "change_pct": -1.25
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1671.64,
-      "change_pct": -0.95
+      "price": 1644.33,
+      "change_pct": -0.62
     }
   ],
   "news": {
@@ -87,22 +87,10 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
-            "title": "Cracks in AI stocks weaken Wall Street’s once-reliable carry trade",
+            "title": "Tata Steel-Apollo deal tests power of minority investors",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-25/stocks-meltdown-spills-into-unlikely-market-sinking-carry-trade",
-            "published_at": "2026-11-26T09:46:34Z"
-          },
-          {
-            "title": "Adani Enterprises and Adani Power plan public bond sale to raise at least $220 million",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-26/adani-firms-plan-public-bond-sale-to-raise-at-least-220-million",
-            "published_at": "2026-11-26T05:15:35Z"
-          },
-          {
-            "title": "Huang boost fades quickly as AI fears sink TSMC, SK Hynix shares",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-25/jensen-huang-boost-fades-fast-as-taiwan-stocks-tumble-8",
-            "published_at": "2026-11-25T05:47:04Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-11-27/tata-steel-apollo-deal-tests-power-of-india-s-minority-investors",
+            "published_at": "2026-11-27T04:23:04Z"
           }
         ]
       },
@@ -131,22 +119,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "NSE receives RBI's approval to launch corporate bond index futures",
+            "title": "Foreign investors return to FAR bonds, invest ₹9,535 crore in November",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/nse-receives-rbi-s-approval-to-launch-corporate-bond-index-futures-126112601165_1.html",
-            "published_at": "2026-11-26T13:19:09Z"
+            "url": "https://www.business-standard.com/markets/news/foreign-investors-return-to-far-bonds-invest-9-535-crore-in-november-126112900514_1.html",
+            "published_at": "2026-11-29T12:19:35Z"
           },
           {
-            "title": "Govt meets 44% of FY27 Budget estimate for CPSE dividend collections",
+            "title": "SBI raises December RBI rate hike forecast to 50 bps from 25 bps earlier",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/govt-meets-44-of-fy27-budget-estimate-for-cpse-dividend-collections-126112601115_1.html",
-            "published_at": "2026-11-26T12:53:36Z"
+            "url": "https://www.business-standard.com/finance/news/sbi-raises-december-rbi-rate-hike-forecast-to-50-bps-from-25-bps-earlier-126112900501_1.html",
+            "published_at": "2026-11-29T12:01:05Z"
           },
           {
-            "title": "IndiGo up 22% in a month; Anand Rathi sees macro tailwinds aiding recovery",
+            "title": "Tata Sons board deadlock drags on as court defers key decisions to January",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/indigo-up-22-in-a-month-anand-rathi-sees-macro-tailwinds-aiding-recovery-126112600733_1.html",
-            "published_at": "2026-11-26T09:44:58Z"
+            "url": "https://www.business-standard.com/companies/news/tata-sons-board-deadlock-drags-on-as-court-defers-key-decisions-to-january-126112900360_1.html",
+            "published_at": "2026-11-29T09:49:36Z"
           }
         ]
       },
@@ -154,22 +142,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "The Reserve Bank of India has luck on its side—here's why",
+            "title": "Bank of India raises two MCLR rates from December 1: Will your loan EMI increase? What borrowers should know",
             "source": "Livemint",
-            "url": "https://www.livemint.com/opinion/online-views/the-reserve-bank-of-india-has-luck-on-its-side-heres-why-11795600426201.html",
-            "published_at": "2026-11-26T10:30:59Z"
+            "url": "https://www.livemint.com/money/bank-of-india-raises-two-mclr-rates-from-december-1-will-your-loan-emi-increase-what-borrowers-should-know-11795962398737.html",
+            "published_at": "2026-11-29T14:41:05Z"
           },
           {
-            "title": "Four credit bureaus, four different scores: Why?",
+            "title": "Discipline matters more than timing, say experts",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/credit-score-different-across-cibil-experian-equifax-crif-11795671734516.html",
-            "published_at": "2026-11-26T09:01:22Z"
+            "url": "https://www.livemint.com/money/personal-finance/discipline-matters-more-than-timing-say-experts-11795939379752.html",
+            "published_at": "2026-11-29T13:11:04Z"
           },
           {
-            "title": "The owner who was told to wait",
+            "title": "December 2026: 6 money changes to track, from credit card charges and digital KYC to RBI policy and pensions",
             "source": "Livemint",
-            "url": "https://www.livemint.com/opinion/online-views/tata-sons-tata-trusts-ownership-control-chandrasekaran-reappointment-11795670693778.html",
-            "published_at": "2026-11-26T08:04:11Z"
+            "url": "https://www.livemint.com/money/personal-finance/december-2026-6-money-changes-to-track-from-credit-card-charges-and-digital-kyc-to-rbi-policy-and-pensions-11795940785993.html",
+            "published_at": "2026-11-29T09:00:15Z"
           }
         ]
       }
@@ -178,32 +166,32 @@
       {
         "symbol": "NSE",
         "cap": "Large/Mid Cap",
-        "title": "NSE receives RBI's approval to launch corporate bond index futures",
-        "url": "https://www.business-standard.com/markets/news/nse-receives-rbi-s-approval-to-launch-corporate-bond-index-futures-126112601165_1.html"
+        "title": "Why NSE's Chauhan sees finance as the lifeblood of society",
+        "url": "https://www.livemint.com/money/personal-finance/why-nses-chauhan-sees-finance-as-the-lifeblood-of-society-11795943155467.html"
+      },
+      {
+        "symbol": "RBI",
+        "cap": "Large/Mid Cap",
+        "title": "Stock market outlook: RBI policy, GDP data, crude oil prices to drive Dalal Street this week",
+        "url": "https://timesofindia.indiatimes.com/business/india-business/stock-market-outlook-rbi-policy-gdp-data-crude-oil-prices-to-drive-dalal-street-this-week/articleshow/136264103.cms"
+      },
+      {
+        "symbol": "BSE",
+        "cap": "Large/Mid Cap",
+        "title": "BSE, Hindustan Zinc among 5 stocks with revenue growth of up to 170% in 1 year. Check details",
+        "url": "https://m.economictimes.com/markets/stocks/news/bse-hindustan-zinc-among-5-stocks-with-revenue-growth-of-up-to-170-in-1-year-check-details/revenue-growth/slideshow/136262632.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "IT stocks surge 3.6% as Nifty edges up; rupee slips to 92.44",
-        "url": "https://www.thehindubusinessline.com/markets/it-stocks-surge-36-as-nifty-edges-up-rupee-slips-to-9244/article71746454.ece"
+        "title": "Options show scepticism in world’s best stock market this month",
+        "url": "https://m.economictimes.com/markets/stocks/news/options-show-scepticism-in-worlds-best-stock-market-this-month/articleshow/136262387.cms"
       },
       {
-        "symbol": "NSE",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "NSE among 6 stocks hitting 52-week highs; stock rallies up to 35% in a month",
-        "url": "https://m.economictimes.com/markets/stocks/news/nse-among-6-stocks-hitting-52-week-highs-stock-rallies-up-to-35-in-a-month/new-highs/slideshow/136192775.cms"
-      },
-      {
-        "symbol": "NSE",
-        "cap": "Large/Mid Cap",
-        "title": "NSE overtakes Deutsche Boerse, LSE to become world’s third-largest listed exchange at $64.1 billion",
-        "url": "https://www.thehindubusinessline.com/markets/nse-overtakes-deutsche-boerse-lse-to-become-worlds-third-largest-listed-exchange-at-641-billion/article71746352.ece"
-      },
-      {
-        "symbol": "FDA",
-        "cap": "Large/Mid Cap",
-        "title": "Zydus faces fresh US FDA hurdle for saroglitazar; two plants receive inspection reports - CNBC TV18",
-        "url": "https://www.cnbctv18.com/business/companies/zydus-faces-fresh-us-fda-hurdle-for-saroglitazar-two-plants-receive-inspection-reports-20042170.htm"
+        "title": "Mega IPOs sell smaller equity stakes as Jio floats just 2.9% to public",
+        "url": "https://www.business-standard.com/markets/ipo/markets-ipo-mega-ipos-smaller-equity-floats-jio-nse-sbi-funds-public-shareholding-126112900250_1.html"
       }
     ]
   }
