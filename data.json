@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-11-30T23:27:06.120Z",
+  "updated_at": "2026-12-01T22:04:51.546Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 26150.55,
-      "change_pct": 1.03
+      "value": 25893.25,
+      "change_pct": 1.12
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 85021.02,
-      "change_pct": 0.82
+      "value": 84483.08,
+      "change_pct": 1.37
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 82.39,
-      "change_pct": -0.83,
+      "value": 86.35,
+      "change_pct": 4.79,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108466,
-      "change_pct": 0.44,
+      "value": 107939,
+      "change_pct": -0.98,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3655.5,
-      "change_pct": 0.44,
+      "value": 3629.9,
+      "change_pct": -0.98,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 23037.7,
-      "change_pct": 1.71
+      "price": 22945.15,
+      "change_pct": 1.29
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19660.55,
-      "change_pct": 0.92
+      "price": 19816.05,
+      "change_pct": 0.79
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 64787.15,
-      "change_pct": 1.97
+      "price": 64168.05,
+      "change_pct": 1.79
     },
     {
       "symbol": "NIFTY IT",
-      "price": 33443.7,
-      "change_pct": 0.17
+      "price": 33293.75,
+      "change_pct": 1.64
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28741,
-      "change_pct": 0.41
-    },
-    {
-      "symbol": "NIFTY FMCG",
-      "price": 49632.1,
+      "price": 28178.1,
       "change_pct": -0.08
     },
     {
+      "symbol": "NIFTY FMCG",
+      "price": 49628.3,
+      "change_pct": 0.85
+    },
+    {
       "symbol": "NIFTY METAL",
-      "price": 11990.35,
-      "change_pct": 2.36
+      "price": 11915.35,
+      "change_pct": 0.31
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 59475.78,
-      "change_pct": -0.81
+      "price": 60241.63,
+      "change_pct": 1.19
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1662.23,
-      "change_pct": 0.46
+      "price": 1676.58,
+      "change_pct": 0.81
     }
   ],
   "news": {
@@ -91,6 +91,18 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-11-27/tata-steel-apollo-deal-tests-power-of-india-s-minority-investors",
             "published_at": "2026-11-27T04:23:04Z"
+          },
+          {
+            "title": "Cracks in AI stocks weaken Wall Street’s once-reliable carry trade",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-11-25/stocks-meltdown-spills-into-unlikely-market-sinking-carry-trade",
+            "published_at": "2026-11-26T09:46:34Z"
+          },
+          {
+            "title": "Adani Enterprises and Adani Power plan public bond sale to raise at least $220 million",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-11-26/adani-firms-plan-public-bond-sale-to-raise-at-least-220-million",
+            "published_at": "2026-11-26T05:15:35Z"
           }
         ]
       },
@@ -119,22 +131,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Foreign investors return to FAR bonds, invest ₹9,535 crore in November",
+            "title": "Digital payments reached 99.8% of total volumes by H1CY26: Report",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/foreign-investors-return-to-far-bonds-invest-9-535-crore-in-november-126112900514_1.html",
-            "published_at": "2026-11-29T12:19:35Z"
+            "url": "https://www.business-standard.com/economy/news/digital-payments-reached-99-8-of-total-volumes-by-h1cy26-report-126113001525_1.html",
+            "published_at": "2026-11-30T18:24:04Z"
           },
           {
-            "title": "SBI raises December RBI rate hike forecast to 50 bps from 25 bps earlier",
+            "title": "Healthcare sector seeks cheaper loans for expansion, execs meet RBI guv",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/sbi-raises-december-rbi-rate-hike-forecast-to-50-bps-from-25-bps-earlier-126112900501_1.html",
-            "published_at": "2026-11-29T12:01:05Z"
+            "url": "https://www.business-standard.com/budget/news/healthcare-sector-seeks-cheaper-loans-for-expansion-execs-meet-rbi-guv-126113001494_1.html",
+            "published_at": "2026-11-30T17:38:41Z"
           },
           {
-            "title": "Tata Sons board deadlock drags on as court defers key decisions to January",
+            "title": "Markets roar back in November; Nifty reclaims 26K after 11 months",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/companies/news/tata-sons-board-deadlock-drags-on-as-court-defers-key-decisions-to-january-126112900360_1.html",
-            "published_at": "2026-11-29T09:49:36Z"
+            "url": "https://www.business-standard.com/markets/news/markets-roar-back-in-november-nifty-reclaims-26k-after-11-months-126113001298_1.html",
+            "published_at": "2026-11-30T17:30:57Z"
           }
         ]
       },
@@ -142,56 +154,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Bank of India raises two MCLR rates from December 1: Will your loan EMI increase? What borrowers should know",
+            "title": "Anthropic delays the training of its latest AI model over safety concerns",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/bank-of-india-raises-two-mclr-rates-from-december-1-will-your-loan-emi-increase-what-borrowers-should-know-11795962398737.html",
-            "published_at": "2026-11-29T14:41:05Z"
+            "url": "https://www.livemint.com/companies/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns-11796076283379.html",
+            "published_at": "2026-11-30T22:04:42Z"
           },
           {
-            "title": "Discipline matters more than timing, say experts",
+            "title": "SGB premature redemption December 2026: Gold bond exit dates and application deadlines",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/discipline-matters-more-than-timing-say-experts-11795939379752.html",
-            "published_at": "2026-11-29T13:11:04Z"
+            "url": "https://www.livemint.com/money/personal-finance/sgb-premature-redemption-december-2026-gold-bond-exit-dates-and-application-deadlines-11796061114008.html",
+            "published_at": "2026-11-30T18:14:08Z"
           },
           {
-            "title": "December 2026: 6 money changes to track, from credit card charges and digital KYC to RBI policy and pensions",
+            "title": "Multi-asset mutual funds: Why equity exposure swings from 28% to 72% across top schemes",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/december-2026-6-money-changes-to-track-from-credit-card-charges-and-digital-kyc-to-rbi-policy-and-pensions-11795940785993.html",
-            "published_at": "2026-11-29T09:00:15Z"
+            "url": "https://www.livemint.com/money/personal-finance/multiasset-mutual-funds-why-equity-exposure-swings-from-28-to-72-across-top-schemes-11796051594982.html",
+            "published_at": "2026-11-30T15:54:32Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NSE",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Why NSE's Chauhan sees finance as the lifeblood of society",
-        "url": "https://www.livemint.com/money/personal-finance/why-nses-chauhan-sees-finance-as-the-lifeblood-of-society-11795943155467.html"
-      },
-      {
-        "symbol": "RBI",
-        "cap": "Large/Mid Cap",
-        "title": "Stock market outlook: RBI policy, GDP data, crude oil prices to drive Dalal Street this week",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/stock-market-outlook-rbi-policy-gdp-data-crude-oil-prices-to-drive-dalal-street-this-week/articleshow/136264103.cms"
-      },
-      {
-        "symbol": "BSE",
-        "cap": "Large/Mid Cap",
-        "title": "BSE, Hindustan Zinc among 5 stocks with revenue growth of up to 170% in 1 year. Check details",
-        "url": "https://m.economictimes.com/markets/stocks/news/bse-hindustan-zinc-among-5-stocks-with-revenue-growth-of-up-to-170-in-1-year-check-details/revenue-growth/slideshow/136262632.cms"
+        "title": "Integris Medtech pricesIPO at ₹450-473/share; Mafatlal sees 5.3% premium",
+        "url": "https://www.business-standard.com/markets/ipo/integris-medtech-pricesipo-at-450-473-share-mafatlal-sees-5-3-premium-126113001493_1.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Options show scepticism in world’s best stock market this month",
-        "url": "https://m.economictimes.com/markets/stocks/news/options-show-scepticism-in-worlds-best-stock-market-this-month/articleshow/136262387.cms"
+        "title": "Markets roar back in November; Nifty reclaims 26K after 11 months",
+        "url": "https://www.business-standard.com/markets/news/markets-roar-back-in-november-nifty-reclaims-26k-after-11-months-126113001298_1.html"
+      },
+      {
+        "symbol": "ITC",
+        "cap": "Large/Mid Cap",
+        "title": "British American Tobacco exits ITC Hotels, offloads 6.3% stake for Rs 2,340 crore",
+        "url": "https://m.economictimes.com/markets/stocks/news/british-american-tobacco-exits-itc-hotels-offloads-6-3-stake-for-rs-2340-crore/articleshow/136302560.cms"
+      },
+      {
+        "symbol": "BAT",
+        "cap": "Large/Mid Cap",
+        "title": "BAT exits ITC Hotels with ₹2,367 crore through pre-market block deal",
+        "url": "https://www.business-standard.com/companies/news/bat-exits-itc-hotels-with-2-367-crore-through-pre-market-block-deal-126113001343_1.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Mega IPOs sell smaller equity stakes as Jio floats just 2.9% to public",
-        "url": "https://www.business-standard.com/markets/ipo/markets-ipo-mega-ipos-smaller-equity-floats-jio-nse-sbi-funds-public-shareholding-126112900250_1.html"
+        "title": "Ultratopcolux sells Urban Company shares worth Rs 122 crore",
+        "url": "https://m.economictimes.com/markets/stocks/news/ultratopcolux-sells-urban-company-shares-worth-rs-122-crore/articleshow/136300576.cms"
       }
     ]
   }
