@@ -5,102 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sign In — Finmet</title>
 <link rel="icon" type="image/png" href="finmet_logo.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  body{
-    background:#000; color:#e4e4e7;
-    font-family:'Plus Jakarta Sans', sans-serif;
-    min-height:100vh;
-    display:flex; align-items:center; justify-content:center;
-    padding:20px;
-  }
-  .card{
-    width:100%; max-width:380px;
-    background:#0a0a0a;
-    border:1px solid rgba(16,185,129,0.35);
-    border-radius:20px;
-    padding:36px 30px;
-    text-align:center;
-    box-shadow:0 0 40px rgba(16,185,129,0.08);
-  }
-  .card img{ height:56px; margin-bottom:18px; }
-  .card h1{ font-size:21px; font-weight:800; margin:0 0 8px; color:#fff; }
-  .card p{ color:#a1a1aa; font-size:13.5px; margin:0 0 28px; }
-
-  .g-btn{
-    display:flex; align-items:center; justify-content:center; gap:10px;
-    width:100%; padding:13px;
-    background:#fff; color:#1f2937;
-    border:none; border-radius:10px;
-    font-family:'Plus Jakarta Sans', sans-serif;
-    font-size:14.5px; font-weight:700;
-    cursor:pointer;
-  }
-  .g-btn:hover{ background:#f3f4f6; }
-  .g-btn img{ height:19px; width:19px; margin:0; }
-
-  .status{ margin-top:18px; font-size:13px; color:#71717a; min-height:18px; }
-  .status.error{ color:#fb7185; }
-  .status.success{ color:#34d399; }
-
-  .signed-in-box{ display:none; }
-  .avatar{ width:64px; height:64px; border-radius:50%; margin-bottom:14px; border:2px solid rgba(16,185,129,0.5); }
-  .cta{
-    display:inline-flex; align-items:center; gap:8px;
-    margin-top:20px; padding:11px 22px;
-    background:linear-gradient(90deg,#10b981,#84cc16);
-    color:#000; font-weight:800; font-size:13.5px;
-    border-radius:10px; text-decoration:none;
-  }
-  .signout{
-    display:block; margin-top:14px; font-size:12.5px; color:#71717a;
-    background:none; border:none; cursor:pointer; text-decoration:underline;
-    font-family:'Plus Jakarta Sans', sans-serif;
-  }
-  .back{ display:block; margin-top:22px; font-size:12.5px; color:#52525b; text-decoration:none; }
-  .back:hover{ color:#a1a1aa; }
+  body{background:#000;color:#e4e4e7;font-family:'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  .tick{background:#050505;border-bottom:1px solid rgba(16,185,129,.25);overflow:hidden;white-space:nowrap;font-size:12px}
+  #home-ticker{display:inline-flex;padding:7px 0;animation:tk 50s linear infinite}#home-ticker:hover{animation-play-state:paused}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  .tc{display:inline-flex;gap:8px;align-items:center;padding:0 18px;border-right:1px solid #27272a}.tc .l{color:#71717a;font-weight:700;text-transform:uppercase}.tc .v{color:#fff;font-weight:800}.tc .u{color:#52525b}.up{color:#34d399;font-weight:800}.down{color:#fb7185;font-weight:800}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:100%;max-width:400px;background:#0a0a0a;border:1px solid rgba(16,185,129,.35);border-radius:20px;padding:34px 30px;text-align:center;box-shadow:0 0 40px rgba(16,185,129,.08)}
+  .logo{height:64px;width:auto;margin-bottom:18px;border-radius:10px}
+  .card h1{font-size:21px;font-weight:800;margin:0 0 8px;color:#fff}
+  .card p{color:#a1a1aa;font-size:13.5px;margin:0 0 26px}
+  .g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;background:#fff;color:#1f2937;border:none;border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+  .g-btn:hover{background:#f3f4f6}.g-btn:disabled{opacity:.6;cursor:wait}
+  .g-btn svg{flex:none}
+  .status{margin-top:18px;font-size:13px;color:#a1a1aa;min-height:18px;line-height:1.5;text-align:left}
+  .status.error{color:#fb7185}.status.success{color:#34d399}.status.warn{color:#fbbf24}
+  .status code{background:#18181b;padding:1px 6px;border-radius:5px;color:#e4e4e7;font-size:12px}
+  .signed-in-box{display:none}
+  .avatar{width:64px;height:64px;border-radius:50%;margin-bottom:14px;border:2px solid rgba(16,185,129,.5);object-fit:cover}
+  .cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px 22px;background:linear-gradient(90deg,#10b981,#84cc16);color:#000;font-weight:800;font-size:13.5px;border-radius:10px;text-decoration:none}
+  .cta.alt{background:#18181b;color:#34d399;border:1px solid rgba(16,185,129,.4)}
+  .lnk{display:block;margin-top:12px;font-size:12.5px;color:#a1a1aa;text-decoration:underline}
+  .signout{display:block;margin:14px auto 0;font-size:12.5px;color:#71717a;background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .back{display:block;margin-top:22px;font-size:12.5px;color:#71717a;text-decoration:none}.back:hover{color:#a1a1aa}
 </style>
 </head>
 <body>
   <!-- Live Market Ticker -->
-  <div class="bg-zinc-950 border-b border-emerald-900/60 overflow-hidden whitespace-nowrap">
-    <div id="home-ticker" class="inline-flex py-2" style="animation: home-ticker-scroll 45s linear infinite;"></div>
-  </div>
-  <style>
-    @keyframes home-ticker-scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
-    #home-ticker:hover { animation-play-state: paused; }
-  </style>
+  <div class="tick"><div id="home-ticker"></div></div>
 
-
+<main>
 <div class="card">
-  <img src="finmet_logo.png" alt="Finmet" onerror="this.style.display='none'">
+  <img class="logo" src="finmet_logo.png" alt="Finmet" onerror="this.style.display='none'">
 
   <div id="signed-out-box">
     <h1>Sign in to Finmet</h1>
-    <p>Save your Portfolio X-Ray comparisons and pick up where you left off.</p>
-    <button class="g-btn" onclick="signInWithGoogle()">
-      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+    <p>Save your Portfolio X-Ray comparisons, join the Finmet Learner course and pick up where you left off.</p>
+    <button class="g-btn" id="gbtn" onclick="signInWithGoogle()">
+      <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Continue with Google
     </button>
-    <div id="status" class="status"></div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
   </div>
 
   <div id="signed-in-box" class="signed-in-box">
-    <img id="avatar" class="avatar" src="" alt="">
+    <img id="avatar" class="avatar" src="" alt="" referrerpolicy="no-referrer">
     <h1 id="welcome-name">Welcome!</h1>
     <p id="welcome-email"></p>
-    <a href="overlap.html" class="cta"><i class="fa-solid fa-wand-magic-sparkles"></i> Go to Portfolio X-Ray</a>
-    <a href="profile.html" style="display:block; margin-top:12px; font-size:12.5px; color:#a1a1aa; text-decoration:underline;">Go to My Profile</a>
-    <a href="history.html" style="display:block; margin-top:8px; font-size:12.5px; color:#a1a1aa; text-decoration:underline;">View My Reports</a>
+    <a href="finmet_learner.html" class="cta"><i class="fa-solid fa-graduation-cap"></i> Go to Finmet Learner (8-module course)</a>
+    <a href="overlap.html" class="cta alt"><i class="fa-solid fa-wand-magic-sparkles"></i> Go to Portfolio X-Ray</a>
+    <a href="profile.html" class="lnk">Go to My Profile</a>
+    <a href="history.html" class="lnk" style="margin-top:8px">View My Reports</a>
+    <div id="status2" class="status warn" style="text-align:center"></div>
     <button class="signout" onclick="signOutUser()">Sign out</button>
   </div>
 
   <a href="index.html" class="back">← Back to Finmet</a>
 </div>
+</main>
 
 <!-- Firebase SDK (compat, works without a build step) -->
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
@@ -116,79 +83,119 @@
     appId: "1:864658917637:web:c36f586cdc193d3d628f6c",
     measurementId: "G-7HWJGXWLHF"
   };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
+  const $ = id => document.getElementById(id);
+  const host = location.hostname || '(this page)';
+  // where to go after sign-in, e.g. login.html?next=finmet_learner.html (same-site pages only)
+  const nextParam = new URLSearchParams(location.search).get('next');
+  const NEXT = nextParam && /^[\w\-./]+\.html?$/.test(nextParam) && !nextParam.startsWith('//') ? nextParam : null;
 
-  function setStatus(msg, type){
-    const el = document.getElementById('status');
-    el.textContent = msg;
-    el.className = 'status' + (type ? ' ' + type : '');
+  function setStatus(html, type){ const el = $('status'); el.innerHTML = html; el.className = 'status' + (type ? ' ' + type : ''); }
+  function busy(on){ const b = $('gbtn'); if (b) b.disabled = on; }
+
+  // Turn Firebase error codes into messages that say exactly what to fix
+  function explain(err){
+    const c = (err && err.code) || '';
+    switch (c){
+      case 'auth/unauthorized-domain':
+        return `This website address (<code>${host}</code>) is not authorised for Google sign-in. In Firebase Console open <b>Authentication → Settings → Authorised domains</b> and add <code>${host}</code> (add both <code>finmet.org</code> and <code>www.finmet.org</code>, plus your Vercel/Netlify domain if you use one).`;
+      case 'auth/operation-not-allowed':
+        return 'Google sign-in is switched off for this project. In Firebase Console open <b>Authentication → Sign-in method</b> and enable <b>Google</b>.';
+      case 'auth/popup-closed-by-user':
+      case 'auth/cancelled-popup-request':
+        return 'The sign-in window was closed before finishing. Tap the button to try again.';
+      case 'auth/network-request-failed':
+        return 'Network problem while contacting Google. Check your internet connection (or ad-blocker/VPN) and try again.';
+      case 'auth/invalid-api-key':
+      case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
+        return 'The Firebase API key is not valid for this project. Check <code>apiKey</code> in the Firebase config.';
+      case 'auth/web-storage-unsupported':
+      case 'auth/internal-error':
+        return 'This browser is blocking storage or pop-ups that sign-in needs. Open the page in Chrome or Safari (not inside an app\'s built-in browser) and allow cookies.';
+      case 'auth/too-many-requests':
+        return 'Too many attempts. Please wait a few minutes and try again.';
+      default:
+        return (err && err.message ? err.message : 'Sign-in failed. Please try again.') + (c ? ` <code>${c}</code>` : '');
+    }
+  }
+
+  if (location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', () => setStatus('You opened this file directly from your computer. Google sign-in only works from a web address. Run your site locally (for example <code>npm run dev</code> → <code>http://localhost:…</code>) or open the deployed site.', 'warn'));
+  }
+  if (typeof firebase === 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => { setStatus('The sign-in service (Firebase) could not load. Check your internet connection or turn off the ad-blocker, then reload.', 'error'); busy(true); });
+  }
+
+  let auth, db;
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    // Finish a redirect-style sign-in, if one was started
+    auth.getRedirectResult().then(r => { if (r && r.user) return saveUserToFirestore(r.user); }).catch(err => { console.error(err); setStatus(explain(err), 'error'); });
   }
 
   function signInWithGoogle(){
+    if (!auth) return;
+    busy(true);
     setStatus('Opening Google sign-in…');
     const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
     auth.signInWithPopup(provider)
       .then(result => saveUserToFirestore(result.user))
       .catch(err => {
         console.error(err);
-        setStatus(err.message || 'Sign-in failed. Please try again.', 'error');
+        if (err && err.code === 'auth/popup-blocked') {
+          setStatus('Your browser blocked the pop-up. Redirecting to Google instead…');
+          return auth.signInWithRedirect(provider).catch(e => { setStatus(explain(e), 'error'); busy(false); });
+        }
+        setStatus(explain(err), 'error');
+        busy(false);
       });
   }
 
+  // Saving to Firestore must never block or hide a successful sign-in
   function saveUserToFirestore(user){
+    const data = { uid: user.uid, name: user.displayName || '', email: user.email || '', photoURL: user.photoURL || '', lastLogin: firebase.firestore.FieldValue.serverTimestamp() };
+    let mob = '';
+    try { mob = localStorage.getItem('finmet_mobile:' + user.uid) || ''; } catch (e) {}
+    if (mob) data.mobile = '+91' + mob;
     const ref = db.collection('signups').doc(user.uid);
-    return ref.set({
-      uid: user.uid,
-      name: user.displayName || '',
-      email: user.email || '',
-      photoURL: user.photoURL || '',
-      lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    }, { merge: true })
-    .then(() => setStatus('Signed in!', 'success'))
-    .catch(err => {
-      console.error('Firestore save failed:', err);
-      setStatus('Signed in, but saving your profile failed. Try refreshing.', 'error');
-    });
+    return ref.get().then(s => { if (!s.exists) data.createdAt = firebase.firestore.FieldValue.serverTimestamp(); return ref.set(data, { merge: true }); })
+      .then(() => setStatus('Signed in!', 'success'))
+      .catch(err => {
+        console.error('Firestore save failed:', err);
+        const el = $('status2');
+        if (el) el.innerHTML = err && err.code === 'permission-denied'
+          ? 'Signed in. (Profile not saved: update the Firestore rules to allow signed-in users to write <code>signups/{uid}</code>.)'
+          : 'Signed in, but saving your profile failed. It will retry next time.';
+      });
   }
 
-  function signOutUser(){
-    auth.signOut();
-  }
+  function signOutUser(){ if (auth) auth.signOut(); }
 
   function showSignedIn(user){
-    document.getElementById('signed-out-box').style.display = 'none';
-    document.getElementById('signed-in-box').style.display = 'block';
-    document.getElementById('avatar').src = user.photoURL || '';
-    document.getElementById('welcome-name').textContent = 'Hi, ' + (user.displayName ? user.displayName.split(' ')[0] : 'there') + '!';
-    document.getElementById('welcome-email').textContent = user.email || '';
+    $('signed-out-box').style.display = 'none';
+    $('signed-in-box').style.display = 'block';
+    $('avatar').src = user.photoURL || '';
+    $('avatar').style.display = user.photoURL ? 'inline-block' : 'none';
+    $('welcome-name').textContent = 'Hi, ' + (user.displayName ? user.displayName.split(' ')[0] : 'there') + '!';
+    $('welcome-email').textContent = user.email || '';
+    if (NEXT) location.replace(NEXT);
   }
   function showSignedOut(){
-    document.getElementById('signed-out-box').style.display = 'block';
-    document.getElementById('signed-in-box').style.display = 'none';
+    $('signed-out-box').style.display = 'block';
+    $('signed-in-box').style.display = 'none';
+    busy(false);
   }
-
-  auth.onAuthStateChanged(user => {
-    if (user) showSignedIn(user);
-    else showSignedOut();
-  });
+  if (auth) auth.onAuthStateChanged(user => { if (user) showSignedIn(user); else showSignedOut(); });
 </script>
 <script>
   // --- Site-wide Live Market Ticker (Nifty, Sensex, Crude, Gold, Broad/Sector Indices, BTC, ETH) ---
   const HOME_TICKER_FALLBACK = {"updated_at":"2026-09-15T10:00:00Z","indices":{"nifty":{"label":"NIFTY 50","value":23118.6,"change_pct":-1.19},"sensex":{"label":"SENSEX","value":74003.82,"change_pct":-1.04},"crude":{"label":"CRUDE (WTI)","value":103.5,"change_pct":1.3,"unit":"USD/bbl"},"gold_inr":{"label":"GOLD (India, 24K/10g, Delhi)","value":154240,"change_pct":-0.32,"unit":"INR/10g"},"gold_usd":{"label":"GOLD (USD)","value":4284.48,"change_pct":-1.25,"unit":"USD/oz"}},"broad_indices":[{"symbol":"NIFTY MIDCAP 150","price":21845.3,"change_pct":-0.85},{"symbol":"NIFTY SMALLCAP 100","price":19906.3,"change_pct":-1.1}],"sector_indices":[{"symbol":"NIFTY BANK","price":55794.75,"change_pct":-1.43},{"symbol":"NIFTY IT","price":28921.5,"change_pct":0.11},{"symbol":"NIFTY AUTO","price":27304.5,"change_pct":-0.86},{"symbol":"NIFTY FMCG","price":45053.75,"change_pct":-0.29},{"symbol":"NIFTY METAL","price":12999.05,"change_pct":-2.3}],"crypto":[{"symbol":"BITCOIN","price":62150.3,"change_pct":1.25},{"symbol":"ETHEREUM","price":2410.8,"change_pct":0.95}]};
-
   function tFmtPct(p){ return (p>0?'+':'') + p.toFixed(2) + '%'; }
   function tChip(label, value, pct, unit){
-    const cls = pct>=0 ? 'text-emerald-400' : 'text-rose-400';
-    const arrow = pct>=0 ? '▲' : '▼';
-    return `<span class="inline-flex items-center gap-2 px-5 border-r border-zinc-800 last:border-r-0 text-xs">
-      <span class="text-zinc-500 font-bold uppercase">${label}</span>
-      <span class="text-white font-black">${Number(value).toLocaleString('en-IN',{maximumFractionDigits:2})}</span>
-      ${unit ? `<span class="text-zinc-600">${unit}</span>` : ''}
-      <span class="${cls} font-black">${arrow} ${tFmtPct(pct)}</span>
-    </span>`;
+    const up = pct>=0;
+    return `<span class="tc"><span class="l">${label}</span><span class="v">${Number(value).toLocaleString('en-IN',{maximumFractionDigits:2})}</span>${unit?`<span class="u">${unit}</span>`:''}<span class="${up?'up':'down'}">${up?'▲':'▼'} ${tFmtPct(pct)}</span></span>`;
   }
   function renderHomeTicker(data){
     const items = [];
@@ -205,13 +212,10 @@
       const res = await fetch('data.json', {cache:'no-store'});
       if(!res.ok) throw new Error('no data.json');
       renderHomeTicker(await res.json());
-    }catch(e){
-      renderHomeTicker(HOME_TICKER_FALLBACK);
-    }
+    }catch(e){ renderHomeTicker(HOME_TICKER_FALLBACK); }
   }
   loadHomeTicker();
   setInterval(loadHomeTicker, 30*60*1000);
 </script>
-
 </body>
 </html>

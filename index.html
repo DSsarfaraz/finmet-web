@@ -1,1068 +1,240 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Finmet - Simplifying Finance</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="finmet_logo.png" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              900: '#022c22',
-              950: '#011711'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-    
-    .glass-nav {
-      background: rgba(5, 5, 5, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-    .glass-card {
-      background: rgba(16, 16, 18, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-    .glow-effect {
-      box-shadow: 0 0 40px -5px rgba(16, 185, 129, 0.45);
-    }
-    .glow-effect-strong {
-      box-shadow: 0 0 45px 3px rgba(52, 211, 153, 0.6);
-    }
-    .glow-text {
-      text-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
-    }
-    
-    /* Custom tooltip arrow */
-    .tooltip-arrow::after {
-      content: '';
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border-width: 7px;
-      border-style: solid;
-      border-color: transparent transparent rgba(9, 9, 11, 1) transparent;
-    }
-  </style>
-  <!-- Firebase (for Sign In state) -->
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Finmet - Simplifying Finance</title>
+<meta name="description" content="Finmet: a free 8-module investing course with certificate, Portfolio X-Ray, daily market news and sector reports for Indian investors.">
+<link rel="icon" type="image/png" href="finmet_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<style>
+:root,html.dark{--bg:#000;--fg:#E4E4E7;--head:#fff;--mut:#A1A1AA;--surface:#0C0C0E;--surface2:#16161A;--line:rgba(255,255,255,.08);--lineb:rgba(255,255,255,.16);--em:#10B981;--acc:#34D399;--btn:#10B981;--btnt:#00110A;--hl:#34D399;--nav:rgba(0,0,0,.85);--tick:#050505;--up:#34D399;--down:#FB7185;color-scheme:dark}
+html.light-theme{--bg:#fff;--fg:#334155;--head:#0B1D3A;--mut:#64748B;--surface:#F8FAFC;--surface2:#F1F5F9;--line:#E5EAF2;--lineb:#CBD5E1;--em:#0F9F6E;--acc:#0B1D3A;--btn:#0B1D3A;--btnt:#fff;--hl:#D93025;--nav:rgba(255,255,255,.88);--tick:#F8FAFC;--up:#0F9D58;--down:#D93025;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hide{display:none!important}
+.tick{background:var(--tick);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:12px}
+#home-ticker{display:inline-flex;padding:7px 0;animation:tk 60s linear infinite}#home-ticker:hover{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tchip{display:inline-flex;gap:8px;align-items:center;padding:0 18px;border-right:1px solid var(--line)}.tchip .l{color:var(--mut);font-weight:600;text-transform:uppercase}.tchip .v{color:var(--head);font-weight:700}.tchip .u{color:var(--mut)}.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+header.nav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .in{height:64px;display:flex;align-items:center;gap:8px}
+.brand img{height:36px;width:auto;display:block;border-radius:7px}
+.menu{display:none;align-items:center;gap:2px;margin-left:18px;font-size:14px;font-weight:600}
+@media(min-width:820px){.menu{display:flex}}
+.ml{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;color:var(--mut);transition:.15s}.ml:hover{color:var(--head);background:var(--surface)}
+.dot{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:99px}
+.d-live{color:var(--down);background:color-mix(in srgb,var(--down) 14%,transparent)}.d-new{color:var(--em);background:color-mix(in srgb,var(--em) 14%,transparent)}
+.sp{flex:1}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:99px;border:1px solid transparent;background:var(--btn);color:var(--btnt);font-weight:700;font-size:15px;transition:transform .15s,opacity .2s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--head);border-color:var(--lineb)}.btn.sec:hover{background:var(--surface);opacity:1}
+.btn.sm{padding:9px 18px;font-size:14px}
+.ib{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;background:none;border:0;color:var(--mut)}.ib:hover{background:var(--surface);color:var(--head)}
+.who{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--head)}.who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+#mm{border-top:1px solid var(--line);padding:10px 0 16px;display:grid;gap:2px}
+#mm a{display:flex;justify-content:space-between;align-items:center;padding:14px 8px;border-radius:10px;font-weight:600;font-size:15px}#mm a:hover{background:var(--surface)}
+@media(min-width:820px){#mm,#burger{display:none!important}}
+.hero{text-align:center;padding:84px 0 60px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4.6vw,48px);font-weight:700;min-height:4.4em;margin:0 0 22px}@media(min-width:760px){.hero h1{min-height:3.3em}}
+#typing{color:var(--hl)}.caret{color:var(--em);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.hero p{color:var(--mut);font-size:17px;margin:0 auto 32px;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+section.blk{padding:28px 0}
+.course{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:40px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.course .tx{flex:1 1 380px;min-width:0}
+.course h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 14px}
+.meta{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--em)}.meta i{font-size:13px}
+.fn{font-size:12px;color:var(--mut);margin:12px 0 0}
+.course .act{flex:none;display:grid;gap:10px;justify-items:start}
+.tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tool{display:block;padding:26px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:.18s}
+.tool:hover{border-color:var(--lineb);transform:translateY(-2px)}
+.tool .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:16px;margin-bottom:18px;background:var(--surface2);color:var(--em)}
+.tool h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:10px}.tool p{margin:0;font-size:14px;color:var(--mut)}
+.quote{text-align:center;padding:44px 0 20px;max-width:720px;margin:0 auto}
+.quote p{font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--head);margin:0 0 14px;line-height:1.4;min-height:2.9em}
+.quote .by{font-size:13px;color:var(--mut)}.quote .by b{color:var(--head);font-weight:600}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:18px}.dots button{width:6px;height:6px;border-radius:99px;border:0;background:var(--lineb);padding:0;transition:.25s}.dots button.on{width:20px;background:var(--head)}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.md{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--lineb);border-radius:24px;padding:32px;position:relative;box-shadow:0 30px 80px -30px #000}
+.md.wide{max-width:720px}.x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:18px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--surface2);color:var(--head);text-align:left;padding:12px;font-size:12px;text-transform:uppercase}td{padding:12px;border-top:1px solid var(--line)}.tw{overflow-x:auto}
+.lock{width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:20px;color:var(--em);margin-bottom:16px}
+.md h3{font-size:21px;margin-bottom:8px}.md p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.note{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13px;margin-bottom:16px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--head)}
+.gbtn{width:100%;background:#fff;color:#1f2937;border:1px solid #CBD5E1}.gbtn:hover{background:#F8FAFC;opacity:1}
+.fi{width:100%;background:var(--bg);color:var(--head);border:1px solid var(--lineb);border-radius:12px;padding:12px;font:inherit;font-size:15px}
+.fi:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.err{color:var(--down);font-size:13px;min-height:20px;margin:6px 0}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .2s}.fab:hover{transform:scale(1.07)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 34px;color:var(--mut);font-size:13px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:20px;font-weight:600}footer a:hover,footer button:hover{color:var(--head)}footer button{background:none;border:0;padding:0;color:inherit;font-weight:600}
+@media(max-width:560px){.course{padding:28px 22px}.hero{padding:56px 0 44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-black text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+<body>
+<div class="tick" aria-label="Live market ticker"><div id="home-ticker"></div></div>
+<a class="fab" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" aria-label="Join the Finmet WhatsApp community"><i class="fa-brands fa-whatsapp"></i></a>
 
-  <!-- Live Market Ticker -->
-  <div class="bg-zinc-950 border-b border-emerald-900/60 overflow-hidden whitespace-nowrap">
-    <div id="home-ticker" class="inline-flex py-2" style="animation: home-ticker-scroll 45s linear infinite;"></div>
+<header class="nav">
+  <div class="wrap in">
+    <a class="brand" href="https://www.finmet.org" aria-label="Finmet home"><img src="finmet_logo.png" alt="Finmet" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Finmet',style:'font-size:22px;color:var(--head)'}))"></a>
+    <nav class="menu" aria-label="Main">
+      <a class="ml" href="overlap.html">Portfolio X-Ray</a>
+      <a class="ml" href="Daily_News.html">Daily News <span class="dot d-live">Live</span></a>
+      <a class="ml" href="sector_q2.html">Q2 Sector Report <span class="dot d-new">New</span></a>
+      <a class="ml" href="finmet_learner.html" data-course>Learning Hub</a>
+    </nav>
+    <div class="sp"></div>
+    <a href="login.html" id="auth-nav-signed-out" class="btn sm">Sign in</a>
+    <a href="login.html" id="auth-nav-signed-in" class="who hide"><img id="auth-nav-avatar" src="" alt=""><span id="auth-nav-name"></span></a>
+    <button class="ib" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light or dark theme"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
+    <button class="ib" id="burger" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false"><i id="menu-icon" class="fa-solid fa-bars"></i></button>
   </div>
-  <style>
-    @keyframes home-ticker-scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
-    #home-ticker:hover { animation-play-state: paused; }
-
-    /* ================= LIGHT THEME OVERRIDE ================= */
-    html.light-theme{ color-scheme: light; }
-    html.light-theme body{ background:#FFFFFF !important; color:#0B1D3A !important; }
-
-    html.light-theme .glass-nav{ background:rgba(255,255,255,0.92) !important; }
-    html.light-theme header.glass-nav,
-    html.light-theme [class*="border-emerald-900"],
-    html.light-theme [class*="border-emerald-950"]{ border-color:#E2E8F0 !important; }
-
-    html.light-theme [class*="bg-black"],
-    html.light-theme [class*="bg-zinc-950"],
-    html.light-theme [class*="bg-zinc-900"]{ background-color:#FFFFFF !important; }
-    html.light-theme [class*="bg-gradient-to-b"],
-    html.light-theme [class*="bg-gradient-to-br"],
-    html.light-theme [class*="bg-gradient-to-r"]{ background-image:none !important; background-color:#F5F8FC !important; }
-
-    html.light-theme [class*="border-zinc"],
-    html.light-theme [class*="border-emerald-500"],
-    html.light-theme [class*="border-emerald-400"]{ border-color:#DCE4F0 !important; }
-
-    html.light-theme [class*="text-slate-100"],
-    html.light-theme [class*="text-zinc-100"],
-    html.light-theme [class*="text-zinc-200"],
-    html.light-theme [class*="text-white"]{ color:#0B1D3A !important; }
-    html.light-theme [class*="text-zinc-300"],
-    html.light-theme [class*="text-zinc-400"],
-    html.light-theme [class*="text-zinc-500"]{ color:#5B6B82 !important; }
-
-    html.light-theme [class*="text-emerald-400"],
-    html.light-theme [class*="text-emerald-300"]{ color:#14315C !important; }
-    html.light-theme [class*="bg-emerald-500"],
-    html.light-theme [class*="bg-emerald-400"]{ background-color:#0B1D3A !important; color:#FFFFFF !important; }
-    html.light-theme [class*="bg-emerald-950"]{ background-color:#EDF1F7 !important; }
-
-    html.light-theme #home-ticker .text-emerald-400{ color:#0F9D58 !important; }
-    html.light-theme #home-ticker .text-rose-400{ color:#D93025 !important; }
-    html.light-theme [class*="bg-rose-500"]{ background-color:#FDE8E6 !important; }
-    html.light-theme [class*="text-rose-400"]{ color:#D93025 !important; }
-
-    html.light-theme a[href="overlap.html"].bg-emerald-500,
-    html.light-theme button.calc-toggle-btn{ background-color:#0B1D3A !important; color:#FFFFFF !important; }
-
-    html.light-theme .glow-effect,
-    html.light-theme .glow-effect-strong{ box-shadow:none !important; }
-
-    html.light-theme ::selection{ background:#0B1D3A; color:#fff; }
-  </style>
-
-  <!-- Floating WhatsApp CTA -->
-  <a href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" 
-     class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-400 text-black font-bold p-3.5 sm:p-4 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center glow-effect-strong"
-     aria-label="Join WhatsApp Community">
-    <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
-  </a>
-
-  <!-- Header / Navigation -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-emerald-900/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
-      
-      <!-- Logo -->
-      <a href="https://www.finmet.org" class="flex items-center gap-3 group shrink-0 py-1 focus:outline-none">
-        <img src="finmet_logo.png" alt="Finmet Logo - www.finmet.org" class="h-24 sm:h-28 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://via.placeholder.com/360x360/10b981/000000?text=Finmet';" />
-      </a>
-
-      <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center gap-6 font-bold text-sm text-zinc-200">
-
-        <!-- 1. Portfolio X-Ray -->
-        <div class="relative group py-2">
-          <a href="overlap.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/50 hover:bg-emerald-500/25 text-emerald-400 transition-all flex items-center gap-2 text-sm font-black shadow-lg shadow-emerald-500/10">
-            <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>
-            <span>Portfolio X-Ray</span>
-            <span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider bg-emerald-400 text-black rounded font-black animate-pulse">Signature</span>
-          </a>
-
-          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 sm:w-96 p-5 bg-zinc-950 border-2 border-emerald-400 rounded-2xl shadow-[0_0_50px_rgba(16,185,129,0.45)] opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50 text-xs text-zinc-200 tooltip-arrow">
-            <div class="flex items-center gap-2 font-black text-emerald-300 text-sm mb-2">
-              <i class="fa-solid fa-star text-amber-400 text-base"></i> Our Signature Core Tool
-            </div>
-            <p class="leading-relaxed text-white text-xs sm:text-sm font-semibold">
-              <strong class="text-emerald-400">Why thousands visit Finmet:</strong> Instantly detect hidden portfolio duplication and multi-fund drag before locking in your investments.
-            </p>
-            <div class="mt-3.5 pt-3 border-t border-emerald-500/30 text-xs text-emerald-300 font-black flex items-center justify-between">
-              <span>Run Instant Overlap Check</span>
-              <i class="fa-solid fa-arrow-right text-emerald-400 animate-pulse"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Learning Hub Dropdown -->
-        <div class="relative group py-2">
-          <button class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 focus:outline-none text-sm font-bold px-2 py-1">
-            Learning Hub
-            <i class="fa-solid fa-chevron-down text-[10px] text-emerald-400 group-hover:rotate-180 transition-transform"></i>
-          </button>
-
-          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 p-3 bg-zinc-950 border border-emerald-500/40 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50 backdrop-blur-md tooltip-arrow space-y-2 max-h-[80vh] overflow-y-auto">
-
-            <a href="learning_finmet.html" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Finmet Learning Hub</span>
-                <i class="fa-solid fa-book-open text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Masterclasses, core principles & comprehensive wealth guides.</p>
-            </a>
-
-            <a href="sector_q2.html" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Q2 Sector Report <span class="ml-1 px-1.5 py-0.5 text-[8px] uppercase bg-gradient-to-r from-emerald-400 to-lime-400 text-black rounded font-black">New</span></span>
-                <i class="fa-solid fa-chart-pie text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Deep dive on IT, Auto & Banking earnings this quarter.</p>
-            </a>
-
-            <a href="index.html#calculators" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Calculators</span>
-                <i class="fa-solid fa-calculator text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">SIP, Lumpsum, FD/RD & Index Fund wealth engine.</p>
-            </a>
-
-            <a href="index.html#tax-myths" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Tax: Myth vs Truth</span>
-                <i class="fa-solid fa-scale-balanced text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Old vs New regime — common myths, busted with data.</p>
-            </a>
-
-            <a href="india_growth_story.html" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Growth Story</span>
-                <i class="fa-solid fa-arrow-trend-up text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Macro Capex, manufacturing shifts & demographic catalysts.</p>
-            </a>
-
-            <a href="mutual_Fund.html" class="block p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>MF Cycles</span>
-                <i class="fa-solid fa-clock-rotate-left text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Multi-decade rolling return analysis across bull & bear cycles.</p>
-            </a>
-
-            <button onclick="openModal('riskModal')" class="block w-full text-left p-3 rounded-xl bg-zinc-900/90 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 transition">
-              <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between">
-                <span>Risk Matrix</span>
-                <i class="fa-solid fa-shield-halved text-xs"></i>
-              </div>
-              <p class="text-xs text-zinc-300 mt-0.5">Benchmark your risk appetite before you invest.</p>
-            </button>
-
-          </div>
-        </div>
-
-        <!-- 3. News & Blog -->
-        <a href="News_Blog.html" class="hover:text-emerald-400 transition-colors flex items-center gap-2 group text-sm px-2 py-1">
-          <span>News &amp; Blog</span>
-          <span class="flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-emerald-400 to-lime-400 text-black rounded-full group-hover:scale-110 transition-transform">New</span>
-        </a>
-
-        <!-- 4. Employee Care -->
-        <div class="relative group py-2">
-          <a href="employee_care.html" class="hover:text-emerald-400 transition-colors flex items-center gap-2 text-sm px-2 py-1">
-            <span>Employee Care</span>
-          </a>
-          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 p-3.5 bg-zinc-950 border border-blue-500/40 rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-50 backdrop-blur-md tooltip-arrow text-center">
-            <p class="text-xs text-zinc-200 font-semibold">Know what you need about EPFO &amp; Income Tax</p>
-          </div>
-        </div>
-
-      </nav>
-
-      <!-- Desktop CTA & Mobile Menu Toggle -->
-      <div class="flex items-center gap-3">
-        <a href="login.html" id="auth-nav-signed-out" class="px-4 py-2.5 text-xs font-extrabold rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black transition flex items-center gap-2">
-          <i class="fa-solid fa-user"></i> Sign In
-        </a>
-        <a href="profile.html" id="auth-nav-signed-in" class="hidden px-3 py-1.5 rounded-xl bg-zinc-900 border border-emerald-500/40 text-xs font-bold text-emerald-400 items-center gap-2">
-          <img id="auth-nav-avatar" src="" class="w-6 h-6 rounded-full" alt="">
-          <span id="auth-nav-name"></span>
-        </a>
-        <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2.5 rounded-xl bg-zinc-900 text-emerald-400 border border-emerald-500/40 hover:bg-zinc-800 transition" aria-label="Toggle light/dark theme">
-          <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
-        </button>
-
-        <!-- Mobile Hamburger Button -->
-        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-zinc-900 text-emerald-400 border border-emerald-500/40 hover:bg-zinc-800 focus:outline-none" aria-label="Toggle Menu">
-          <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-emerald-950/80 bg-zinc-950/95 px-4 pt-4 pb-6 space-y-4">
-      <a href="overlap.html" class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/60 font-black text-emerald-400 text-sm">
-        <span class="flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i> Portfolio X-Ray (Signature Tool)</span>
-        <span class="px-2 py-0.5 text-[9px] uppercase bg-emerald-400 text-black rounded font-black">Core</span>
-      </a>
-
-      <div class="pt-1 pb-0.5 px-1 text-[10px] font-black uppercase tracking-wider text-zinc-500">Learning Hub</div>
-      <a href="learning_finmet.html" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-emerald-400">
-        Finmet Learning Hub
-      </a>
-      <a href="sector_q2.html" class="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 font-bold text-sm text-zinc-200">
-        <span>Q2 Sector Report</span>
-        <span class="px-2.5 py-0.5 text-[10px] font-black uppercase bg-emerald-400 text-black rounded-full animate-pulse">NEW</span>
-      </a>
-      <a href="#calculators" onclick="toggleMobileMenu()" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200">
-        Calculators (What, Where & How)
-      </a>
-      <a href="#tax-myths" onclick="toggleMobileMenu()" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200">
-        Tax: Myth vs Truth
-      </a>
-      <a href="india_growth_story.html" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200">
-        India Growth Story
-      </a>
-      <a href="mutual_Fund.html" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200">
-        Historical MF Cycles
-      </a>
-      <button onclick="openModal('riskModal'); toggleMobileMenu();" class="w-full text-left p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200 flex items-center gap-2">
-        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Risk Matrix Benchmark
-      </button>
-
-      <div class="pt-1 pb-0.5 px-1 text-[10px] font-black uppercase tracking-wider text-zinc-500">News &amp; Blog</div>
-      <a href="News_Blog.html" class="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 font-bold text-sm text-zinc-200">
-        <span class="flex items-center gap-2"><i class="fa-solid fa-newspaper text-rose-400"></i> News &amp; Blog</span>
-        <span class="px-2.5 py-0.5 text-[9px] font-black uppercase bg-gradient-to-r from-emerald-400 to-lime-400 text-black rounded-full">New</span>
-      </a>
-
-      <div class="pt-1 pb-0.5 px-1 text-[10px] font-black uppercase tracking-wider text-zinc-500">Employee Care</div>
-      <a href="employee_care.html" class="block p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-bold text-zinc-200">
-        <span class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-blue-400"></i> Employee Care</span>
-        <p class="text-[11px] font-normal text-zinc-400 mt-1">Know what you need about EPFO &amp; Income Tax</p>
-      </a>
-
-      <a href="login.html" id="auth-mobile-signed-out" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-emerald-500 text-black text-sm font-black">
-        <i class="fa-solid fa-user"></i> Sign In
-      </a>
-      <a href="profile.html" id="auth-mobile-signed-in" class="hidden items-center justify-center gap-2 p-3.5 rounded-xl bg-zinc-900 border border-emerald-500/40 text-emerald-400 text-sm font-bold">
-        <img id="auth-mobile-avatar" src="" class="w-6 h-6 rounded-full" alt="">
-        <span id="auth-mobile-name"></span>
-      </a>
-      <div class="flex items-center gap-2 pt-2">
-        <button onclick="toggleTheme()" class="w-14 py-3 text-lg rounded-xl bg-zinc-900 text-emerald-400 border border-emerald-500/40" aria-label="Toggle light/dark theme">
-          <i id="theme-icon-mobile" class="fa-solid fa-sun"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-5 sm:space-y-6 w-full">
-
-    <!-- Hero Section with Updated Simple Typing Effect Questions (Graph Removed & Centered) -->
-    <section class="py-12 sm:py-16 text-center max-w-4xl mx-auto space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-        <i class="fa-solid fa-chart-line text-sm"></i> Finmet - Simplifying Finance
-      </div>
-      
-      <!-- Problem Statement with Typing Effect -->
-      <div class="space-y-4">
-        <div class="min-h-[110px] sm:min-h-[150px] flex items-center justify-center">
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15]">
-            <span id="typing-problem" class="text-rose-400"></span><span class="animate-pulse text-emerald-400 font-black ml-1.5">|</span>
-          </h1>
-        </div>
-      </div>
-
-      <p class="text-zinc-300 text-sm sm:text-base max-w-2xl mx-auto font-medium">
-        Instantly detect hidden mutual fund overlaps, analyze Q2 corporate earnings, and simulate long-term wealth compounding with 30-year historical return benchmarks.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-        <a href="overlap.html" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black shadow-xl shadow-emerald-500/30 transition-all hover:scale-105 text-sm sm:text-base flex items-center justify-center gap-2">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Try Portfolio X-Ray
-        </a>
-        <a href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-emerald-400 font-bold border border-emerald-500/40 transition-all flex items-center justify-center gap-2 text-sm sm:text-base shadow-md">
-          <i class="fa-brands fa-whatsapp text-lg"></i> Join 500+ Members Community
-        </a>
-      </div>
-    </section>
-
-    <!-- Quotes Carousel -->
-    <section id="quote-card-container" class="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden border border-emerald-500/40 transition-all duration-700 bg-gradient-to-br from-emerald-950/50 via-zinc-950 to-zinc-950 glow-effect">
-      <div class="flex items-center justify-between mb-2">
-        <span id="quote-category" class="text-xs sm:text-sm font-black uppercase tracking-widest text-emerald-400">Wisdom From The Masters</span>
-        <i class="fa-solid fa-quote-right text-2xl sm:text-4xl text-emerald-500/25"></i>
-      </div>
-      
-      <div id="quote-carousel" class="min-h-[90px] sm:min-h-[80px] flex items-center">
-        <div id="quote-content" class="transition-all duration-500 space-y-3 w-full">
-          <p id="quote-text" class="text-lg sm:text-2xl font-black italic text-white leading-snug">"The stock market is a device for transferring money from the impatient to the patient."</p>
-          <div class="flex items-center justify-between pt-1">
-            <div class="flex items-center gap-3">
-              <img id="quote-img" src="quote_1_buffett.png" alt="Investor" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-emerald-500 object-cover shadow-xl" onerror="this.src='https://via.placeholder.com/48/10b981/000000?text=M';" />
-              <div>
-                <span id="quote-author" class="text-sm sm:text-base font-extrabold text-emerald-400 block">Warren Buffett</span>
-                <span class="text-xs text-zinc-300 font-medium">Legendary Value Investor</span>
-              </div>
-            </div>
-            <div class="flex gap-2" id="carousel-dots"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bento Grid Navigation -->
-    <section class="space-y-4">
-      <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2.5">
-        <span class="w-2.5 h-6 bg-emerald-500 rounded-full inline-block"></span> Analytics Modules
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <!-- Overlap highlighted as Signature in Bento -->
-        <a href="overlap.html" class="glass-card p-4 sm:p-6 rounded-2xl hover:border-emerald-500/80 transition-all group hover:-translate-y-1 relative border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-950/40 to-zinc-950 glow-effect">
-          <div class="absolute top-4 right-4 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-emerald-400 text-black rounded shadow">SIGNATURE</div>
-          <div class="w-11 h-11 rounded-xl bg-emerald-500 text-black flex items-center justify-center text-lg mb-3.5 font-bold transition-all shadow-md">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-          </div>
-          <h3 class="text-base sm:text-lg font-black text-white mb-1.5 group-hover:text-emerald-400 transition-colors">Portfolio X-Ray</h3>
-          <p class="text-xs sm:text-sm text-zinc-300 font-medium">Identify portfolio duplication across equity funds before investing.</p>
-        </a>
-
-        <a href="sector_q2.html" class="glass-card p-4 sm:p-6 rounded-2xl hover:border-emerald-500/60 transition-all group hover:-translate-y-1 relative">
-          <div class="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-400 text-black rounded-full shadow-md">NEW</div>
-          <div class="w-11 h-11 rounded-xl bg-lime-500/15 border border-lime-500/30 text-lime-400 flex items-center justify-center text-lg mb-3.5 group-hover:bg-lime-400 group-hover:text-black font-bold transition-all shadow-md">
-            <i class="fa-solid fa-industry"></i>
-          </div>
-          <h3 class="text-base sm:text-lg font-black text-white mb-1.5 group-hover:text-lime-400 transition-colors">Q2 Sector Analysis</h3>
-          <p class="text-xs sm:text-sm text-zinc-300 font-medium">Deep dive into corporate earnings, revenue growth, and margin trends.</p>
-        </a>
-
-        <a href="#calculators" class="glass-card p-4 sm:p-6 rounded-2xl hover:border-emerald-500/80 transition-all group hover:-translate-y-1 relative border border-emerald-500/40 bg-gradient-to-br from-emerald-950/30 to-zinc-950">
-          <div class="absolute top-4 right-4 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-emerald-500 text-black rounded shadow">ENGINE</div>
-          <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg mb-3.5 group-hover:bg-emerald-500 group-hover:text-black font-bold transition-all shadow-md">
-            <i class="fa-solid fa-calculator"></i>
-          </div>
-          <h3 class="text-base sm:text-lg font-black text-white mb-1.5 group-hover:text-emerald-400 transition-colors">Wealth Engine</h3>
-          <p class="text-xs sm:text-sm text-zinc-300 font-medium">Simulate SIP step-up compounding with 30-year historical return benchmarks.</p>
-        </a>
-
-        <a href="india_growth_story.html" class="glass-card p-4 sm:p-6 rounded-2xl hover:border-emerald-500/60 transition-all group hover:-translate-y-1">
-          <div class="w-11 h-11 rounded-xl bg-green-500/15 border border-green-500/30 text-green-400 flex items-center justify-center text-lg mb-3.5 group-hover:bg-green-500 group-hover:text-black font-bold transition-all shadow-md">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-          </div>
-          <h3 class="text-base sm:text-lg font-black text-white mb-1.5 group-hover:text-green-400 transition-colors">India Growth Story</h3>
-          <p class="text-xs sm:text-sm text-zinc-300 font-medium">Macro view on capex, demographic dividends, and manufacturing trends.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Calculators Engine Section -->
-    <section id="calculators" class="glass-card rounded-2xl p-5 sm:p-7 space-y-5 border border-emerald-500/40 glow-effect">
-      
-      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3.5 border-b border-zinc-800 pb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white">Interactive Financial Engine</h2>
-          <p class="text-zinc-300 text-xs sm:text-sm font-medium mt-0.5">Simulate long-term wealth compounding with 30-year historical return benchmarks.</p>
-        </div>
-        
-        <div class="flex p-1.5 bg-zinc-950 rounded-xl border border-zinc-800 self-start sm:self-auto w-full sm:w-auto justify-between gap-1">
-          <button onclick="switchCalc('sip')" id="tab-sip" class="flex-1 sm:flex-none px-4 py-2 text-xs font-black rounded-lg bg-emerald-500 text-black transition shadow-md">SIP (Step-Up)</button>
-          <button onclick="switchCalc('lumpsum')" id="tab-lumpsum" class="flex-1 sm:flex-none px-4 py-2 text-xs font-bold rounded-lg text-zinc-300 hover:text-white transition">Lumpsum</button>
-          <button onclick="switchCalc('fdrd')" id="tab-fdrd" class="flex-1 sm:flex-none px-4 py-2 text-xs font-bold rounded-lg text-zinc-300 hover:text-white transition">FD / RD</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <div class="lg:col-span-6 space-y-4">
-          
-          <!-- SIP Form -->
-          <div id="calc-sip-inputs" class="space-y-4">
-            <div>
-              <label class="block text-xs sm:text-sm font-bold text-emerald-400 mb-1.5 flex items-center justify-between">
-                <span>Select Fund Type (30-Yr Historical Returns)</span>
-                <span class="text-[11px] text-zinc-300 font-medium">Auto-sets expected CAGR</span>
-              </label>
-              <select id="fund-category-select" onchange="applyFundCategory(this.value)" class="w-full bg-zinc-900 border border-emerald-500/50 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white font-bold focus:outline-none focus:border-emerald-400">
-                <option value="custom">Custom / Manual Return Rate</option>
-                <option value="large">Large Cap Fund (~12.5% CAGR)</option>
-                <option value="mid">Mid Cap Fund (~15.5% CAGR)</option>
-                <option value="flexi">Flexi Cap Fund (~14.0% CAGR)</option>
-                <option value="hybrid">Hybrid / Balanced Fund (~11.0% CAGR)</option>
-                <option value="index">Index Fund (Nifty 50) (~13.0% CAGR)</option>
-              </select>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Monthly Investment (₹)</label>
-                <span id="val-sip-amount" class="font-black text-emerald-400 text-sm sm:text-base">₹25,000</span>
-              </div>
-              <input type="range" id="input-sip-amount" min="1000" max="250000" step="1000" value="25000" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Expected Annual Return Rate (%)</label>
-                <span id="val-sip-rate" class="font-black text-emerald-400 text-sm sm:text-base">13.5%</span>
-              </div>
-              <input type="range" id="input-sip-rate" min="5" max="30" step="0.5" value="13.5" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Time Horizon (Years)</label>
-                <span id="val-sip-years" class="font-black text-emerald-400 text-sm sm:text-base">15 Years</span>
-              </div>
-              <input type="range" id="input-sip-years" min="1" max="35" step="1" value="15" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Annual Step-Up Increment (%)</label>
-                <span id="val-sip-stepup" class="font-black text-lime-400 text-sm sm:text-base">10%</span>
-              </div>
-              <input type="range" id="input-sip-stepup" min="0" max="25" step="1" value="10" class="w-full accent-lime-400 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-          </div>
-
-          <!-- Lumpsum Form -->
-          <div id="calc-lumpsum-inputs" class="space-y-4 hidden">
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Total Investment Amount (₹)</label>
-                <span id="val-lump-amount" class="font-black text-emerald-400 text-sm sm:text-base">₹5,00,000</span>
-              </div>
-              <input type="range" id="input-lump-amount" min="10000" max="5000000" step="10000" value="500000" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Expected CAGR (%)</label>
-                <span id="val-lump-rate" class="font-black text-emerald-400 text-sm sm:text-base">12.0%</span>
-              </div>
-              <input type="range" id="input-lump-rate" min="4" max="25" step="0.5" value="12" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Tenure (Years)</label>
-                <span id="val-lump-years" class="font-black text-emerald-400 text-sm sm:text-base">10 Years</span>
-              </div>
-              <input type="range" id="input-lump-years" min="1" max="30" step="1" value="10" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-          </div>
-
-          <!-- FD / RD Form -->
-          <div id="calc-fdrd-inputs" class="space-y-4 hidden">
-            <div class="flex items-center gap-3 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
-              <label class="text-xs font-bold text-zinc-300">Mode:</label>
-              <button onclick="setFDRDMode('fd')" id="mode-fd" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-black">Fixed Deposit (FD)</button>
-              <button onclick="setFDRDMode('rd')" id="mode-rd" class="px-3 py-1.5 text-xs font-bold rounded-lg text-zinc-300 hover:text-white">Recurring Deposit (RD)</button>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label id="label-fdrd-amount" class="text-zinc-200">Deposit Amount (₹)</label>
-                <span id="val-fdrd-amount" class="font-black text-emerald-400 text-sm sm:text-base">₹1,00,000</span>
-              </div>
-              <input type="range" id="input-fdrd-amount" min="5000" max="2000000" step="5000" value="100000" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Bank Interest Rate (% p.a.)</label>
-                <span id="val-fdrd-rate" class="font-black text-emerald-400 text-sm sm:text-base">7.1%</span>
-              </div>
-              <input type="range" id="input-fdrd-rate" min="3" max="10" step="0.1" value="7.1" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
-                <label class="text-zinc-200">Tenure (Years)</label>
-                <span id="val-fdrd-years" class="font-black text-emerald-400 text-sm sm:text-base">5 Years</span>
-              </div>
-              <input type="range" id="input-fdrd-years" min="1" max="10" step="1" value="5" class="w-full accent-emerald-500 bg-zinc-800 rounded-lg cursor-pointer h-2.5">
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Output Cards Column -->
-        <div class="lg:col-span-6 flex flex-col justify-between bg-zinc-950 p-5 sm:p-6 rounded-2xl border border-emerald-500/30 shadow-xl">
-          <div class="space-y-4">
-            <div class="border-b border-zinc-800 pb-3.5">
-              <span class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Estimated Total Value</span>
-              <div id="res-total-value" class="text-3xl sm:text-4xl font-black text-emerald-400 glow-text mt-1">₹0</div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3.5">
-              <div class="bg-black p-3.5 rounded-xl border border-zinc-800">
-                <span class="text-xs text-zinc-300 font-semibold block">Total Invested</span>
-                <div id="res-invested" class="text-base sm:text-xl font-black text-white mt-1">₹0</div>
-              </div>
-
-              <div class="bg-black p-3.5 rounded-xl border border-zinc-800">
-                <span class="text-xs text-zinc-300 font-semibold block">Est. Wealth Gain</span>
-                <div id="res-returns" class="text-base sm:text-xl font-black text-emerald-400 mt-1">₹0</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-5 pt-3 border-t border-zinc-800 flex justify-between items-center text-xs text-zinc-300 font-medium">
-            <span>Historical benchmarks based on 30-year Indian equity indices.</span>
-            <i class="fa-solid fa-circle-info text-emerald-400 text-sm"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Old vs New Tax Regime: Myth vs Truth -->
-    <section id="tax-myths" class="glass-card rounded-2xl p-5 sm:p-7 space-y-6 border border-emerald-500/40 glow-effect">
-      <div class="border-b border-zinc-800 pb-4">
-        <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5">
-          <i class="fa-solid fa-scale-balanced text-emerald-400"></i> Old vs New Tax Regime: Myth vs Truth
-        </h2>
-        <p class="text-zinc-300 text-xs sm:text-sm font-medium mt-1.5">FY 2026-27 (AY 2027-28) — verified against Union Budget 2026, unchanged from Budget 2025.</p>
-      </div>
-
-      <div class="space-y-4">
-
-        <div class="bg-zinc-950/60 rounded-xl border border-zinc-800 p-4 sm:p-5">
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full mt-0.5">Myth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-200 font-semibold">"The new regime is always better — it's the default now, so it must be the smarter choice."</p>
-          </div>
-          <div class="flex items-start gap-2.5 pl-0 sm:pl-1">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full mt-0.5">Truth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-300">It's the default only because you don't have to actively choose it — not because it's mathematically superior for everyone. If your annual 80C, HRA, and home loan interest deductions add up to roughly <b class="text-white">₹3.75–4.25 lakh or more</b> beyond the standard deduction, the old regime can still work out cheaper.</p>
-          </div>
-        </div>
-
-        <div class="bg-zinc-950/60 rounded-xl border border-zinc-800 p-4 sm:p-5">
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full mt-0.5">Myth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-200 font-semibold">"Income up to ₹12 lakh is tax-free under the new regime, so nothing else matters below that."</p>
-          </div>
-          <div class="flex items-start gap-2.5 pl-0 sm:pl-1">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full mt-0.5">Truth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-300">The ₹60,000 Section 87A rebate makes tax payable ₹0 up to ₹12 lakh (₹12.75 lakh for salaried, with the ₹75,000 standard deduction) — but this is a <i>rebate</i>, not a change to the slab rates themselves. It doesn't apply to special-rate income like most capital gains, so a salaried investor with large equity gains can still owe tax even under this threshold.</p>
-          </div>
-        </div>
-
-        <div class="bg-zinc-950/60 rounded-xl border border-zinc-800 p-4 sm:p-5">
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full mt-0.5">Myth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-200 font-semibold">"Once you pick a regime, you're locked into it for life."</p>
-          </div>
-          <div class="flex items-start gap-2.5 pl-0 sm:pl-1">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full mt-0.5">Truth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-300">Salaried individuals with no business income can switch between the old and new regime <b class="text-white">every single financial year</b> when filing their return. The one-per-lifetime switching restriction applies only to those with business or professional income.</p>
-          </div>
-        </div>
-
-        <div class="bg-zinc-950/60 rounded-xl border border-zinc-800 p-4 sm:p-5">
-          <div class="flex items-start gap-2.5 mb-2">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full mt-0.5">Myth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-200 font-semibold">"ELSS and 80C investments don't matter for tax anymore."</p>
-          </div>
-          <div class="flex items-start gap-2.5 pl-0 sm:pl-1">
-            <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full mt-0.5">Truth</span>
-            <p class="text-sm sm:text-[15px] text-zinc-300">They still fully matter — <b class="text-white">under the old regime.</b> ELSS, PPF, and other 80C-eligible instruments only reduce your taxable income if you file under the old regime; the new regime doesn't recognise them at all. Choosing a regime should come before deciding your ELSS strategy, not after.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        <div class="bg-black/60 rounded-xl border border-zinc-800 p-4">
-          <h3 class="text-emerald-400 font-black text-xs uppercase tracking-wider mb-2.5">New Regime (default) — Slabs</h3>
-          <table class="w-full text-xs text-zinc-300">
-            <tr class="border-b border-zinc-800"><td class="py-1.5">Up to ₹4L</td><td class="py-1.5 text-right font-bold text-white">Nil</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹4L – ₹8L</td><td class="py-1.5 text-right font-bold text-white">5%</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹8L – ₹12L</td><td class="py-1.5 text-right font-bold text-white">10%</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹12L – ₹16L</td><td class="py-1.5 text-right font-bold text-white">15%</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹16L – ₹20L</td><td class="py-1.5 text-right font-bold text-white">20%</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹20L – ₹24L</td><td class="py-1.5 text-right font-bold text-white">25%</td></tr>
-            <tr><td class="py-1.5">Above ₹24L</td><td class="py-1.5 text-right font-bold text-white">30%</td></tr>
-          </table>
-        </div>
-        <div class="bg-black/60 rounded-xl border border-zinc-800 p-4">
-          <h3 class="text-zinc-300 font-black text-xs uppercase tracking-wider mb-2.5">Old Regime — Slabs</h3>
-          <table class="w-full text-xs text-zinc-300">
-            <tr class="border-b border-zinc-800"><td class="py-1.5">Up to ₹2.5L*</td><td class="py-1.5 text-right font-bold text-white">Nil</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹2.5L – ₹5L</td><td class="py-1.5 text-right font-bold text-white">5%</td></tr>
-            <tr class="border-b border-zinc-800"><td class="py-1.5">₹5L – ₹10L</td><td class="py-1.5 text-right font-bold text-white">20%</td></tr>
-            <tr><td class="py-1.5">Above ₹10L</td><td class="py-1.5 text-right font-bold text-white">30%</td></tr>
-          </table>
-          <p class="text-[10px] text-zinc-500 mt-2">*₹3L for senior citizens (60-80), ₹5L for super-senior (80+)</p>
-        </div>
-      </div>
-
-      <p class="text-[11px] text-zinc-500 pt-1">
-        Sources: Union Budget 2026-27, Income Tax Department, cross-verified via ClearTax, Bajaj Finserv, HDFC Bank commentary (September 2026). This is educational content, not tax advice — please consult a qualified CA for guidance specific to your situation.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- Risk Matrix Modal -->
-  <div id="riskModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="bg-zinc-950 border border-emerald-500/40 rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-5 relative overflow-y-auto max-h-[90vh] shadow-2xl">
-      <button onclick="closeModal('riskModal')" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
-        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Risk & Return Benchmark Matrix
-      </h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-zinc-200">
-          <thead class="bg-zinc-900 text-emerald-400 text-xs sm:text-sm uppercase font-black">
-            <tr>
-              <th class="p-3.5">Asset Risk Profile</th>
-              <th class="p-3.5">10-Year CAGR</th>
-              <th class="p-3.5">15-Year CAGR</th>
-              <th class="p-3.5">Max Drawdown</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-800 text-xs sm:text-sm font-medium">
-            <tr>
-              <td class="p-3.5 font-bold text-zinc-100">No / Low Risk (FD/Debt)</td>
-              <td class="p-3.5">6.5% - 7.2%</td>
-              <td class="p-3.5">6.0% - 7.0%</td>
-              <td class="p-3.5 text-emerald-400 font-extrabold">0%</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-bold text-lime-400">Moderate Risk (Hybrid/Large Cap)</td>
-              <td class="p-3.5">10.5% - 12.0%</td>
-              <td class="p-3.5">11.0% - 13.0%</td>
-              <td class="p-3.5 text-amber-400 font-extrabold">-15% to -25%</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-bold text-emerald-400">High Risk (Mid & Small Cap)</td>
-              <td class="p-3.5">14.0% - 17.0%</td>
-              <td class="p-3.5">15.0% - 18.5%</td>
-              <td class="p-3.5 text-rose-400 font-extrabold">-35% to -50%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+  <div id="mm" class="wrap hide">
+    <a href="finmet_learner.html" data-course><span>Learning Hub</span><span class="dot d-new">Free</span></a>
+    <a href="overlap.html"><span>Portfolio X-Ray</span></a>
+    <a href="Daily_News.html"><span>Daily News</span><span class="dot d-live">Live</span></a>
+    <a href="sector_q2.html"><span>Q2 Sector Report</span><span class="dot d-new">New</span></a>
   </div>
+</header>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-900 bg-black py-6 mt-8 sm:mt-10 text-zinc-400 text-xs sm:text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
-      <div>
-        © 2026 Finmet (<a href="https://finmet.org" class="text-emerald-400 hover:underline font-bold">www.finmet.org</a>). Built for retail market research & analytics.
-      </div>
-      <div class="flex flex-wrap justify-center gap-5 font-bold">
-        <a href="overlap.html" class="text-emerald-400 hover:underline">Portfolio X-Ray (Signature)</a>
-        <a href="News_Blog.html" class="hover:text-emerald-400 transition-colors">News &amp; Blog</a>
-        <a href="sector_q2.html" class="hover:text-emerald-400 transition-colors">Sector Q2</a>
-        <a href="learning_finmet.html" class="hover:text-emerald-400 transition-colors">Learning Hub</a>
-        <a href="#calculators" class="hover:text-emerald-400 transition-colors">Calculators</a>
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <h1 aria-live="off"><span id="typing"></span><span class="caret">|</span></h1>
+    <p>Learn investing the simple way, then put it to work with tools built for Indian investors.</p>
+    <div class="cta">
+      <a href="finmet_learner.html" class="btn" data-course>Start learning <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="overlap.html" class="btn sec">Try Portfolio X-Ray</a>
     </div>
-  </footer>
+  </section>
 
-  <!-- Scripts -->
-  <script>
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const icon = document.getElementById('menu-icon');
-      menu.classList.toggle('hidden');
-      icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
-    }
+  <section class="blk" id="learner">
+    <div class="course">
+      <div class="tx">
+        <h2 id="course-title">Let's build the real foundation before you start Investing and Earn Certificate</h2>
+        <span class="meta"><i class="fa-solid fa-graduation-cap"></i> 8 Modules · 4 Hours*</span>
+        <p class="fn">*Approximate self-paced learning time. Free with Google sign-in and your mobile number.</p>
+      </div>
+      <div class="act"><a href="finmet_learner.html" class="btn" data-course>Join the course <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </section>
 
-    // --- Dark / Light Theme Toggle ---
-    function applyTheme(isLight){
-      document.documentElement.classList.toggle('light-theme', isLight);
-      const iconClass = isLight ? 'fa-solid fa-moon text-base' : 'fa-solid fa-sun text-base';
-      const iconClassMobile = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-      const themeIcon = document.getElementById('theme-icon');
-      const themeIconMobile = document.getElementById('theme-icon-mobile');
-      if (themeIcon) themeIcon.className = iconClass;
-      if (themeIconMobile) themeIconMobile.className = iconClassMobile;
-    }
-    function toggleTheme(){
-      const isLight = !document.documentElement.classList.contains('light-theme');
-      applyTheme(isLight);
-      localStorage.setItem('finmet-theme', isLight ? 'light' : 'dark');
-    }
-    applyTheme(localStorage.getItem('finmet-theme') === 'light');
+  <section class="blk">
+    <div class="tools">
+      <a href="overlap.html" class="tool"><div class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Portfolio X-Ray</h3><p>Spot hidden duplication across your equity funds before you invest.</p></a>
+      <a href="Daily_News.html" class="tool"><div class="ic"><i class="fa-solid fa-newspaper"></i></div><h3>Daily News <span class="dot d-live">Live</span></h3><p>Market headlines and context, refreshed every day.</p></a>
+      <a href="sector_q2.html" class="tool"><div class="ic"><i class="fa-solid fa-industry"></i></div><h3>Q2 Sector Report <span class="dot d-new">New</span></h3><p>Earnings, revenue growth and margin trends by sector.</p></a>
+    </div>
+  </section>
 
-    // --- Sign-in state (nav badge) ---
-    const firebaseConfig = {
-      apiKey: "AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",
-      authDomain: "finmet-336f6.firebaseapp.com",
-      projectId: "finmet-336f6",
-      storageBucket: "finmet-336f6.firebasestorage.app",
-      messagingSenderId: "864658917637",
-      appId: "1:864658917637:web:c36f586cdc193d3d628f6c",
-      measurementId: "G-7HWJGXWLHF"
-    };
-    firebase.initializeApp(firebaseConfig);
-    firebase.auth().onAuthStateChanged(user => {
-      const outBtn = document.getElementById('auth-nav-signed-out');
-      const inBtn = document.getElementById('auth-nav-signed-in');
-      const mobileOutBtn = document.getElementById('auth-mobile-signed-out');
-      const mobileInBtn = document.getElementById('auth-mobile-signed-in');
-      if (user) {
-        if (outBtn) outBtn.classList.add('hidden');
-        if (inBtn) { inBtn.classList.remove('hidden'); inBtn.classList.add('flex'); }
-        const avatar = document.getElementById('auth-nav-avatar');
-        const name = document.getElementById('auth-nav-name');
-        if (avatar) avatar.src = user.photoURL || '';
-        if (name) name.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
+  <section class="blk">
+    <div class="quote" id="quote-card-container">
+      <p id="quote-text"></p>
+      <div class="by"><b id="quote-author"></b> · <span id="quote-title"></span></div>
+      <div class="dots" id="carousel-dots"></div>
+    </div>
+  </section>
+</main>
 
-        if (mobileOutBtn) mobileOutBtn.classList.add('hidden');
-        if (mobileInBtn) { mobileInBtn.classList.remove('hidden'); mobileInBtn.classList.add('flex'); }
-        const mAvatar = document.getElementById('auth-mobile-avatar');
-        const mName = document.getElementById('auth-mobile-name');
-        if (mAvatar) mAvatar.src = user.photoURL || '';
-        if (mName) mName.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
-      } else {
-        if (outBtn) outBtn.classList.remove('hidden');
-        if (inBtn) { inBtn.classList.add('hidden'); inBtn.classList.remove('flex'); }
-        if (mobileOutBtn) mobileOutBtn.classList.remove('hidden');
-        if (mobileInBtn) { mobileInBtn.classList.add('hidden'); mobileInBtn.classList.remove('flex'); }
-      }
-    });
+<div id="joinModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="jt">
+  <div class="md">
+    <button class="x" onclick="closeModal('joinModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="lock"><i class="fa-solid fa-lock"></i></div>
+    <div id="joinBody"></div>
+  </div>
+</div>
 
-    // --- Live Market Ticker ---
-    const HOME_TICKER_FALLBACK = {"updated_at":"2026-09-15T10:00:00Z","_note":"Last verified close (Tue 15 Sep 2026, IST session).","indices":{"nifty":{"label":"NIFTY 50","value":23118.6,"change_pct":-1.19},"sensex":{"label":"SENSEX","value":74003.82,"change_pct":-1.04},"crude":{"label":"CRUDE (WTI)","value":103.5,"change_pct":1.3,"unit":"USD/bbl"},"gold_inr":{"label":"GOLD (India, 24K/10g, Delhi)","value":154240,"change_pct":-0.32,"unit":"INR/10g"},"gold_usd":{"label":"GOLD (USD)","value":4284.48,"change_pct":-1.25,"unit":"USD/oz"}},"broad_indices":[{"symbol":"NIFTY MIDCAP 150","price":21845.3,"change_pct":-0.85},{"symbol":"NIFTY SMALLCAP 100","price":19906.3,"change_pct":-1.1}],"sector_indices":[{"symbol":"NIFTY BANK","price":55794.75,"change_pct":-1.43},{"symbol":"NIFTY IT","price":28921.5,"change_pct":0.11},{"symbol":"NIFTY AUTO","price":27304.5,"change_pct":-0.86},{"symbol":"NIFTY FMCG","price":45053.75,"change_pct":-0.29},{"symbol":"NIFTY METAL","price":12999.05,"change_pct":-2.3}],"crypto":[{"symbol":"BITCOIN","price":62150.3,"change_pct":1.25},{"symbol":"ETHEREUM","price":2410.8,"change_pct":0.95}]};
+<div id="riskModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="md wide">
+    <button class="x" onclick="closeModal('riskModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="rt">Risk &amp; Return Benchmark Matrix</h3>
+    <div class="tw" style="margin-top:14px"><table>
+      <thead><tr><th>Asset Risk Profile</th><th>10-Year CAGR</th><th>15-Year CAGR</th><th>Max Drawdown</th></tr></thead>
+      <tbody>
+        <tr><td><b>No / Low Risk (FD/Debt)</b></td><td>6.5% - 7.2%</td><td>6.0% - 7.0%</td><td class="up">0%</td></tr>
+        <tr><td><b>Moderate Risk (Hybrid/Large Cap)</b></td><td>10.5% - 12.0%</td><td>11.0% - 13.0%</td><td style="font-weight:700">-15% to -25%</td></tr>
+        <tr><td><b>High Risk (Mid &amp; Small Cap)</b></td><td>14.0% - 17.0%</td><td>15.0% - 18.5%</td><td class="down">-35% to -50%</td></tr>
+      </tbody></table></div>
+  </div>
+</div>
 
-    function tFmtPct(p){ return (p>0?'+':'') + p.toFixed(2) + '%'; }
-    function tChip(label, value, pct, unit){
-      const cls = pct>=0 ? 'text-emerald-400' : 'text-rose-400';
-      const arrow = pct>=0 ? '▲' : '▼';
-      return `<span class="inline-flex items-center gap-2 px-5 border-r border-zinc-800 last:border-r-0 text-xs">
-        <span class="text-zinc-500 font-bold uppercase">${label}</span>
-        <span class="text-white font-black">${Number(value).toLocaleString('en-IN',{maximumFractionDigits:2})}</span>
-        ${unit ? `<span class="text-zinc-600">${unit}</span>` : ''}
-        <span class="${cls} font-black">${arrow} ${tFmtPct(pct)}</span>
-      </span>`;
-    }
-    function renderHomeTicker(data){
-      const items = [];
-      if (data.indices) Object.values(data.indices).forEach(i => items.push(tChip(i.label, i.value, i.change_pct, i.unit)));
-      (data.broad_indices||[]).forEach(i => items.push(tChip(i.symbol, i.price, i.change_pct)));
-      (data.sector_indices||[]).forEach(i => items.push(tChip(i.symbol, i.price, i.change_pct)));
-      (data.crypto||[]).forEach(i => items.push(tChip(i.symbol, i.price, i.change_pct, 'USD')));
-      const html = items.join('');
-      document.getElementById('home-ticker').innerHTML = html + html;
-    }
-    async function loadHomeTicker(){
-      try{
-        const res = await fetch('data.json', {cache:'no-store'});
-        if(!res.ok) throw new Error('no data.json');
-        renderHomeTicker(await res.json());
-      }catch(e){
-        renderHomeTicker(HOME_TICKER_FALLBACK);
-      }
-    }
-    loadHomeTicker();
-    setInterval(loadHomeTicker, 30*60*1000);
+<footer>
+  <div class="wrap in">
+    <div>© 2026 Finmet · <a href="https://finmet.org" style="color:var(--head);font-weight:600">finmet.org</a><br>Education only, not investment advice.</div>
+    <nav>
+      <a href="finmet_learner.html" data-course>Learning Hub</a>
+      <a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a>
+      <button onclick="openModal('riskModal')">Risk Matrix</button>
+    </nav>
+  </div>
+</footer>
 
-    // Typing Effect with Updated Simple Questions
-    const problems = [
-      "Have You Scanned your investment Overlaps?",
-      "Is Your Portfolio Riding all Growing Sector?",
-      "How is your Risk.Reward Ratio?"
-    ];
-    let pIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+<script>
+/* ---------- menu, modals, theme ---------- */
+function toggleMobileMenu(){const m=document.getElementById('mm'),open=m.classList.toggle('hide')===false;document.getElementById('menu-icon').className=open?'fa-solid fa-xmark':'fa-solid fa-bars';document.getElementById('burger').setAttribute('aria-expanded',open)}
+function openModal(id){document.getElementById(id).classList.remove('hide')}
+function closeModal(id){document.getElementById(id).classList.add('hide')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['riskModal','joinModal'].forEach(closeModal)});
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)}));
+function applyTheme(light){document.documentElement.classList.toggle('light-theme',light);document.documentElement.classList.toggle('dark',!light);document.getElementById('theme-icon').className=light?'fa-solid fa-moon':'fa-solid fa-sun'}
+function toggleTheme(){const l=!document.documentElement.classList.contains('light-theme');applyTheme(l);try{localStorage.setItem('finmet-theme',l?'light':'dark')}catch(e){}}
+try{applyTheme(localStorage.getItem('finmet-theme')==='light')}catch(e){applyTheme(false)}
 
-    function typeWriter() {
-      const typingElement = document.getElementById('typing-problem');
-      if (!typingElement) return;
+/* ---------- Firebase sign-in state + course gate (Google login + mobile number) ---------- */
+const firebaseConfig={apiKey:"AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",authDomain:"finmet-336f6.firebaseapp.com",projectId:"finmet-336f6",storageBucket:"finmet-336f6.firebasestorage.app",messagingSenderId:"864658917637",appId:"1:864658917637:web:c36f586cdc193d3d628f6c",measurementId:"G-7HWJGXWLHF"};
+let authUser=null,authReady=false;const hasFB=typeof firebase!=='undefined';
+const mobKey=uid=>'finmet_mobile:'+uid;
+const getMob=()=>{try{return authUser?localStorage.getItem(mobKey(authUser.uid))||'':''}catch(e){return ''}};
+if(hasFB){firebase.initializeApp(firebaseConfig);firebase.auth().onAuthStateChanged(u=>{authUser=u;authReady=true;const out=document.getElementById('auth-nav-signed-out'),inn=document.getElementById('auth-nav-signed-in');document.getElementById('course-title').textContent=u?'Hello '+((u.displayName||'').split(' ')[0]||'there')+", Let's build the real foundation before you start Investing and Earn Certificate":"Let's build the real foundation before you start Investing and Earn Certificate";if(u){out.classList.add('hide');inn.classList.remove('hide');document.getElementById('auth-nav-avatar').src=u.photoURL||'';document.getElementById('auth-nav-name').textContent=(u.displayName||u.email||'Account').split(' ')[0]}else{out.classList.remove('hide');inn.classList.add('hide')}
+  if(!document.getElementById('joinModal').classList.contains('hide'))renderJoin()})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-course]');if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();if(document.getElementById('mm')&&!document.getElementById('mm').classList.contains('hide'))toggleMobileMenu();if(authUser&&getMob()){location.href=a.getAttribute('href');return}renderJoin();openModal('joinModal')});
+const G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+function renderJoin(){const b=document.getElementById('joinBody');
+  if(!hasFB){b.innerHTML='<h3 id="jt">Sign-in is unavailable</h3><p>The sign-in service could not load. Please check your connection or ad-blocker and reload the page.</p>';return}
+  if(!authUser){b.innerHTML=`<h3 id="jt">Kindly log in and provide your mobile number to join</h3><p>The Finmet Learner course is free, but you need to sign in with Google and add your mobile number to start.</p><div class="note"><b>Step 1</b> Sign in with Google &nbsp;·&nbsp; <b>Step 2</b> Add your mobile number</div><button class="btn gbtn" id="jg">${G} Continue with Google</button><div class="err" id="jerr"></div>`;
+    document.getElementById('jg').onclick=async()=>{const er=document.getElementById('jerr');er.textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){const c=x&&x.code;if(c==='auth/popup-blocked'){firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){er.textContent='Sign-in was cancelled. Tap the button to try again.'}else if(c==='auth/unauthorized-domain'){er.textContent='This website address is not authorised in Firebase (Authentication > Settings > Authorised domains).'}else{er.textContent='Sign-in failed. Please try again. ('+(c||'unknown')+')'}}};return}
+  if(!getMob()){b.innerHTML=`<h3 id="jt">Almost there, ${(authUser.displayName||'').split(' ')[0]||'learner'}! Add your mobile number</h3><p>Signed in as ${authUser.email||''}. We use your number only for course updates and support.</p><form id="jf"><div style="display:flex;gap:10px"><span class="chip" style="display:grid;place-items:center;padding:0 14px;font-size:15px">+91</span><input class="fi" id="jm" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required></div><label style="display:flex;gap:10px;margin:14px 0;font-size:13px;color:var(--mut);align-items:flex-start"><input type="checkbox" id="jc" style="margin-top:3px;accent-color:var(--em)"><span>I agree to be contacted by Finmet on this number about my course and updates.</span></label><div class="err" id="jerr"></div><button class="btn" type="submit" style="width:100%">Join the course <i class="fa-solid fa-arrow-right"></i></button></form>`;
+    const m=document.getElementById('jm');m.oninput=()=>m.value=m.value.replace(/\D/g,'').slice(0,10);
+    document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const er=document.getElementById('jerr'),v=m.value.trim();if(!/^[6-9]\d{9}$/.test(v)){er.textContent='Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.';return}if(!document.getElementById('jc').checked){er.textContent='Please tick the consent box to continue.';return}try{localStorage.setItem(mobKey(authUser.uid),v)}catch(x){er.textContent='Your browser blocked storage. Please enable it and retry.';return}location.href='finmet_learner.html'};return}
+  location.href='finmet_learner.html'}
 
-      const currentText = problems[pIndex];
-      if (isDeleting) {
-        typingElement.innerText = currentText.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        typingElement.innerText = currentText.substring(0, charIndex + 1);
-        charIndex++;
-      }
+/* ---------- live ticker ---------- */
+    const HOME_TICKER_FALLBACK = {"updated_at":"2026-09-15T10:00:00Z","_note":"Last verified close (Tue 15 Sep 2026, IST session). This file is overwritten automatically once the GitHub Action runs with live keys \u2014 see SETUP_GUIDE.md.","indices":{"nifty":{"label":"NIFTY 50","value":23118.6,"change_pct":-1.19},"sensex":{"label":"SENSEX","value":74003.82,"change_pct":-1.04},"crude":{"label":"CRUDE (WTI)","value":103.5,"change_pct":1.3,"unit":"USD/bbl"},"gold_inr":{"label":"GOLD (India, 24K/10g, Delhi)","value":154240,"change_pct":-0.32,"unit":"INR/10g"},"gold_usd":{"label":"GOLD (USD)","value":4284.48,"change_pct":-1.25,"unit":"USD/oz"}},"broad_indices":[{"symbol":"NIFTY MIDCAP 150","price":21845.3,"change_pct":-0.85},{"symbol":"NIFTY SMALLCAP 100","price":19906.3,"change_pct":-1.1}],"sector_indices":[{"symbol":"NIFTY BANK","price":55794.75,"change_pct":-1.43},{"symbol":"NIFTY IT","price":28921.5,"change_pct":0.11},{"symbol":"NIFTY AUTO","price":27304.5,"change_pct":-0.86},{"symbol":"NIFTY FMCG","price":45053.75,"change_pct":-0.29},{"symbol":"NIFTY METAL","price":12999.05,"change_pct":-2.3}],"crypto":[{"symbol":"BITCOIN","price":62150.3,"change_pct":1.25},{"symbol":"ETHEREUM","price":2410.8,"change_pct":0.95}],"news":{"international":[{"title":"Fed rate-hike bets firm up as oil-driven inflation scare grips markets","source":"Reuters","url":"https://www.reuters.com","published_at":"2026-09-15T04:00:00Z"},{"title":"US 10-year Treasury yield tops 5% as investors weigh Fed outlook","source":"Bloomberg","url":"https://www.bloomberg.com","published_at":"2026-09-15T02:00:00Z"},{"title":"Dow Jones swings as White House weighs response to oil price spike","source":"The Wall Street Journal","url":"https://www.wsj.com","published_at":"2026-09-15T07:00:00Z"}],"indian":[{"title":"Sensex, Nifty fall over 1% as oil surge and Fed bets weigh on sentiment","source":"Business Standard","url":"https://www.business-standard.com","published_at":"2026-09-15T10:00:00Z"},{"title":"IT stocks rally even as broader market succumbs to oil-driven selloff","source":"The Economic Times","url":"https://economictimes.indiatimes.com","published_at":"2026-09-15T09:30:00Z"},{"title":"RBI watches rupee closely as crude prices climb past $103","source":"Mint","url":"https://www.livemint.com","published_at":"2026-09-15T08:00:00Z"}],"stocks_in_news":[{"symbol":"HCLTECH","cap":"Large Cap","title":"HCL Technologies leads IT rally, up nearly 4% on strong volumes","url":"https://www.moneycontrol.com"},{"symbol":"BEL","cap":"Mid Cap","title":"Bharat Electronics falls over 5% on profit booking after recent rally","url":"https://www.moneycontrol.com"},{"symbol":"SHRIRAMFIN","cap":"Large Cap","title":"Shriram Finance under pressure amid broader financials selloff","url":"https://www.moneycontrol.com"},{"symbol":"GRASIM","cap":"Large Cap","title":"Grasim Industries slips as cement and chemicals demand outlook softens","url":"https://www.moneycontrol.com"},{"symbol":"INFY","cap":"Large Cap","title":"Infosys gains nearly 4% tracking sector-wide IT strength","url":"https://www.moneycontrol.com"}]}};;
+function tFmtPct(p){return(p>0?'+':'')+p.toFixed(2)+'%'}
+function tChip(l,v,p,u){const up=p>=0;return`<span class="tchip"><span class="l">${l}</span><span class="v">${Number(v).toLocaleString('en-IN',{maximumFractionDigits:2})}</span>${u?`<span class="u">${u}</span>`:''}<span class="${up?'up':'down'}">${up?'▲':'▼'} ${tFmtPct(p)}</span></span>`}
+function renderHomeTicker(d){const it=[];if(d.indices)Object.values(d.indices).forEach(i=>it.push(tChip(i.label,i.value,i.change_pct,i.unit)));(d.broad_indices||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct)));(d.sector_indices||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct)));(d.crypto||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct,'USD')));const h=it.join('');document.getElementById('home-ticker').innerHTML=h+h}
+async function loadHomeTicker(){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;renderHomeTicker(await r.json())}catch(e){renderHomeTicker(HOME_TICKER_FALLBACK)}}
+loadHomeTicker();setInterval(loadHomeTicker,30*60*1000);
 
-      let typeSpeed = isDeleting ? 35 : 60;
+/* ---------- typing headline ---------- */
+const problems=["Are hidden mutual fund overlaps quietly dragging down your portfolio returns?","Why do standard fixed deposits fail to beat inflation over a 15-year horizon?","Are you exposing your hard-earned capital to unnecessary market duplication?"];
+let pI=0,cI=0,del=false;const tEl=document.getElementById('typing');
+function typeWriter(){const t=problems[pI];tEl.textContent=del?t.substring(0,--cI):t.substring(0,++cI);let s=del?30:55;if(!del&&cI===t.length){s=2800;del=true}else if(del&&cI===0){del=false;pI=(pI+1)%problems.length;s=500}setTimeout(typeWriter,s)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){tEl.textContent=problems[0]}else typeWriter();
 
-      if (!isDeleting && charIndex === currentText.length) {
-        typeSpeed = 2500;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        pIndex = (pIndex + 1) % problems.length;
-        typeSpeed = 500;
-      }
-      setTimeout(typeWriter, typeSpeed);
-    }
-    
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      setTimeout(typeWriter, 150);
-    } else {
-      document.addEventListener('DOMContentLoaded', typeWriter);
-    }
+/* ---------- quotes ---------- */
+const quotes=[
+ {text:"The stock market is a device for transferring money from the impatient to the patient.",author:"Warren Buffett",title:"Legendary Value Investor",img:"quote_1_buffett.png",c:"#10B981"},
+ {text:"In the short run, the market is a voting machine but in the long run, it is a weighing machine.",author:"Benjamin Graham",title:"Father of Value Investing",img:"quote_2_graham.png",c:"#22D3EE"},
+ {text:"Know what you own, and know why you own it.",author:"Peter Lynch",title:"Magellan Fund Manager",img:"quote_3_lynch.png",c:"#F59E0B"},
+ {text:"Respect the market. Have no opinions. May the trend be your friend.",author:"Rakesh Jhunjhunwala",title:"Big Bull of Dalal Street",img:"quote_4_jhunjhunwala.png",c:"#8B5CF6"},
+ {text:"Profit is made by buying and holding, not by frequent trading.",author:"Raamdeo Agrawal",title:"Motilal Oswal Co-Founder",img:"quote_5_agrawal.png",c:"#FB7185"}];
+let qI=0;
+function setQuote(i){qI=i;const q=quotes[i],card=document.getElementById('quote-card-container');document.getElementById('quote-text').textContent='"'+q.text+'"';const a=document.getElementById('quote-author');a.textContent=q.author;document.getElementById('quote-title').textContent=q.title;document.getElementById('carousel-dots').innerHTML=quotes.map((_,k)=>`<button class="${k===i?'on':''}" onclick="setQuote(${k})" aria-label="Quote ${k+1}"></button>`).join('')}
+setQuote(0);setInterval(()=>setQuote((qI+1)%quotes.length),6000);
 
-    const quotes = [
-      { text: "The stock market is a device for transferring money from the impatient to the patient.", author: "Warren Buffett", title: "Legendary Value Investor", img: "quote_1_buffett.png", color: "text-emerald-400", border: "border-emerald-500/40", bg: "from-emerald-950/50 via-zinc-950 to-zinc-950" },
-      { text: "In the short run, the market is a voting machine but in the long run, it is a weighing machine.", author: "Benjamin Graham", title: "Father of Value Investing", img: "quote_2_graham.png", color: "text-cyan-400", border: "border-cyan-500/40", bg: "from-cyan-950/50 via-zinc-950 to-zinc-950" },
-      { text: "Know what you own, and know why you own it.", author: "Peter Lynch", title: "Magellan Fund Manager", img: "quote_3_lynch.png", color: "text-amber-400", border: "border-amber-500/40", bg: "from-amber-950/50 via-zinc-950 to-zinc-950" },
-      { text: "Respect the market. Have no opinions. May the trend be your friend.", author: "Rakesh Jhunjhunwala", title: "Big Bull of Dalal Street", img: "quote_4_jhunjhunwala.png", color: "text-violet-400", border: "border-violet-500/40", bg: "from-violet-950/50 via-zinc-950 to-zinc-950" },
-      { text: "Profit is made by buying and holding, not by frequent trading.", author: "Raamdeo Agrawal", title: "Motilal Oswal Co-Founder", img: "quote_5_agrawal.png", color: "text-rose-400", border: "border-rose-500/40", bg: "from-rose-950/50 via-zinc-950 to-zinc-950" }
-    ];
-    let quoteIdx = 0;
-    const quoteText = document.getElementById('quote-text');
-    const quoteAuthor = document.getElementById('quote-author');
-    const quoteImg = document.getElementById('quote-img');
-    const dotsContainer = document.getElementById('carousel-dots');
-    const quoteCardContainer = document.getElementById('quote-card-container');
-
-    function renderDots() {
-      dotsContainer.innerHTML = quotes.map((q, i) => 
-        `<button onclick="setQuote(${i})" class="w-3 h-3 rounded-full transition-all ${i === quoteIdx ? 'bg-white w-7' : 'bg-zinc-700'}"></button>`
-      ).join('');
-    }
-
-    function setQuote(idx) {
-      quoteIdx = idx;
-      const q = quotes[quoteIdx];
-      quoteText.innerText = `"${q.text}"`;
-      quoteAuthor.innerText = q.author;
-      quoteAuthor.className = `text-sm sm:text-base font-extrabold block ${q.color}`;
-      quoteImg.src = q.img;
-      quoteImg.className = `w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 object-cover shadow-xl ${q.border}`;
-      quoteCardContainer.className = `glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden border transition-all duration-700 bg-gradient-to-br ${q.bg} ${q.border} glow-effect`;
-      renderDots();
-    }
-
-    setInterval(() => {
-      quoteIdx = (quoteIdx + 1) % quotes.length;
-      setQuote(quoteIdx);
-    }, 6000);
-    renderDots();
-
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function applyFundCategory(category) {
-      const rateInput = document.getElementById('input-sip-rate');
-      let targetRate = 13.5;
-      if (category === 'large') targetRate = 12.5;
-      else if (category === 'mid') targetRate = 15.5;
-      else if (category === 'flexi') targetRate = 14.0;
-      else if (category === 'hybrid') targetRate = 11.0;
-      else if (category === 'index') targetRate = 13.0;
-
-      if (category !== 'custom') {
-        rateInput.value = targetRate;
-        calculate();
-      }
-    }
-
-    let currentCalc = 'sip';
-    let fdrdMode = 'fd';
-
-    function formatINR(val) {
-      return '₹' + Math.round(val).toLocaleString('en-IN');
-    }
-
-    function switchCalc(type) {
-      currentCalc = type;
-      ['sip', 'lumpsum', 'fdrd'].forEach(t => {
-        document.getElementById(`calc-${t}-inputs`).classList.add('hidden');
-        const btn = document.getElementById(`tab-${t}`);
-        btn.classList.remove('bg-emerald-500', 'text-black', 'font-black', 'shadow-md');
-        btn.classList.add('text-zinc-300', 'font-bold');
-      });
-
-      document.getElementById(`calc-${type}-inputs`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-${type}`);
-      activeBtn.classList.add('bg-emerald-500', 'text-black', 'font-black', 'shadow-md');
-      activeBtn.classList.remove('text-zinc-300', 'font-bold');
-      calculate();
-    }
-
-    function setFDRDMode(mode) {
-      fdrdMode = mode;
-      const fdBtn = document.getElementById('mode-fd');
-      const rdBtn = document.getElementById('mode-rd');
-      const label = document.getElementById('label-fdrd-amount');
-
-      if (mode === 'fd') {
-        fdBtn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-black shadow-md';
-        rdBtn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg text-zinc-300 hover:text-white';
-        label.innerText = 'Deposit Amount (₹)';
-      } else {
-        rdBtn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-black shadow-md';
-        fdBtn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg text-zinc-300 hover:text-white';
-        label.innerText = 'Monthly Contribution (₹)';
-      }
-      calculate();
-    }
-
-    const inputs = ['input-sip-amount', 'input-sip-rate', 'input-sip-years', 'input-sip-stepup',
-                    'input-lump-amount', 'input-lump-rate', 'input-lump-years',
-                    'input-fdrd-amount', 'input-fdrd-rate', 'input-fdrd-years'];
-
-    inputs.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', calculate);
-    });
-
-    function calculate() {
-      let totalInvested = 0;
-      let totalValue = 0;
-
-      if (currentCalc === 'sip') {
-        const P = parseFloat(document.getElementById('input-sip-amount').value);
-        const rate = parseFloat(document.getElementById('input-sip-rate').value);
-        const years = parseInt(document.getElementById('input-sip-years').value);
-        const stepUp = parseFloat(document.getElementById('input-sip-stepup').value);
-
-        document.getElementById('val-sip-amount').innerText = formatINR(P);
-        document.getElementById('val-sip-rate').innerText = rate + '%';
-        document.getElementById('val-sip-years').innerText = years + ' Years';
-        document.getElementById('val-sip-stepup').innerText = stepUp + '%';
-
-        const i = rate / 12 / 100;
-        let monthlyContribution = P;
-
-        for (let y = 0; y < years; y++) {
-          for (let m = 0; m < 12; m++) {
-            totalInvested += monthlyContribution;
-            totalValue = (totalValue + monthlyContribution) * (1 + i);
-          }
-          monthlyContribution += monthlyContribution * (stepUp / 100);
-        }
-
-      } else if (currentCalc === 'lumpsum') {
-        const P = parseFloat(document.getElementById('input-lump-amount').value);
-        const rate = parseFloat(document.getElementById('input-lump-rate').value);
-        const years = parseInt(document.getElementById('input-lump-years').value);
-
-        document.getElementById('val-lump-amount').innerText = formatINR(P);
-        document.getElementById('val-lump-rate').innerText = rate + '%';
-        document.getElementById('val-lump-years').innerText = years + ' Years';
-
-        totalInvested = P;
-        totalValue = P * Math.pow((1 + rate / 100), years);
-
-      } else if (currentCalc === 'fdrd') {
-        const P = parseFloat(document.getElementById('input-fdrd-amount').value);
-        const rate = parseFloat(document.getElementById('input-fdrd-rate').value);
-        const years = parseInt(document.getElementById('input-fdrd-years').value);
-
-        document.getElementById('val-fdrd-amount').innerText = formatINR(P);
-        document.getElementById('val-fdrd-rate').innerText = rate + '%';
-        document.getElementById('val-fdrd-years').innerText = years + ' Years';
-
-        if (fdrdMode === 'fd') {
-          totalInvested = P;
-          totalValue = P * Math.pow((1 + (rate / 400)), (4 * years));
-        } else {
-          const months = years * 12;
-          const i = rate / 12 / 100;
-          totalInvested = P * months;
-          totalValue = P * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
-        }
-      }
-
-      const returns = totalValue - totalInvested;
-      document.getElementById('res-total-value').innerText = formatINR(totalValue);
-      document.getElementById('res-invested').innerText = formatINR(totalInvested);
-      document.getElementById('res-returns').innerText = formatINR(returns);
-    }
-
-    calculate();
-  </script>
+</script>
 </body>
 </html>
