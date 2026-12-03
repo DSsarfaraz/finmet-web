@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-02T08:02:44.616Z",
+  "updated_at": "2026-12-03T03:19:06.937Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25639.55,
-      "change_pct": -0.98
+      "value": 25670,
+      "change_pct": -0.86
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83582.73,
-      "change_pct": -1.07
+      "value": 83630.69,
+      "change_pct": -1.01
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 87.37,
-      "change_pct": 1.11,
+      "value": 86.91,
+      "change_pct": -0.09,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108806,
-      "change_pct": 0.18,
+      "value": 110466,
+      "change_pct": 0.44,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3634.2,
-      "change_pct": 0.18,
+      "value": 3695.7,
+      "change_pct": 0.44,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22699.95,
-      "change_pct": -1.07
+      "price": 22715.55,
+      "change_pct": -1
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19713.05,
-      "change_pct": -0.52
+      "price": 19732,
+      "change_pct": -0.42
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63577.35,
-      "change_pct": -0.92
+      "price": 63785.55,
+      "change_pct": -0.6
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32465.45,
-      "change_pct": -2.49
+      "price": 32547.25,
+      "change_pct": -2.24
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28149.95,
-      "change_pct": -0.1
+      "price": 28199.4,
+      "change_pct": 0.08
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48885.9,
-      "change_pct": -1.5
+      "price": 48906.65,
+      "change_pct": -1.45
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11854.9,
-      "change_pct": -0.51
+      "price": 11896.55,
+      "change_pct": -0.16
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 60623.03,
-      "change_pct": 1.68
+      "price": 59272.49,
+      "change_pct": -0.59
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1694.99,
-      "change_pct": 2.01
+      "price": 1658.86,
+      "change_pct": -0.17
     }
   ],
   "news": {
@@ -87,22 +87,10 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
-            "title": "Tata Steel-Apollo deal tests power of minority investors",
+            "title": "Tata Capital to go slow on gold loans despite 500-branch expansion target",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-27/tata-steel-apollo-deal-tests-power-of-india-s-minority-investors",
-            "published_at": "2026-11-27T04:23:04Z"
-          },
-          {
-            "title": "Cracks in AI stocks weaken Wall Street’s once-reliable carry trade",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-25/stocks-meltdown-spills-into-unlikely-market-sinking-carry-trade",
-            "published_at": "2026-11-26T09:46:34Z"
-          },
-          {
-            "title": "Adani Enterprises and Adani Power plan public bond sale to raise at least $220 million",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-26/adani-firms-plan-public-bond-sale-to-raise-at-least-220-million",
-            "published_at": "2026-11-26T05:15:35Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-12-02/tata-group-s-lending-arm-turns-cautious-on-india-gold-loan-push",
+            "published_at": "2026-12-02T02:26:07Z"
           }
         ]
       },
@@ -112,41 +100,47 @@
       },
       {
         "outlet": "wsj.com",
-        "articles": [
-          {
-            "title": "I Told You to Bet the Over",
-            "source": "The Wall Street Journal",
-            "url": "https://www.wsj.com/business/nvidia-jensen-huang-white-house-9ad03961?st=HzeUyV",
-            "published_at": "2026-11-24T19:12:09Z"
-          }
-        ]
+        "articles": []
       }
     ],
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": []
+        "articles": [
+          {
+            "title": "ETMarkets Smart Talk | Three things to watch before buying a stock: Margins, cash flows and competitive advantage, says Harish Krishnan",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/markets/expert-view/etmarkets-smart-talk-three-things-to-watch-before-buying-a-stock-margins-cash-flows-and-competitive-advantage-says-harish-krishnan/articleshow/136356198.cms",
+            "published_at": "2026-12-02T03:09:43Z"
+          },
+          {
+            "title": "ETMarkets Smart Talk | Financials first, capex next, consumption last: Dheeraj Gaur on India's next market leaders",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/markets/expert-view/etmarkets-smart-talk-financials-first-capex-next-consumption-last-dheeraj-gaur-on-indias-next-market-leaders/articleshow/136356008.cms",
+            "published_at": "2026-12-02T02:59:07Z"
+          }
+        ]
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Digital payments reached 99.8% of total volumes by H1CY26: Report",
+            "title": "Stock Market LIVE: GIFT Nifty slumps 200 pts; Asia mkts extend gains on AI-trade rebound",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/economy/news/digital-payments-reached-99-8-of-total-volumes-by-h1cy26-report-126113001525_1.html",
-            "published_at": "2026-11-30T18:24:04Z"
+            "url": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html",
+            "published_at": "2026-12-02T02:33:49Z"
           },
           {
-            "title": "Healthcare sector seeks cheaper loans for expansion, execs meet RBI guv",
+            "title": "Stocks to watch: Tata Steel, APL Apollo, Paytm, Emcure Pharma, Eicher, CESC",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/budget/news/healthcare-sector-seeks-cheaper-loans-for-expansion-execs-meet-rbi-guv-126113001494_1.html",
-            "published_at": "2026-11-30T17:38:41Z"
+            "url": "https://www.business-standard.com/markets/news/stocks-to-watch-december-2-tata-steel-apl-apollo-paytm-emcure-pharma-eicher-cesc-126120200098_1.html",
+            "published_at": "2026-12-02T02:32:10Z"
           },
           {
-            "title": "Markets roar back in November; Nifty reclaims 26K after 11 months",
+            "title": "Nifty bias bullish above 25,600; Vinay Rajani picks BHEL, GE Vernova",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/markets-roar-back-in-november-nifty-reclaims-26k-after-11-months-126113001298_1.html",
-            "published_at": "2026-11-30T17:30:57Z"
+            "url": "https://www.business-standard.com/markets/news/stocks-to-buy-today-nifty-bias-bullish-above-25-600-vinay-rajani-picks-bhel-ge-vernova-126120200090_1.html",
+            "published_at": "2026-12-02T02:18:42Z"
           }
         ]
       },
@@ -154,56 +148,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Anthropic delays the training of its latest AI model over safety concerns",
+            "title": "‘Oracle of Omaha’ leaves behind a legacy of wisdom: 10 golden investing rules and money lessons from Warren Buffett",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns-11796076283379.html",
-            "published_at": "2026-11-30T22:04:42Z"
+            "url": "https://www.livemint.com/money/personal-finance/oracle-of-omaha-leaves-behind-a-legacy-of-wisdom-10-golden-investing-rules-and-money-lessons-from-warren-buffett-11796172383894.html",
+            "published_at": "2026-12-02T01:56:38Z"
           },
           {
-            "title": "SGB premature redemption December 2026: Gold bond exit dates and application deadlines",
+            "title": "Delimitation bill: why break India’s job engine?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/sgb-premature-redemption-december-2026-gold-bond-exit-dates-and-application-deadlines-11796061114008.html",
-            "published_at": "2026-11-30T18:14:08Z"
+            "url": "https://www.livemint.com/opinion/online-views/delimitation-bill-why-break-india-s-job-engine-11796139406891.html",
+            "published_at": "2026-12-02T00:30:16Z"
           },
           {
-            "title": "Multi-asset mutual funds: Why equity exposure swings from 28% to 72% across top schemes",
+            "title": "A flurry of lenders' auction ads as gold slumps, stress mounts",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/multiasset-mutual-funds-why-equity-exposure-swings-from-28-to-72-across-top-schemes-11796051594982.html",
-            "published_at": "2026-11-30T15:54:32Z"
+            "url": "https://www.livemint.com/industry/banking/banks-and-nbfcs-flood-newspapers-with-gold-auction-notices-as-prices-slip-and-stress-mounts-11796133081162.html",
+            "published_at": "2026-12-02T00:05:35Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NEWS",
+        "symbol": "BSE",
         "cap": "Large/Mid Cap",
-        "title": "Integris Medtech pricesIPO at ₹450-473/share; Mafatlal sees 5.3% premium",
-        "url": "https://www.business-standard.com/markets/ipo/integris-medtech-pricesipo-at-450-473-share-mafatlal-sees-5-3-premium-126113001493_1.html"
+        "title": "Stock market today: BSE Sensex opens 760 points down, NSE Nifty50 slides below 25,700",
+        "url": "https://timesofindia.indiatimes.com/business/india-business/sensex-stock-market-today-02-december-2026-live-updates-nse-bse-gift-nifty-50-top-gainers-losers-mcx-stocks-in-focus-market-news/liveblog/136356350.cms"
+      },
+      {
+        "symbol": "DGCA",
+        "cap": "Large/Mid Cap",
+        "title": "DGCA directs crisis-hit SpiceJet to revise winter schedule flights, keeps close vigil on operations. Here’s why",
+        "url": "https://www.livemint.com/companies/news/dgca-directs-crisis-hit-spicejet-to-revise-winter-schedule-flights-keeps-close-vigil-on-operations-here-s-why-11796179414540.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Markets roar back in November; Nifty reclaims 26K after 11 months",
-        "url": "https://www.business-standard.com/markets/news/markets-roar-back-in-november-nifty-reclaims-26k-after-11-months-126113001298_1.html"
+        "title": "Dec opens with a correction, some lock in Nov gains",
+        "url": "https://m.economictimes.com/markets/stocks/news/dec-opens-with-a-correction-some-lock-in-nov-gains/articleshow/136354261.cms"
       },
       {
-        "symbol": "ITC",
+        "symbol": "GIFT",
         "cap": "Large/Mid Cap",
-        "title": "British American Tobacco exits ITC Hotels, offloads 6.3% stake for Rs 2,340 crore",
-        "url": "https://m.economictimes.com/markets/stocks/news/british-american-tobacco-exits-itc-hotels-offloads-6-3-stake-for-rs-2340-crore/articleshow/136302560.cms"
+        "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a negative start; Asian shares trade higher",
+        "url": "https://m.economictimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-lenskart-share-price-02-december-2026/liveblog/136354615.cms"
       },
       {
-        "symbol": "BAT",
+        "symbol": "CNC",
         "cap": "Large/Mid Cap",
-        "title": "BAT exits ITC Hotels with ₹2,367 crore through pre-market block deal",
-        "url": "https://www.business-standard.com/companies/news/bat-exits-itc-hotels-with-2-367-crore-through-pre-market-block-deal-126113001343_1.html"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "Ultratopcolux sells Urban Company shares worth Rs 122 crore",
-        "url": "https://m.economictimes.com/markets/stocks/news/ultratopcolux-sells-urban-company-shares-worth-rs-122-crore/articleshow/136300576.cms"
+        "title": "Sensex today | Stock Market Live: Stock to buy today: Jyoti CNC Automation",
+        "url": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-2nd-december-2026/article71765417.ece"
       }
     ]
   }
