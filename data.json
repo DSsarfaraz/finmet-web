@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-03T12:40:14.272Z",
+  "updated_at": "2026-12-04T04:53:55.032Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25648.5,
-      "change_pct": -0.08
+      "value": 25688.05,
+      "change_pct": 0.15
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83367.37,
-      "change_pct": -0.31
+      "value": 83484.03,
+      "change_pct": 0.14
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 85.67,
-      "change_pct": -1.52,
+      "value": 83.55,
+      "change_pct": -0.96,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 112816,
-      "change_pct": 2.59,
+      "value": 110649,
+      "change_pct": -1.68,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3774.7,
-      "change_pct": 2.59,
+      "value": 3707.5,
+      "change_pct": -1.68,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22725.3,
-      "change_pct": 0.04
+      "price": 22633.25,
+      "change_pct": -0.41
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19758,
-      "change_pct": 0.13
+      "price": 19706.25,
+      "change_pct": -0.26
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63275.7,
-      "change_pct": -0.8
+      "price": 63852.35,
+      "change_pct": 0.91
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32296.95,
-      "change_pct": -0.77
+      "price": 32912.3,
+      "change_pct": 1.91
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28128.9,
-      "change_pct": -0.25
+      "price": 27959.3,
+      "change_pct": -0.6
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48801.15,
-      "change_pct": -0.22
+      "price": 48896.3,
+      "change_pct": 0.19
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11823.8,
-      "change_pct": -0.61
+      "price": 11759.7,
+      "change_pct": -0.54
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 51861.1,
-      "change_pct": -11.9
+      "price": 51718.37,
+      "change_pct": -12.15
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1511.84,
-      "change_pct": -8.1
+      "price": 1574.44,
+      "change_pct": -4.29
     }
   ],
   "news": {
@@ -87,10 +87,22 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
-            "title": "Tata Capital to go slow on gold loans despite 500-branch expansion target",
+            "title": "RBI likely to raise rates for second straight meeting to curb inflation",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-02/tata-group-s-lending-arm-turns-cautious-on-india-gold-loan-push",
-            "published_at": "2026-12-02T02:26:07Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-12-03/india-s-rbi-set-for-a-second-consecutive-interest-rate-hike",
+            "published_at": "2026-12-03T03:57:54Z"
+          },
+          {
+            "title": "Fund managers around the world remember Buffett’s personal touch",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-02/fund-managers-around-the-world-remember-buffett-s-personal-touch",
+            "published_at": "2026-12-02T05:51:23Z"
+          },
+          {
+            "title": "Warren Buffett’s Oracle calls, big wins and rare flops that built his legacy",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-02/buffett-s-oracle-calls-big-wins-and-rare-flops-built-his-legacy",
+            "published_at": "2026-12-02T04:31:59Z"
           }
         ]
       },
@@ -108,16 +120,10 @@
         "outlet": "economictimes.indiatimes.com",
         "articles": [
           {
-            "title": "ETMarkets Smart Talk | Three things to watch before buying a stock: Margins, cash flows and competitive advantage, says Harish Krishnan",
+            "title": "RBI suspense: Can Indian markets afford a surprise 50-bps rate hike after their strongest rally in years?",
             "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/markets/expert-view/etmarkets-smart-talk-three-things-to-watch-before-buying-a-stock-margins-cash-flows-and-competitive-advantage-says-harish-krishnan/articleshow/136356198.cms",
-            "published_at": "2026-12-02T03:09:43Z"
-          },
-          {
-            "title": "ETMarkets Smart Talk | Financials first, capex next, consumption last: Dheeraj Gaur on India's next market leaders",
-            "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/markets/expert-view/etmarkets-smart-talk-financials-first-capex-next-consumption-last-dheeraj-gaur-on-indias-next-market-leaders/articleshow/136356008.cms",
-            "published_at": "2026-12-02T02:59:07Z"
+            "url": "https://m.economictimes.com/markets/stocks/news/rbi-suspense-can-indian-markets-afford-a-surprise-50-bps-rate-hike-after-their-strongest-rally-in-years/articleshow/136400932.cms",
+            "published_at": "2026-12-03T04:32:25Z"
           }
         ]
       },
@@ -125,22 +131,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Stock Market LIVE: GIFT Nifty slumps 200 pts; Asia mkts extend gains on AI-trade rebound",
+            "title": "This technical ratio suggests Nifty may consolidate for the next few weeks",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html",
-            "published_at": "2026-12-02T02:33:49Z"
+            "url": "https://www.business-standard.com/markets/news/nifty-outlook-this-technical-ratio-suggests-nifty-may-consolidate-for-the-next-few-weeks-126120300164_1.html",
+            "published_at": "2026-12-03T04:09:28Z"
           },
           {
-            "title": "Stocks to watch: Tata Steel, APL Apollo, Paytm, Emcure Pharma, Eicher, CESC",
+            "title": "Jio Platforms shares gain 2% on Accenture JV; MOFSL decodes deal impact",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/stocks-to-watch-december-2-tata-steel-apl-apollo-paytm-emcure-pharma-eicher-cesc-126120200098_1.html",
-            "published_at": "2026-12-02T02:32:10Z"
+            "url": "https://www.business-standard.com/markets/news/jio-platforms-shares-gain-2-on-accenture-jv-mofsl-decodes-deal-impact-126120300161_1.html",
+            "published_at": "2026-12-03T04:03:41Z"
           },
           {
-            "title": "Nifty bias bullish above 25,600; Vinay Rajani picks BHEL, GE Vernova",
+            "title": "RBI set to deliver second consecutive rate hike amid inflation concerns",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/stocks-to-buy-today-nifty-bias-bullish-above-25-600-vinay-rajani-picks-bhel-ge-vernova-126120200090_1.html",
-            "published_at": "2026-12-02T02:18:42Z"
+            "url": "https://www.business-standard.com/economy/news/rbi-set-to-deliver-second-consecutive-rate-hike-amid-inflation-concerns-126120300115_1.html",
+            "published_at": "2026-12-03T03:28:44Z"
           }
         ]
       },
@@ -148,56 +154,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "‘Oracle of Omaha’ leaves behind a legacy of wisdom: 10 golden investing rules and money lessons from Warren Buffett",
+            "title": "Have FD with Bajaj Finance, Shriram Finance or other NBFCs? 3 RBI rule changes you should know",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/oracle-of-omaha-leaves-behind-a-legacy-of-wisdom-10-golden-investing-rules-and-money-lessons-from-warren-buffett-11796172383894.html",
-            "published_at": "2026-12-02T01:56:38Z"
+            "url": "https://www.livemint.com/money/personal-finance/have-fd-with-bajaj-finance-shriram-finance-or-other-nbfcs-3-rbi-rule-changes-you-should-know-11796263436702.html",
+            "published_at": "2026-12-03T03:35:31Z"
           },
           {
-            "title": "Delimitation bill: why break India’s job engine?",
+            "title": "Bank holiday today: Are SBI, HDFC branches in Panaji closed on Thursday, 3 December, for St Francis Xavier's feast?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/opinion/online-views/delimitation-bill-why-break-india-s-job-engine-11796139406891.html",
-            "published_at": "2026-12-02T00:30:16Z"
+            "url": "https://www.livemint.com/money/bank-holiday-today-sbi-hdfc-icici-branches-panaji-goa-closed-thursday-3-december-st-francis-xaviers-feast-rbi-calendar-11796264745907.html",
+            "published_at": "2026-12-03T03:08:09Z"
           },
           {
-            "title": "A flurry of lenders' auction ads as gold slumps, stress mounts",
+            "title": "Quant Mutual Fund picks silver in November, points to bottoming out of precious metal prices in Q4 2026: Check details",
             "source": "Livemint",
-            "url": "https://www.livemint.com/industry/banking/banks-and-nbfcs-flood-newspapers-with-gold-auction-notices-as-prices-slip-and-stress-mounts-11796133081162.html",
-            "published_at": "2026-12-02T00:05:35Z"
+            "url": "https://www.livemint.com/money/personal-finance/quant-mutual-fund-picks-silver-in-november-points-to-bottoming-out-of-precious-metal-prices-in-q4-2026-check-details-11796258814899.html",
+            "published_at": "2026-12-03T02:05:39Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "BSE",
+        "symbol": "IPO",
         "cap": "Large/Mid Cap",
-        "title": "Stock market today: BSE Sensex opens 760 points down, NSE Nifty50 slides below 25,700",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/sensex-stock-market-today-02-december-2026-live-updates-nse-bse-gift-nifty-50-top-gainers-losers-mcx-stocks-in-focus-market-news/liveblog/136356350.cms"
-      },
-      {
-        "symbol": "DGCA",
-        "cap": "Large/Mid Cap",
-        "title": "DGCA directs crisis-hit SpiceJet to revise winter schedule flights, keeps close vigil on operations. Here’s why",
-        "url": "https://www.livemint.com/companies/news/dgca-directs-crisis-hit-spicejet-to-revise-winter-schedule-flights-keeps-close-vigil-on-operations-here-s-why-11796179414540.html"
+        "title": "Foodlink F&B Holdings makes tepid debut, up less than 1% from IPO price",
+        "url": "https://www.business-standard.com/markets/news/foodlink-f-b-holdings-share-price-makes-tepid-debut-up-less-than-1-from-ipo-price-126120300219_1.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Dec opens with a correction, some lock in Nov gains",
-        "url": "https://m.economictimes.com/markets/stocks/news/dec-opens-with-a-correction-some-lock-in-nov-gains/articleshow/136354261.cms"
+        "title": "Happiest Minds shares jump 13%. What’s sparking the rally?",
+        "url": "https://m.economictimes.com/markets/stocks/news/happiest-minds-shares-jump-13-whats-sparking-the-rally/articleshow/136401376.cms"
       },
       {
-        "symbol": "GIFT",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a negative start; Asian shares trade higher",
-        "url": "https://m.economictimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-lenskart-share-price-02-december-2026/liveblog/136354615.cms"
+        "title": "Piramal Pharma hits 52-week high, zooms 94% from March low; here's why",
+        "url": "https://www.business-standard.com/markets/news/piramal-pharma-hits-52-week-high-zooms-94-from-march-low-here-s-why-126120300192_1.html"
       },
       {
-        "symbol": "CNC",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Sensex today | Stock Market Live: Stock to buy today: Jyoti CNC Automation",
-        "url": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-2nd-december-2026/article71765417.ece"
+        "title": "Craftsman Automation commences commercial operations of Phase II at its Kothavadi manufacturing facility",
+        "url": "https://www.thehindubusinessline.com/companies/craftsman-automation-commences-commercial-operations-of-phase-ii-at-its-kothavadi-manufacturing-facility/article71771847.ece"
+      },
+      {
+        "symbol": "IPO",
+        "cap": "Large/Mid Cap",
+        "title": "Milestone Gears to launch ₹975-cr IPO on Dec 8; price band fixed at ₹211-222",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/milestone-gears-to-launch-975-cr-ipo-on-dec-8-price-band-fixed-at-211-222/article71771821.ece"
       }
     ]
   }
