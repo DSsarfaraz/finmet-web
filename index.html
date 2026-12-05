@@ -1,240 +1,624 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Finmet - Simplifying Finance</title>
-<meta name="description" content="Finmet: a free 8-module investing course with certificate, Portfolio X-Ray, daily market news and sector reports for Indian investors.">
+<title>Finmet Landing Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Finmet: a foundation course for beginners who want the confidence to stay in the market and build real wealth, plus Portfolio X-Ray, daily market news and sector reports.">
 <link rel="icon" type="image/png" href="finmet_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root,html.dark{--bg:#000;--fg:#E4E4E7;--head:#fff;--mut:#A1A1AA;--surface:#0C0C0E;--surface2:#16161A;--line:rgba(255,255,255,.08);--lineb:rgba(255,255,255,.16);--em:#10B981;--acc:#34D399;--btn:#10B981;--btnt:#00110A;--hl:#34D399;--nav:rgba(0,0,0,.85);--tick:#050505;--up:#34D399;--down:#FB7185;color-scheme:dark}
-html.light-theme{--bg:#fff;--fg:#334155;--head:#0B1D3A;--mut:#64748B;--surface:#F8FAFC;--surface2:#F1F5F9;--line:#E5EAF2;--lineb:#CBD5E1;--em:#0F9F6E;--acc:#0B1D3A;--btn:#0B1D3A;--btnt:#fff;--hl:#D93025;--nav:rgba(255,255,255,.88);--tick:#F8FAFC;--up:#0F9D58;--down:#D93025;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
-h1,h2,h3{color:var(--head);margin:0;line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+/* Layout concept: dark-first, one hero with a live compounding calculator, a module explorer, then proof, tools, FAQ and a closing call to action. */
+:root{
+  --bg:#060908; --bg2:#0A100D; --surface:#0E1713; --surface2:#15211B;
+  --line:rgba(255,255,255,.09); --lineb:rgba(255,255,255,.2);
+  --fg:#D9E3DD; --head:#FFFFFF; --mut:#8FA196;
+  --em:#1FC57F; --em-d:#0F9F6E; --on-em:#03130B; --amb:#F2B544; --down:#FB7185;
+  --glow:rgba(31,197,127,.16); --nav:rgba(6,9,8,.78);
+  --f-display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --f-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F6F9F7; --bg2:#ECF3EF; --surface:#FFFFFF; --surface2:#EEF4F0;
+    --line:rgba(11,29,58,.1); --lineb:rgba(11,29,58,.22);
+    --fg:#2B3A34; --head:#0B1D3A; --mut:#586A61;
+    --em:#0F9F6E; --em-d:#0B7F58; --on-em:#FFFFFF; --amb:#A86A0C; --down:#D93025;
+    --glow:rgba(15,159,110,.14); --nav:rgba(246,249,247,.82); color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F6F9F7; --bg2:#ECF3EF; --surface:#FFFFFF; --surface2:#EEF4F0;
+  --line:rgba(11,29,58,.1); --lineb:rgba(11,29,58,.22);
+  --fg:#2B3A34; --head:#0B1D3A; --mut:#586A61;
+  --em:#0F9F6E; --em-d:#0B7F58; --on-em:#FFFFFF; --amb:#A86A0C; --down:#D93025;
+  --glow:rgba(15,159,110,.14); --nav:rgba(246,249,247,.82); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--f-display);color:var(--head);margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .hide{display:none!important}
-.tick{background:var(--tick);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:12px}
-#home-ticker{display:inline-flex;padding:7px 0;animation:tk 60s linear infinite}#home-ticker:hover{animation-play-state:paused}
-@keyframes tk{to{transform:translateX(-50%)}}
-.tchip{display:inline-flex;gap:8px;align-items:center;padding:0 18px;border-right:1px solid var(--line)}.tchip .l{color:var(--mut);font-weight:600;text-transform:uppercase}.tchip .v{color:var(--head);font-weight:700}.tchip .u{color:var(--mut)}.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
-header.nav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.nav .in{height:64px;display:flex;align-items:center;gap:8px}
-.brand img{height:36px;width:auto;display:block;border-radius:7px}
-.menu{display:none;align-items:center;gap:2px;margin-left:18px;font-size:14px;font-weight:600}
-@media(min-width:820px){.menu{display:flex}}
-.ml{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;color:var(--mut);transition:.15s}.ml:hover{color:var(--head);background:var(--surface)}
-.dot{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:99px}
-.d-live{color:var(--down);background:color-mix(in srgb,var(--down) 14%,transparent)}.d-new{color:var(--em);background:color-mix(in srgb,var(--em) 14%,transparent)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em)}
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(28px,4vw,42px);margin-top:10px}
+.sec-h p{color:var(--mut);margin-top:14px;font-size:17px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:14px 26px;border-radius:12px;border:1px solid transparent;background:var(--em);color:var(--on-em);font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px -10px var(--em)}
+.btn.sec{background:transparent;color:var(--head);border-color:var(--lineb)}
+.btn.sec:hover{background:var(--surface);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px;border-radius:10px}
+.btn.gbtn{width:100%;background:#fff;color:#1f2937;border-color:#CBD5E1}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
+
+/* header */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:8px;height:68px}
+.brand img{height:34px;width:auto;display:block}
+:root[data-theme="light"] .brand img{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .brand img{filter:invert(1) hue-rotate(180deg)}}
+.brand .wm{font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--head);letter-spacing:-.03em}
+.menu{display:none;gap:2px;margin-left:22px;font-size:14px;font-weight:600}
+.menu a{padding:8px 12px;border-radius:8px;color:var(--mut);transition:.15s}
+.menu a:hover{color:var(--head);background:var(--surface)}
+@media(min-width:900px){.menu{display:flex}}
 .sp{flex:1}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:99px;border:1px solid transparent;background:var(--btn);color:var(--btnt);font-weight:700;font-size:15px;transition:transform .15s,opacity .2s}
-.btn:hover{opacity:.9;transform:translateY(-1px)}
-.btn.sec{background:transparent;color:var(--head);border-color:var(--lineb)}.btn.sec:hover{background:var(--surface);opacity:1}
-.btn.sm{padding:9px 18px;font-size:14px}
-.ib{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;background:none;border:0;color:var(--mut)}.ib:hover{background:var(--surface);color:var(--head)}
-.who{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--head)}.who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-#mm{border-top:1px solid var(--line);padding:10px 0 16px;display:grid;gap:2px}
-#mm a{display:flex;justify-content:space-between;align-items:center;padding:14px 8px;border-radius:10px;font-weight:600;font-size:15px}#mm a:hover{background:var(--surface)}
-@media(min-width:820px){#mm,#burger{display:none!important}}
-.hero{text-align:center;padding:84px 0 60px;max-width:760px;margin:0 auto}
-.hero h1{font-size:clamp(28px,4.6vw,48px);font-weight:700;min-height:4.4em;margin:0 0 22px}@media(min-width:760px){.hero h1{min-height:3.3em}}
-#typing{color:var(--hl)}.caret{color:var(--em);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
-.hero p{color:var(--mut);font-size:17px;margin:0 auto 32px;max-width:540px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-section.blk{padding:28px 0}
-.course{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:40px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
-.course .tx{flex:1 1 380px;min-width:0}
-.course h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 14px}
-.meta{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--em)}.meta i{font-size:13px}
-.fn{font-size:12px;color:var(--mut);margin:12px 0 0}
-.course .act{flex:none;display:grid;gap:10px;justify-items:start}
-.tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.tool{display:block;padding:26px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:.18s}
-.tool:hover{border-color:var(--lineb);transform:translateY(-2px)}
-.tool .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:16px;margin-bottom:18px;background:var(--surface2);color:var(--em)}
-.tool h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:10px}.tool p{margin:0;font-size:14px;color:var(--mut)}
-.quote{text-align:center;padding:44px 0 20px;max-width:720px;margin:0 auto}
-.quote p{font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--head);margin:0 0 14px;line-height:1.4;min-height:2.9em}
-.quote .by{font-size:13px;color:var(--mut)}.quote .by b{color:var(--head);font-weight:600}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:18px}.dots button{width:6px;height:6px;border-radius:99px;border:0;background:var(--lineb);padding:0;transition:.25s}.dots button.on{width:20px;background:var(--head)}
-.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:none;border:0;color:var(--mut)}
+.ib:hover{background:var(--surface);color:var(--head)}
+.who{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--head)}
+.who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+#mnav{border-top:1px solid var(--line);padding:8px 0 16px;display:grid;gap:2px}
+#mnav a{padding:14px 8px;border-radius:10px;font-weight:600}
+#mnav a:hover{background:var(--surface)}
+@media(min-width:900px){#burger,#mnav{display:none!important}}
+.signin{display:none}
+@media(min-width:560px){.signin{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(44px,7vw,92px) clamp(48px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:90%;background:radial-gradient(60% 60% at 18% 0%,var(--glow),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.05fr .95fr;gap:56px}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--fg)}
+.pill b{background:var(--em);color:var(--on-em);border-radius:99px;padding:2px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,5.2vw,58px);margin:20px 0 20px;font-weight:800}
+.hero h1{min-height:4.4em}
+.hero h1 em{font-style:normal;color:var(--em)}
+.caret{color:var(--em);font-weight:400;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-size:13px;color:var(--mut)}
+.micro span{display:inline-flex;align-items:center;gap:7px}
+.micro svg{color:var(--em)}
+
+/* calculator card */
+.calc{background:var(--surface);border:1px solid var(--lineb);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px var(--line);min-width:0}
+.calc h3{font-size:19px;margin-bottom:4px}
+.calc .sub{font-size:13px;color:var(--mut);margin-bottom:22px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--head);margin-bottom:6px}
+.row output{color:var(--em);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--em);margin:0 0 18px;height:6px}
+.out{margin-top:6px;padding-top:20px;border-top:1px solid var(--line)}
+.out .big{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5vw,46px);color:var(--head);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.out .cap{font-size:13px;color:var(--mut);margin:6px 0 16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;gap:5px;font-size:12px;color:var(--mut)}
+.bar .t{display:flex;justify-content:space-between;gap:10px}
+.bar .t b{color:var(--head);font-variant-numeric:tabular-nums}
+.bar .tr{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.fill.a{background:linear-gradient(90deg,var(--em-d),var(--em))}
+.fill.b{background:var(--mut);opacity:.7}
+.fill.c{background:var(--amb)}
+.fine{font-size:11.5px;color:var(--mut);margin-top:16px;line-height:1.5}
+
+/* proof strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(min-width:760px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+.strip .it{padding:24px 8px;text-align:left}
+@media(min-width:760px){.strip .it{padding:30px 24px;border-left:1px solid var(--line)}.strip .it:first-child{border-left:0;padding-left:0}}
+.strip b{display:block;font-family:var(--f-display);font-size:clamp(26px,3.4vw,36px);color:var(--head);letter-spacing:-.03em;line-height:1.1}
+.strip span{font-size:13px;color:var(--mut)}
+
+/* mistakes */
+.mist{display:grid;gap:16px}
+@media(min-width:860px){.mist{grid-template-columns:repeat(3,1fr)}}
+.m{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.m .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--down)}
+.m h3{font-size:21px;margin:10px 0 8px}
+.m p{color:var(--mut);font-size:15px}
+.m .fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--fg)}
+.m .fix b{color:var(--em)}
+
+/* explorer */
+.explore{display:grid;gap:18px}
+@media(min-width:900px){.explore{grid-template-columns:340px 1fr;gap:28px;align-items:start}}
+.tabs{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.tabs{grid-template-columns:1fr}}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:.15s;min-width:0}
+.tab:hover{border-color:var(--lineb)}
+.tab .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;background:var(--surface2);color:var(--mut)}
+.tab span.l{font-size:14px;font-weight:600;color:var(--head);line-height:1.3;min-width:0}
+.tab[aria-selected="true"]{border-color:var(--em);background:linear-gradient(135deg,var(--glow),var(--surface))}
+.tab[aria-selected="true"] .n{background:var(--em);color:var(--on-em)}
+.panel{padding:clamp(22px,3vw,34px);border:1px solid var(--lineb);border-radius:24px;background:var(--surface);min-width:0}
+.panel .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--surface2);color:var(--head)}
+.chip.g{background:var(--glow);color:var(--em)}
+.panel h3{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.panel .d{color:var(--mut);margin-bottom:20px}
+.panel ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.panel li svg{flex:none;margin-top:4px;color:var(--em)}
+.lbl{font-size:12px!important;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--em)!important;margin-bottom:10px!important}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.topics .chip{font-size:13px;padding:7px 14px;font-weight:600}
+.prac{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.prac div{padding:14px;border-radius:14px;background:var(--surface2);font-size:13px;color:var(--mut)}
+.prac b{display:block;color:var(--head);font-size:14px;margin-bottom:2px}
+
+/* level 2 + steps */
+.l2{margin-top:24px;padding:clamp(22px,3vw,32px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,var(--surface),var(--bg2));display:grid;gap:18px}
+@media(min-width:900px){.l2{grid-template-columns:1fr 1.3fr;align-items:center}}
+.l2 h3{font-size:26px;margin:8px 0}
+.l2 p{color:var(--mut);font-size:15px}
+.l2 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.l2 .lock{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--amb)}
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--em);color:var(--on-em);font-family:var(--f-display);font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--mut)}
+
+/* certificate */
+.cert-wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.cert-wrap{grid-template-columns:1fr 1fr;gap:56px}}
+.cert{position:relative;aspect-ratio:1.414;width:100%;max-width:560px;border-radius:14px;padding:3.2%;background:#FBF8EF;color:#2a2418;border:1px solid #D9C98F;box-shadow:0 30px 70px -30px rgba(0,0,0,.65);overflow:hidden;container-type:inline-size}
+.cert::before{content:"";position:absolute;inset:2.6%;border:2px solid #C9A64A;border-radius:6px;pointer-events:none}
+.cert .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding:3% 4%}
+.cert .tag{font-size:max(7px,1.9cqw);letter-spacing:.3em;text-transform:uppercase;color:#8a6d1f;font-weight:700}
+.cert .ttl{font-family:var(--f-display);font-weight:800;font-size:max(14px,5.4cqw);line-height:1.05;color:#1a2a22}
+.cert .nm{font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;font-size:max(16px,6.4cqw);color:#1B3FC4}
+.cert .sm{font-size:max(7px,1.9cqw);color:#5b5340;max-width:80%}
+.cert .ft{width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:max(6px,1.6cqw);color:#6b6350}
+.cert .qr{width:max(26px,9cqw);height:max(26px,9cqw);background:
+ conic-gradient(#111 25%,transparent 0 50%,#111 0 75%,transparent 0) 0 0/33% 33%, #fff;border:1px solid #bbb;border-radius:3px}
+.cert .stamp{position:absolute;top:6%;right:5%;font-size:max(7px,1.7cqw);font-weight:800;letter-spacing:.14em;color:#b3402f;border:1.5px solid #b3402f;border-radius:5px;padding:2px 7px;transform:rotate(8deg);text-transform:uppercase}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;margin-top:5px;color:var(--em)}
+
+/* tools */
+.tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tool{display:flex;flex-direction:column;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:.18s;min-width:0}
+.tool:hover{border-color:var(--lineb);transform:translateY(-3px)}
+.tool .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--glow);color:var(--em);margin-bottom:18px}
+.tool h3{font-size:18px;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tool p{font-size:14px;color:var(--mut);flex:1}
+.tool .go{margin-top:16px;font-size:14px;font-weight:700;color:var(--em)}
+.dot{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.dot.live{color:var(--down);background:color-mix(in srgb,var(--down) 14%,transparent)}
+.dot.new{color:var(--em);background:var(--glow)}
+
+/* blog */
+.blog{display:grid;gap:22px;padding:clamp(24px,4vw,40px);border-radius:24px;border:1px solid color-mix(in srgb,var(--amb) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--amb) 10%,var(--surface)),var(--surface))}
+@media(min-width:800px){.blog{grid-template-columns:1fr auto;align-items:center}}
+.blog .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amb)}
+.blog h3{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.blog p{color:var(--mut);max-width:620px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:0 20px}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;color:var(--head);display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--em);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mut);font-size:15px}
+
+/* final cta */
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(40px,7vw,72px) 20px;border-radius:28px;border:1px solid var(--lineb);background:radial-gradient(70% 120% at 50% 0%,var(--glow),transparent 70%),var(--surface)}
+.final h2{font-size:clamp(30px,5vw,50px);max-width:720px;margin:0 auto 14px}
+.final p{color:var(--mut);max-width:520px;margin:0 auto 28px;font-size:17px}
+.final .cta{justify-content:center;margin-top:0}
+
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:36px 44px;font-size:13px;color:var(--mut)}
+footer .in{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+footer a:hover,footer button:hover{color:var(--head)}
+footer button{background:none;border:0;padding:0;font-weight:600}
+footer .disc{max-width:760px;line-height:1.6}
+
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
 .md{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--lineb);border-radius:24px;padding:32px;position:relative;box-shadow:0 30px 80px -30px #000}
-.md.wide{max-width:720px}.x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:18px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--surface2);color:var(--head);text-align:left;padding:12px;font-size:12px;text-transform:uppercase}td{padding:12px;border-top:1px solid var(--line)}.tw{overflow-x:auto}
-.lock{width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:20px;color:var(--em);margin-bottom:16px}
-.md h3{font-size:21px;margin-bottom:8px}.md p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.md.wide{max-width:720px}
+.x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--mut);width:36px;height:36px;border-radius:50%}
+.x:hover{background:var(--surface);color:var(--head)}
+.md h3{font-size:22px;margin-bottom:8px;padding-right:24px}
+.md p{color:var(--mut);font-size:14px;margin-bottom:16px}
 .note{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13px;margin-bottom:16px}
-.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--head)}
-.gbtn{width:100%;background:#fff;color:#1f2937;border:1px solid #CBD5E1}.gbtn:hover{background:#F8FAFC;opacity:1}
+.lock-i{width:48px;height:48px;border-radius:14px;background:var(--glow);display:grid;place-items:center;color:var(--em);margin-bottom:16px}
 .fi{width:100%;background:var(--bg);color:var(--head);border:1px solid var(--lineb);border-radius:12px;padding:12px;font:inherit;font-size:15px}
-.fi:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--em);outline-offset:2px}
 .err{color:var(--down);font-size:13px;min-height:20px;margin:6px 0}
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .2s}.fab:hover{transform:scale(1.07)}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 34px;color:var(--mut);font-size:13px}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:20px;font-weight:600}footer a:hover,footer button:hover{color:var(--head)}footer button{background:none;border:0;padding:0;color:inherit;font-weight:600}
-@media(max-width:560px){.course{padding:28px 22px}.hero{padding:56px 0 44px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cc{font-size:15px;font-weight:700;padding:0 14px;border-radius:12px;background:var(--surface2);color:var(--head);display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--surface2);color:var(--head);text-align:left;padding:12px;font-size:12px;text-transform:uppercase}td{padding:12px;border-top:1px solid var(--line)}.tw{overflow-x:auto}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="tick" aria-label="Live market ticker"><div id="home-ticker"></div></div>
-<a class="fab" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" aria-label="Join the Finmet WhatsApp community"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="fab" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" aria-label="Join the Finmet WhatsApp community">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9 9 0 1 1 7.1 3.8Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.800 11.800 0 0 0 4.500 4c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
 
 <header class="nav">
   <div class="wrap in">
-    <a class="brand" href="https://www.finmet.org" aria-label="Finmet home"><img src="finmet_logo.png" alt="Finmet" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Finmet',style:'font-size:22px;color:var(--head)'}))"></a>
+    <a class="brand" href="index.html" aria-label="Finmet home"><img src="finmet_logo.png" alt="Finmet" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'finmet'}))"></a>
     <nav class="menu" aria-label="Main">
-      <a class="ml" href="overlap.html">Portfolio X-Ray</a>
-      <a class="ml" href="Daily_News.html">Daily News <span class="dot d-live">Live</span></a>
-      <a class="ml" href="sector_q2.html">Q2 Sector Report <span class="dot d-new">New</span></a>
-      <a class="ml" href="finmet_learner.html" data-course>Learning Hub</a>
+      <a href="#path">Course</a>
+      <a href="overlap.html">Portfolio X-Ray</a>
+      <a href="Daily_News.html">Daily News</a>
+      <a href="sector_q2.html">Q2 Sector Report</a>
+      <a href="News_Blog.html">Blog</a>
     </nav>
     <div class="sp"></div>
-    <a href="login.html" id="auth-nav-signed-out" class="btn sm">Sign in</a>
-    <a href="login.html" id="auth-nav-signed-in" class="who hide"><img id="auth-nav-avatar" src="" alt=""><span id="auth-nav-name"></span></a>
-    <button class="ib" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light or dark theme"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
-    <button class="ib" id="burger" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false"><i id="menu-icon" class="fa-solid fa-bars"></i></button>
+    <a href="login.html" id="auth-out" class="btn sec sm signin">Sign in</a>
+    <a href="login.html" id="auth-in" class="who hide"><img id="auth-avatar" src="" alt=""><span id="auth-name"></span></a>
+    <a href="finmet_learner.html" data-course class="btn sm">Start learning</a>
+    <button class="ib" id="theme-btn" aria-label="Toggle light or dark theme">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="ib" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
-  <div id="mm" class="wrap hide">
-    <a href="finmet_learner.html" data-course><span>Learning Hub</span><span class="dot d-new">Free</span></a>
-    <a href="overlap.html"><span>Portfolio X-Ray</span></a>
-    <a href="Daily_News.html"><span>Daily News</span><span class="dot d-live">Live</span></a>
-    <a href="sector_q2.html"><span>Q2 Sector Report</span><span class="dot d-new">New</span></a>
+  <div class="wrap hide" id="mnav">
+    <a href="#path">Course</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Q2 Sector Report</a><a href="News_Blog.html">Blog</a><a href="login.html">Sign in</a>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section class="hero">
-    <h1 aria-live="off"><span id="typing"></span><span class="caret">|</span></h1>
-    <p>Learn investing the simple way, then put it to work with tools built for Indian investors.</p>
-    <div class="cta">
-      <a href="finmet_learner.html" class="btn" data-course>Start learning <i class="fa-solid fa-arrow-right"></i></a>
-      <a href="overlap.html" class="btn sec">Try Portfolio X-Ray</a>
-    </div>
-  </section>
-
-  <section class="blk" id="learner">
-    <div class="course">
-      <div class="tx">
-        <h2 id="course-title">Let's build the real foundation before you start Investing and Earn Certificate</h2>
-        <span class="meta"><i class="fa-solid fa-graduation-cap"></i> 8 Modules · 4 Hours*</span>
-        <p class="fn">*Approximate self-paced learning time. Free with Google sign-in and your mobile number.</p>
+    <div class="wrap">
+      <div>
+        <span class="pill"><b>Foundation</b> 8 modules, then a certificate</span>
+        <h1 aria-label="Your first investment should come after your first lesson.">Your first investment should <span aria-hidden="true"><em id="typed">come after your first lesson.</em><span class="caret">|</span></span></h1>
+        <p class="lead">Finmet's foundation course is for anyone who is starting out, or who wants enough confidence to stay in the market and build real wealth, not just noise. Real case studies, quizzes and calculators, about 30 minutes a module.</p>
+        <div class="cta">
+          <a href="finmet_learner.html" data-course class="btn">Start the course
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="overlap.html" class="btn sec">Try Portfolio X-Ray</a>
+        </div>
+        <div class="micro">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Quick Google sign-in</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>For absolute beginners</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Self-paced, about 4 hours</span>
+        </div>
       </div>
-      <div class="act"><a href="finmet_learner.html" class="btn" data-course>Join the course <i class="fa-solid fa-arrow-right"></i></a></div>
+
+      <div class="calc" id="calc" aria-labelledby="calc-h">
+        <h3 id="calc-h">What could a monthly SIP become?</h3>
+        <p class="sub">Move the sliders. This is the idea behind Module 1.</p>
+        <label class="row" for="c-sip">Monthly SIP <output id="o-sip">₹10,000</output></label>
+        <input id="c-sip" type="range" min="1000" max="100000" step="500" value="10000">
+        <label class="row" for="c-yrs">Years <output id="o-yrs">15 years</output></label>
+        <input id="c-yrs" type="range" min="1" max="30" step="1" value="15">
+        <label class="row" for="c-ret">Assumed yearly return <output id="o-ret">12%</output></label>
+        <input id="c-ret" type="range" min="6" max="15" step="0.5" value="12">
+        <div class="out" aria-live="polite">
+          <div class="big" id="r-val">₹50.4 L</div>
+          <div class="cap" id="r-cap">after 15 years. You invest ₹18.0 L, the rest is growth.</div>
+          <div class="bars">
+            <div class="bar"><div class="t"><span>SIP at <span id="r-lbl">12%</span></span><b id="r-a">₹50.4 L</b></div><div class="tr"><div class="fill a" id="b-a"></div></div></div>
+            <div class="bar"><div class="t"><span>Fixed deposit at 6.5%</span><b id="r-b">₹30.5 L</b></div><div class="tr"><div class="fill b" id="b-b"></div></div></div>
+            <div class="bar"><div class="t"><span>Money you put in</span><b id="r-c">₹18.0 L</b></div><div class="tr"><div class="fill c" id="b-c"></div></div></div>
+          </div>
+        </div>
+        <p class="fine">Illustrative maths with a steady return, not a forecast. Real returns vary and can be negative. Education only, not investment advice.</p>
+      </div>
     </div>
   </section>
 
-  <section class="blk">
-    <div class="tools">
-      <a href="overlap.html" class="tool"><div class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Portfolio X-Ray</h3><p>Spot hidden duplication across your equity funds before you invest.</p></a>
-      <a href="Daily_News.html" class="tool"><div class="ic"><i class="fa-solid fa-newspaper"></i></div><h3>Daily News <span class="dot d-live">Live</span></h3><p>Market headlines and context, refreshed every day.</p></a>
-      <a href="sector_q2.html" class="tool"><div class="ic"><i class="fa-solid fa-industry"></i></div><h3>Q2 Sector Report <span class="dot d-new">New</span></h3><p>Earnings, revenue growth and margin trends by sector.</p></a>
+  <section class="strip" aria-label="What you get">
+    <div class="wrap">
+      <div class="it"><b>8 + 5</b><span>modules across Foundation and Level 2</span></div>
+      <div class="it"><b>~30 min</b><span>per module, self-paced</span></div>
+      <div class="it"><b>10 questions</b><span>final refresher, then your certificate</span></div>
+      <div class="it"><b>Level 2</b><span>opens with your certificate</span></div>
     </div>
   </section>
 
-  <section class="blk">
-    <div class="quote" id="quote-card-container">
-      <p id="quote-text"></p>
-      <div class="by"><b id="quote-author"></b> · <span id="quote-title"></span></div>
-      <div class="dots" id="carousel-dots"></div>
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Why it exists</span>
+        <h2>Most beginners lose money the same three ways</h2>
+        <p>None of them is bad luck. Each comes from a missing basic, and it is what makes people quit the market, or stay in it on noise. Each one has a case study in the course.</p>
+      </div>
+      <div class="mist">
+        <article class="m"><span class="k">Mistake 1</span><h3>Buying a hot tip</h3><p>A friend, a reel or a group message says a stock is about to jump. You buy without knowing what the company earns or owes.</p><p class="fix"><b>In the course:</b> you read the numbers behind a stock before you decide.</p></article>
+        <article class="m"><span class="k">Mistake 2</span><h3>Selling in a panic</h3><p>The market drops 20% in a month, and you sell near the bottom. Then it recovers without you.</p><p class="fix"><b>In the course:</b> you replay a real crash and decide, round by round, what to do.</p></article>
+        <article class="m"><span class="k">Mistake 3</span><h3>Owning the same stocks twice</h3><p>Three mutual funds, one set of companies. It feels diversified, but the risk sits in the same place.</p><p class="fix"><b>In the course:</b> you learn how to spread risk, then check your own funds with Portfolio X-Ray.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="path" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Foundation course</span>
+        <h2>Eight modules, in the order a beginner needs them</h2>
+        <p>Each module has a short lesson, a case study, a quiz and a hands-on tool. Pick one to see what it covers.</p>
+      </div>
+      <div class="explore">
+        <div class="tabs" role="tablist" aria-label="Foundation modules" id="tabs"></div>
+        <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="l2">
+        <div>
+          <span class="eyebrow">After your certificate</span>
+          <h3>Level 2: Practical Investor</h3>
+          <p>Five practical modules for people who finished Foundation. Open it with your certificate.</p>
+          <span class="lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Unlocks with your Foundation certificate</span>
+        </div>
+        <div class="chips">
+          <span class="chip">Mutual fund types</span><span class="chip">Sectoral and thematic funds</span><span class="chip">Alpha, beta and risk-adjusted returns</span><span class="chip">Stock derivatives (F&amp;O)</span><span class="chip g">Run your portfolio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">How it works</span>
+        <h2>From zero to certified in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Sign in</h3><p>Use Google and add your mobile number. It takes under a minute.</p></div>
+        <div class="step"><h3>Learn by doing</h3><p>Predict, read a short lesson, make decisions in a case study, then take the quiz.</p></div>
+        <div class="step"><h3>Pass the refresher</h3><p>After all 8 modules, answer 10 questions that cover the whole course. 7 correct passes.</p></div>
+        <div class="step"><h3>Get certified</h3><p>Download your certificate and unlock Level 2.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap cert-wrap">
+      <div>
+        <span class="eyebrow">Your certificate</span>
+        <h2 style="font-size:clamp(28px,4vw,42px);margin-top:10px">Something you can show for the work</h2>
+        <ul class="checks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Your name, a unique certificate ID and a QR code.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Download it as a PDF and share it.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>It opens Level 2, so there is always a next step.</span></li>
+        </ul>
+      </div>
+      <div class="cert" role="img" aria-label="Sample Finmet certificate">
+        <span class="stamp">Sample</span>
+        <div class="in">
+          <div class="tag">Finmet · Certificate of completion</div>
+          <div class="ttl">Finmet Wealth Builder</div>
+          <div class="sm">This certifies that</div>
+          <div class="nm">Your Name Here</div>
+          <div class="sm">has completed the 8-module Foundation course and passed the final assessment.</div>
+          <div class="ft"><span>www.finmet.org</span><span class="qr" aria-hidden="true"></span><span>Authorised Signatory</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Tools for every day</span>
+        <h2>Learn it, then use it on your own money</h2>
+      </div>
+      <div class="tools">
+        <a href="overlap.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div><h3>Portfolio X-Ray</h3><p>Compare mutual funds and see how many stocks they share, before you invest in both.</p><span class="go">Run a check →</span></a>
+        <a href="Daily_News.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></div><h3>Daily News <span class="dot live">Live</span></h3><p>Market headlines and stocks in the news, with context, refreshed every day.</p><span class="go">Read today →</span></a>
+        <a href="sector_q2.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l5 3V8l5 3V5l6 3v12H4Z"/></svg></div><h3>Q2 Sector Report <span class="dot new">New</span></h3><p>Earnings, revenue growth and margin trends by sector, in one place.</p><span class="go">Open the report →</span></a>
+        <a href="News_Blog.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></div><h3>Finmet Blogs</h3><p>Short, practical reads on investing and tax, one at a time.</p><span class="go">Read the blog →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="blog">
+        <div>
+          <span class="k">Latest from the blog</span>
+          <h3>LTCG ₹1.25L harvesting: free tax savings before 31 March</h3>
+          <p>An interactive Zero-to-Hero guide to tax-gain harvesting, how it resets your cost, and why smart investors do it every year before March.</p>
+        </div>
+        <a href="LTCG_Harvesting.html" class="btn sec">Read the guide →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="faq">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Questions</span><h2>Before you start</h2></div>
+      <div class="faq">
+        <details><summary>Who is this course for?</summary><p>Anyone who is new to investing, or who has started but does not feel confident yet. You need no finance background. It is built to give you the basics and the confidence to stay in the market and build wealth over years, not to chase noise.</p></details>
+        <details><summary>Why do you ask for my mobile number?</summary><p>We use it for course updates and support, as you agree when you join. We do not ask for bank, card or PAN details.</p></details>
+        <details><summary>How long does it take?</summary><p>About 30 minutes a module, around 4 hours in total. It is self-paced, and your progress is saved in your browser so you can pick up where you stopped.</p></details>
+        <details><summary>How do I get the certificate?</summary><p>Pass the quiz in each of the 8 modules, then score 7 out of 10 in the final refresher. Your certificate is ready to download right away.</p></details>
+        <details><summary>Is this investment advice?</summary><p>No. Finmet is for education only. Nothing here tells you what to buy or sell. For personal advice, speak to a SEBI-registered adviser.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Build the confidence to stay invested.</h2>
+        <p>Start with Module 1 today. It takes about 30 minutes.</p>
+        <div class="cta">
+          <a href="finmet_learner.html" data-course class="btn">Start the course
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" class="btn sec">Join the WhatsApp community</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <div id="joinModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="jt">
-  <div class="md">
-    <button class="x" onclick="closeModal('joinModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="lock"><i class="fa-solid fa-lock"></i></div>
-    <div id="joinBody"></div>
-  </div>
+  <div class="md"><button class="x" onclick="closeModal('joinModal')" aria-label="Close">×</button>
+    <div class="lock-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <div id="joinBody"></div></div>
 </div>
-
 <div id="riskModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="rt">
-  <div class="md wide">
-    <button class="x" onclick="closeModal('riskModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="md wide"><button class="x" onclick="closeModal('riskModal')" aria-label="Close">×</button>
     <h3 id="rt">Risk &amp; Return Benchmark Matrix</h3>
     <div class="tw" style="margin-top:14px"><table>
       <thead><tr><th>Asset Risk Profile</th><th>10-Year CAGR</th><th>15-Year CAGR</th><th>Max Drawdown</th></tr></thead>
       <tbody>
-        <tr><td><b>No / Low Risk (FD/Debt)</b></td><td>6.5% - 7.2%</td><td>6.0% - 7.0%</td><td class="up">0%</td></tr>
-        <tr><td><b>Moderate Risk (Hybrid/Large Cap)</b></td><td>10.5% - 12.0%</td><td>11.0% - 13.0%</td><td style="font-weight:700">-15% to -25%</td></tr>
-        <tr><td><b>High Risk (Mid &amp; Small Cap)</b></td><td>14.0% - 17.0%</td><td>15.0% - 18.5%</td><td class="down">-35% to -50%</td></tr>
+        <tr><td><b>No / Low Risk (FD/Debt)</b></td><td>6.5% - 7.2%</td><td>6.0% - 7.0%</td><td>0%</td></tr>
+        <tr><td><b>Moderate Risk (Hybrid/Large Cap)</b></td><td>10.5% - 12.0%</td><td>11.0% - 13.0%</td><td>-15% to -25%</td></tr>
+        <tr><td><b>High Risk (Mid &amp; Small Cap)</b></td><td>14.0% - 17.0%</td><td>15.0% - 18.5%</td><td>-35% to -50%</td></tr>
       </tbody></table></div>
   </div>
 </div>
 
 <footer>
   <div class="wrap in">
-    <div>© 2026 Finmet · <a href="https://finmet.org" style="color:var(--head);font-weight:600">finmet.org</a><br>Education only, not investment advice.</div>
+    <div><b style="color:var(--head)">Finmet</b> · <a href="https://www.finmet.org" style="color:var(--em);font-weight:600">www.finmet.org</a></div>
     <nav>
-      <a href="finmet_learner.html" data-course>Learning Hub</a>
-      <a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a>
+      <a href="finmet_learner.html" data-course>Learning Hub</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a><a href="News_Blog.html">Blog</a>
       <button onclick="openModal('riskModal')">Risk Matrix</button>
     </nav>
+    <p class="disc">© 2026 Finmet. For education only, not investment advice. Mutual fund and equity investments are subject to market risks. Examples and calculators use assumed numbers and are not forecasts.</p>
   </div>
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script>
-/* ---------- menu, modals, theme ---------- */
-function toggleMobileMenu(){const m=document.getElementById('mm'),open=m.classList.toggle('hide')===false;document.getElementById('menu-icon').className=open?'fa-solid fa-xmark':'fa-solid fa-bars';document.getElementById('burger').setAttribute('aria-expanded',open)}
+/* ---------- theme, menu, modals ---------- */
+const root=document.documentElement;
+function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('finmet-theme',t)}catch(e){}}
+try{const t=localStorage.getItem('finmet-theme');if(t==='light'||t==='dark')root.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('theme-btn').onclick=()=>{
+  const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+  setTheme(cur==='light'?'dark':'light');
+};
+const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+burger.onclick=()=>{const open=mnav.classList.toggle('hide')===false;burger.setAttribute('aria-expanded',open)};
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))mnav.classList.add('hide')});
 function openModal(id){document.getElementById(id).classList.remove('hide')}
 function closeModal(id){document.getElementById(id).classList.add('hide')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['riskModal','joinModal'].forEach(closeModal)});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)}));
-function applyTheme(light){document.documentElement.classList.toggle('light-theme',light);document.documentElement.classList.toggle('dark',!light);document.getElementById('theme-icon').className=light?'fa-solid fa-moon':'fa-solid fa-sun'}
-function toggleTheme(){const l=!document.documentElement.classList.contains('light-theme');applyTheme(l);try{localStorage.setItem('finmet-theme',l?'light':'dark')}catch(e){}}
-try{applyTheme(localStorage.getItem('finmet-theme')==='light')}catch(e){applyTheme(false)}
 
-/* ---------- Firebase sign-in state + course gate (Google login + mobile number) ---------- */
-const firebaseConfig={apiKey:"AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",authDomain:"finmet-336f6.firebaseapp.com",projectId:"finmet-336f6",storageBucket:"finmet-336f6.firebasestorage.app",messagingSenderId:"864658917637",appId:"1:864658917637:web:c36f586cdc193d3d628f6c",measurementId:"G-7HWJGXWLHF"};
-let authUser=null,authReady=false;const hasFB=typeof firebase!=='undefined';
-const mobKey=uid=>'finmet_mobile:'+uid;
-const getMob=()=>{try{return authUser?localStorage.getItem(mobKey(authUser.uid))||'':''}catch(e){return ''}};
-if(hasFB){firebase.initializeApp(firebaseConfig);firebase.auth().onAuthStateChanged(u=>{authUser=u;authReady=true;const out=document.getElementById('auth-nav-signed-out'),inn=document.getElementById('auth-nav-signed-in');document.getElementById('course-title').textContent=u?'Hello '+((u.displayName||'').split(' ')[0]||'there')+", Let's build the real foundation before you start Investing and Earn Certificate":"Let's build the real foundation before you start Investing and Earn Certificate";if(u){out.classList.add('hide');inn.classList.remove('hide');document.getElementById('auth-nav-avatar').src=u.photoURL||'';document.getElementById('auth-nav-name').textContent=(u.displayName||u.email||'Account').split(' ')[0]}else{out.classList.remove('hide');inn.classList.add('hide')}
-  if(!document.getElementById('joinModal').classList.contains('hide'))renderJoin()})}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-course]');if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();if(document.getElementById('mm')&&!document.getElementById('mm').classList.contains('hide'))toggleMobileMenu();if(authUser&&getMob()){location.href=a.getAttribute('href');return}renderJoin();openModal('joinModal')});
-const G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
-function renderJoin(){const b=document.getElementById('joinBody');
-  if(!hasFB){b.innerHTML='<h3 id="jt">Sign-in is unavailable</h3><p>The sign-in service could not load. Please check your connection or ad-blocker and reload the page.</p>';return}
-  if(!authUser){b.innerHTML=`<h3 id="jt">Kindly log in and provide your mobile number to join</h3><p>The Finmet Learner course is free, but you need to sign in with Google and add your mobile number to start.</p><div class="note"><b>Step 1</b> Sign in with Google &nbsp;·&nbsp; <b>Step 2</b> Add your mobile number</div><button class="btn gbtn" id="jg">${G} Continue with Google</button><div class="err" id="jerr"></div>`;
-    document.getElementById('jg').onclick=async()=>{const er=document.getElementById('jerr');er.textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){const c=x&&x.code;if(c==='auth/popup-blocked'){firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){er.textContent='Sign-in was cancelled. Tap the button to try again.'}else if(c==='auth/unauthorized-domain'){er.textContent='This website address is not authorised in Firebase (Authentication > Settings > Authorised domains).'}else{er.textContent='Sign-in failed. Please try again. ('+(c||'unknown')+')'}}};return}
-  if(!getMob()){b.innerHTML=`<h3 id="jt">Almost there, ${(authUser.displayName||'').split(' ')[0]||'learner'}! Add your mobile number</h3><p>Signed in as ${authUser.email||''}. We use your number only for course updates and support.</p><form id="jf"><div style="display:flex;gap:10px"><span class="chip" style="display:grid;place-items:center;padding:0 14px;font-size:15px">+91</span><input class="fi" id="jm" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required></div><label style="display:flex;gap:10px;margin:14px 0;font-size:13px;color:var(--mut);align-items:flex-start"><input type="checkbox" id="jc" style="margin-top:3px;accent-color:var(--em)"><span>I agree to be contacted by Finmet on this number about my course and updates.</span></label><div class="err" id="jerr"></div><button class="btn" type="submit" style="width:100%">Join the course <i class="fa-solid fa-arrow-right"></i></button></form>`;
-    const m=document.getElementById('jm');m.oninput=()=>m.value=m.value.replace(/\D/g,'').slice(0,10);
-    document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const er=document.getElementById('jerr'),v=m.value.trim();if(!/^[6-9]\d{9}$/.test(v)){er.textContent='Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.';return}if(!document.getElementById('jc').checked){er.textContent='Please tick the consent box to continue.';return}try{localStorage.setItem(mobKey(authUser.uid),v)}catch(x){er.textContent='Your browser blocked storage. Please enable it and retry.';return}location.href='finmet_learner.html'};return}
-  location.href='finmet_learner.html'}
+/* ---------- compounding calculator ---------- */
+const inr=n=>{n=Math.round(n);if(n>=1e7)return '₹'+(n/1e7).toFixed(2)+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(1)+' L';return '₹'+n.toLocaleString('en-IN')};
+const fv=(p,yrs,ann)=>{const r=ann/100/12,n=yrs*12;return r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r)};
+const $=id=>document.getElementById(id);
+function calc(){
+  const p=+$('c-sip').value,y=+$('c-yrs').value,r=+$('c-ret').value;
+  const a=fv(p,y,r),b=fv(p,y,6.5),c=p*y*12,max=Math.max(a,b,c);
+  $('o-sip').textContent='₹'+p.toLocaleString('en-IN');
+  $('o-yrs').textContent=y+(y===1?' year':' years');
+  $('o-ret').textContent=r+'%';$('r-lbl').textContent=r+'%';
+  $('r-val').textContent=inr(a);
+  $('r-cap').textContent='after '+y+(y===1?' year':' years')+'. You invest '+inr(c)+', the rest is growth.';
+  $('r-a').textContent=inr(a);$('r-b').textContent=inr(b);$('r-c').textContent=inr(c);
+  $('b-a').style.width=(a/max*100)+'%';$('b-b').style.width=(b/max*100)+'%';$('b-c').style.width=(c/max*100)+'%';
+}
+['c-sip','c-yrs','c-ret'].forEach(i=>$(i).addEventListener('input',calc));calc();
 
-/* ---------- live ticker ---------- */
-    const HOME_TICKER_FALLBACK = {"updated_at":"2026-09-15T10:00:00Z","_note":"Last verified close (Tue 15 Sep 2026, IST session). This file is overwritten automatically once the GitHub Action runs with live keys \u2014 see SETUP_GUIDE.md.","indices":{"nifty":{"label":"NIFTY 50","value":23118.6,"change_pct":-1.19},"sensex":{"label":"SENSEX","value":74003.82,"change_pct":-1.04},"crude":{"label":"CRUDE (WTI)","value":103.5,"change_pct":1.3,"unit":"USD/bbl"},"gold_inr":{"label":"GOLD (India, 24K/10g, Delhi)","value":154240,"change_pct":-0.32,"unit":"INR/10g"},"gold_usd":{"label":"GOLD (USD)","value":4284.48,"change_pct":-1.25,"unit":"USD/oz"}},"broad_indices":[{"symbol":"NIFTY MIDCAP 150","price":21845.3,"change_pct":-0.85},{"symbol":"NIFTY SMALLCAP 100","price":19906.3,"change_pct":-1.1}],"sector_indices":[{"symbol":"NIFTY BANK","price":55794.75,"change_pct":-1.43},{"symbol":"NIFTY IT","price":28921.5,"change_pct":0.11},{"symbol":"NIFTY AUTO","price":27304.5,"change_pct":-0.86},{"symbol":"NIFTY FMCG","price":45053.75,"change_pct":-0.29},{"symbol":"NIFTY METAL","price":12999.05,"change_pct":-2.3}],"crypto":[{"symbol":"BITCOIN","price":62150.3,"change_pct":1.25},{"symbol":"ETHEREUM","price":2410.8,"change_pct":0.95}],"news":{"international":[{"title":"Fed rate-hike bets firm up as oil-driven inflation scare grips markets","source":"Reuters","url":"https://www.reuters.com","published_at":"2026-09-15T04:00:00Z"},{"title":"US 10-year Treasury yield tops 5% as investors weigh Fed outlook","source":"Bloomberg","url":"https://www.bloomberg.com","published_at":"2026-09-15T02:00:00Z"},{"title":"Dow Jones swings as White House weighs response to oil price spike","source":"The Wall Street Journal","url":"https://www.wsj.com","published_at":"2026-09-15T07:00:00Z"}],"indian":[{"title":"Sensex, Nifty fall over 1% as oil surge and Fed bets weigh on sentiment","source":"Business Standard","url":"https://www.business-standard.com","published_at":"2026-09-15T10:00:00Z"},{"title":"IT stocks rally even as broader market succumbs to oil-driven selloff","source":"The Economic Times","url":"https://economictimes.indiatimes.com","published_at":"2026-09-15T09:30:00Z"},{"title":"RBI watches rupee closely as crude prices climb past $103","source":"Mint","url":"https://www.livemint.com","published_at":"2026-09-15T08:00:00Z"}],"stocks_in_news":[{"symbol":"HCLTECH","cap":"Large Cap","title":"HCL Technologies leads IT rally, up nearly 4% on strong volumes","url":"https://www.moneycontrol.com"},{"symbol":"BEL","cap":"Mid Cap","title":"Bharat Electronics falls over 5% on profit booking after recent rally","url":"https://www.moneycontrol.com"},{"symbol":"SHRIRAMFIN","cap":"Large Cap","title":"Shriram Finance under pressure amid broader financials selloff","url":"https://www.moneycontrol.com"},{"symbol":"GRASIM","cap":"Large Cap","title":"Grasim Industries slips as cement and chemicals demand outlook softens","url":"https://www.moneycontrol.com"},{"symbol":"INFY","cap":"Large Cap","title":"Infosys gains nearly 4% tracking sector-wide IT strength","url":"https://www.moneycontrol.com"}]}};;
-function tFmtPct(p){return(p>0?'+':'')+p.toFixed(2)+'%'}
-function tChip(l,v,p,u){const up=p>=0;return`<span class="tchip"><span class="l">${l}</span><span class="v">${Number(v).toLocaleString('en-IN',{maximumFractionDigits:2})}</span>${u?`<span class="u">${u}</span>`:''}<span class="${up?'up':'down'}">${up?'▲':'▼'} ${tFmtPct(p)}</span></span>`}
-function renderHomeTicker(d){const it=[];if(d.indices)Object.values(d.indices).forEach(i=>it.push(tChip(i.label,i.value,i.change_pct,i.unit)));(d.broad_indices||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct)));(d.sector_indices||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct)));(d.crypto||[]).forEach(i=>it.push(tChip(i.symbol,i.price,i.change_pct,'USD')));const h=it.join('');document.getElementById('home-ticker').innerHTML=h+h}
-async function loadHomeTicker(){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;renderHomeTicker(await r.json())}catch(e){renderHomeTicker(HOME_TICKER_FALLBACK)}}
-loadHomeTicker();setInterval(loadHomeTicker,30*60*1000);
 
 /* ---------- typing headline ---------- */
-const problems=["Are hidden mutual fund overlaps quietly dragging down your portfolio returns?","Why do standard fixed deposits fail to beat inflation over a 15-year horizon?","Are you exposing your hard-earned capital to unnecessary market duplication?"];
-let pI=0,cI=0,del=false;const tEl=document.getElementById('typing');
-function typeWriter(){const t=problems[pI];tEl.textContent=del?t.substring(0,--cI):t.substring(0,++cI);let s=del?30:55;if(!del&&cI===t.length){s=2800;del=true}else if(del&&cI===0){del=false;pI=(pI+1)%problems.length;s=500}setTimeout(typeWriter,s)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){tEl.textContent=problems[0]}else typeWriter();
+(function(){
+  const el=$('typed'),L=['come after your first lesson.','start with a goal, not a tip.','never be a friend\u2019s hot tip.','beat inflation, not just sit in savings.','spread risk, not repeat it.'];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0,c=L[0].length,del=false;
+  function tick(){
+    const t=L[i];
+    el.textContent=t.slice(0,c);
+    let d=del?22:48;
+    if(!del&&c===t.length){d=2600;del=true}
+    else if(del&&c===0){del=false;i=(i+1)%L.length;d=350}
+    else c+=del?-1:1;
+    setTimeout(tick,d);
+  }
+  setTimeout(()=>{del=true;tick()},2600);
+})();
 
-/* ---------- quotes ---------- */
-const quotes=[
- {text:"The stock market is a device for transferring money from the impatient to the patient.",author:"Warren Buffett",title:"Legendary Value Investor",img:"quote_1_buffett.png",c:"#10B981"},
- {text:"In the short run, the market is a voting machine but in the long run, it is a weighing machine.",author:"Benjamin Graham",title:"Father of Value Investing",img:"quote_2_graham.png",c:"#22D3EE"},
- {text:"Know what you own, and know why you own it.",author:"Peter Lynch",title:"Magellan Fund Manager",img:"quote_3_lynch.png",c:"#F59E0B"},
- {text:"Respect the market. Have no opinions. May the trend be your friend.",author:"Rakesh Jhunjhunwala",title:"Big Bull of Dalal Street",img:"quote_4_jhunjhunwala.png",c:"#8B5CF6"},
- {text:"Profit is made by buying and holding, not by frequent trading.",author:"Raamdeo Agrawal",title:"Motilal Oswal Co-Founder",img:"quote_5_agrawal.png",c:"#FB7185"}];
-let qI=0;
-function setQuote(i){qI=i;const q=quotes[i],card=document.getElementById('quote-card-container');document.getElementById('quote-text').textContent='"'+q.text+'"';const a=document.getElementById('quote-author');a.textContent=q.author;document.getElementById('quote-title').textContent=q.title;document.getElementById('carousel-dots').innerHTML=quotes.map((_,k)=>`<button class="${k===i?'on':''}" onclick="setQuote(${k})" aria-label="Quote ${k+1}"></button>`).join('')}
-setQuote(0);setInterval(()=>setQuote((qI+1)%quotes.length),6000);
+/* ---------- module explorer ---------- */
+const MODS=[
+ ['Foundation of Money & Wealth','Money, inflation, compounding and goal-based investing.'],
+ ['Stock Market Basics','Companies, shares, NSE, BSE, Sensex, Nifty, SEBI and IPOs.'],
+ ['Equity Investing','Growth, value, bluechips and large, mid and small caps.'],
+ ['Mutual Funds & SIP','NAV, SIP, lumpsum and the main fund categories.'],
+ ['Risk Management & Portfolio Building','Diversification, asset allocation, emergency fund, gold, debt and equity.'],
+ ['Fundamental Analysis','Revenue, profit, EPS, P/E, ROE, debt-to-equity and market cap.'],
+ ['Investor Taxation','Old vs new regime, 80C, 80D, NPS, capital gains and ITR basics.'],
+ ['Long-Term Wealth Creation','Behavioural finance, avoiding FOMO and panic, financial freedom and retirement.']
+];
+const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const tabs=$('tabs'),panel=$('panel');let cur=0;
+function paintPanel(i){
+  cur=i;const m=MODS[i];
+  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const pts=m[1].replace(/\.$/,'').split(/,\s*(?:and\s+)?|\s+and\s+/).filter(Boolean);
+  panel.innerHTML=`<div class="top"><span class="chip g">Module ${i+1} of 8</span><span class="chip">About 30 min</span></div>
+   <h3>${m[0]}</h3><p class="d">${m[1]}</p>
+   <p class="lbl">You will cover</p><div class="topics">${pts.map(t=>`<span class="chip">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('')}</div>
+   <div class="prac"><div><b>Predict</b>Guess first, then see the answer.</div><div><b>Case study</b>Make decisions in a real situation.</div><div><b>Quiz</b>Pass it to unlock the next module.</div></div>`;
+}
+MODS.forEach((m,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML=`<span class="n">${i+1}</span><span class="l">${m[0]}</span>`;b.onclick=()=>paintPanel(i);
+  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const n=(cur+1)%8;paintPanel(n);tabs.children[n].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const n=(cur+7)%8;paintPanel(n);tabs.children[n].focus()}};
+  tabs.appendChild(b)});
+paintPanel(0);
 
+/* ---------- Firebase sign-in + course gate (Google login + mobile number) ---------- */
+const firebaseConfig={apiKey:"AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",authDomain:"finmet-336f6.firebaseapp.com",projectId:"finmet-336f6",storageBucket:"finmet-336f6.firebasestorage.app",messagingSenderId:"864658917637",appId:"1:864658917637:web:c36f586cdc193d3d628f6c",measurementId:"G-7HWJGXWLHF"};
+let authUser=null;const hasFB=typeof firebase!=='undefined';
+const onSite=/(^|\.)finmet\.org$|\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const mobKey=uid=>'finmet_mobile:'+uid;
+const getMob=()=>{try{return authUser?localStorage.getItem(mobKey(authUser.uid))||'':''}catch(e){return ''}};
+if(hasFB){firebase.initializeApp(firebaseConfig);firebase.auth().onAuthStateChanged(u=>{authUser=u;
+  const out=$('auth-out'),inn=$('auth-in');
+  if(u){out.classList.add('hide');inn.classList.remove('hide');$('auth-avatar').src=u.photoURL||'';$('auth-avatar').style.display=u.photoURL?'':'none';$('auth-name').textContent=(u.displayName||u.email||'Account').split(' ')[0]}
+  else{out.classList.remove('hide');inn.classList.add('hide')}
+  if(!$('joinModal').classList.contains('hide'))renderJoin()})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-course]');if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();
+  if(authUser&&getMob()){location.href=a.getAttribute('href');return}
+  renderJoin();openModal('joinModal')});
+const G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+function renderJoin(){const b=$('joinBody');
+  if(!hasFB){
+    if(!onSite){b.innerHTML=`<h3 id="jt">Preview mode</h3><p>On finmet.org this button asks you to sign in with Google, then to add your mobile number, and then opens the course.</p><div class="note"><b>Step 1</b> Sign in with Google &nbsp;·&nbsp; <b>Step 2</b> Add your mobile number</div><button class="btn gbtn" disabled style="opacity:.6;cursor:default">${G} Continue with Google</button>`;return}
+    b.innerHTML='<h3 id="jt">Sign-in is unavailable</h3><p>The sign-in service could not load. Please check your connection or ad-blocker and reload the page.</p>';return}
+  if(!authUser){b.innerHTML=`<h3 id="jt">Sign in and add your mobile number to join</h3><p>Sign in with Google and add your mobile number to start the Finmet foundation course.</p><div class="note"><b>Step 1</b> Sign in with Google &nbsp;·&nbsp; <b>Step 2</b> Add your mobile number</div><button class="btn gbtn" id="jg">${G} Continue with Google</button><div class="err" id="jerr"></div>`;
+    $('jg').onclick=async()=>{const er=$('jerr');er.textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){const c=x&&x.code;if(c==='auth/popup-blocked'){firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){er.textContent='Sign-in was cancelled. Tap the button to try again.'}else if(c==='auth/unauthorized-domain'){er.textContent='This website address is not authorised in Firebase (Authentication > Settings > Authorised domains).'}else{er.textContent='Sign-in failed. Please try again. ('+(c||'unknown')+')'}}};return}
+  if(!getMob()){b.innerHTML=`<h3 id="jt">Almost there, ${(authUser.displayName||'').split(' ')[0]||'learner'}. Add your mobile number</h3><p>Signed in as ${authUser.email||''}. We use your number only for course updates and support.</p><form id="jf"><div style="display:flex;gap:10px"><span class="cc">+91</span><input class="fi" id="jm" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required></div><label style="display:flex;gap:10px;margin:14px 0;font-size:13px;color:var(--mut);align-items:flex-start"><input type="checkbox" id="jc" style="margin-top:3px;accent-color:var(--em)"><span>I agree to be contacted by Finmet on this number about my course and updates.</span></label><div class="err" id="jerr"></div><button class="btn" type="submit" style="width:100%">Join the course</button></form>`;
+    const m=$('jm');m.oninput=()=>m.value=m.value.replace(/\D/g,'').slice(0,10);
+    $('jf').onsubmit=ev=>{ev.preventDefault();const er=$('jerr'),v=m.value.trim();if(!/^[6-9]\d{9}$/.test(v)){er.textContent='Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.';return}if(!$('jc').checked){er.textContent='Please tick the consent box to continue.';return}try{localStorage.setItem(mobKey(authUser.uid),v)}catch(x){er.textContent='Your browser blocked storage. Please enable it and retry.';return}location.href='finmet_learner.html'};return}
+  location.href='finmet_learner.html'}
 </script>
 </body>
 </html>
