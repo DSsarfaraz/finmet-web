@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTCG ₹1.25L Harvesting — Zero to Hero | Finmet</title>
+<link rel="canonical" href="https://www.finmet.org/LTCG_Harvesting.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!--
+  ================= BLOG-OF-THE-WEEK CARD (paste into News_Blog.html in place of the current card) =================
+  <div class="blog-card">
+    <div class="blog-meta">WEEK 1 · DECEMBER 2026</div>
+    <h3>LTCG ₹1.25L Harvesting: Free Tax Savings Before 31 March</h3>
+    <p>An interactive Zero-to-Hero guide: what tax-gain harvesting is, how it resets your cost, and why smart investors do it before March every year.</p>
+    <a href="LTCG_Harvesting.html">Read Full Blog →</a>
+  </div>
+  Keep your existing card classes/styling; only the text and link change.
+  ====================================================================================================================
+-->
+
+<style>
+:root{
+  --bg:#000; --card:#14100a; --card2:#1b1710; --line:#3a2e14;
+  --gold:#f3c04b; --green:#34d399; --red:#f87171; --text:#fff; --muted:#a8a29e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:24px 16px 60px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--gold)}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.bar{width:14px;height:44px;border-radius:8px;background:var(--gold)}
+h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.pill{background:var(--gold);color:#000;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
+.sub{color:var(--muted);margin:6px 0 22px;font-size:15px;line-height:1.5}
+
+/* Hero tracker */
+.tracker{display:flex;gap:6px;margin-bottom:10px}
+.lvl{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6b645a;padding-bottom:8px;border-bottom:4px solid #2a2418;transition:.4s}
+.lvl.on{color:var(--gold);border-color:var(--gold)}
+.lvl.done{color:var(--green);border-color:var(--green)}
+.scorebar{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:16px}
+.scorebar b{color:var(--gold)}
+
+/* Slides */
+.slide{display:none;background:linear-gradient(160deg,var(--card),#0c0a06);border:1px solid var(--line);border-radius:24px;padding:28px 26px;animation:in .45s ease}
+.slide.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(22px,3.6vw,30px);font-weight:800;line-height:1.2;margin-bottom:12px;letter-spacing:-.3px}
+p.lead{color:#d6d3d1;line-height:1.65;font-size:16px;margin-bottom:18px}
+p.lead b,.hl{color:var(--gold)}
+.good{color:var(--green)} .bad{color:var(--red)}
+
+.panel{background:var(--card2);border:1px solid #2c2413;border-radius:18px;padding:20px;margin:16px 0}
+.panel h4{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px}
+label.sl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+label.sl span{color:var(--gold);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--gold);height:6px;margin-bottom:16px}
+
+.stackbar{display:flex;height:44px;border-radius:12px;overflow:hidden;background:#241d10;margin:10px 0}
+.stackbar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#000;transition:width .4s;white-space:nowrap;overflow:hidden}
+.seg-free{background:var(--green)} .seg-tax{background:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.stat{background:#0f0c07;border:1px solid #2c2413;border-radius:14px;padding:14px}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.stat strong{font-size:22px;font-weight:800}
+
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.step{border:1px dashed #4a3b19;border-radius:16px;padding:14px;opacity:.28;transition:.4s;transform:scale(.97)}
+.step.show{opacity:1;border-style:solid;border-color:var(--gold);transform:none;background:#1c1609}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;display:grid;place-items:center;font-size:13px;margin-bottom:8px}
+.step b{display:block;margin-bottom:4px}
+.step span{font-size:13px;color:#cfc9c0;line-height:1.5}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.cmp{grid-template-columns:1fr}}
+.cmp .box{border-radius:16px;padding:16px;border:1px solid}
+.cmp .no{border-color:#5b2a2a;background:#1a0d0d}
+.cmp .yes{border-color:#1d5a44;background:#0b1a14}
+.cmp h5{font-size:14px;margin-bottom:8px}
+.cmp li{list-style:none;font-size:14px;line-height:1.8;color:#e7e5e4}
+.cmp .big{font-size:26px;font-weight:800;margin-top:8px}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:10px}
+.chart i{flex:1;background:linear-gradient(var(--gold),#a8791a);border-radius:5px 5px 0 0;min-height:3px;transition:height .4s}
+
+/* timeline */
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(min-width:700px){.months{grid-template-columns:repeat(12,1fr)}}
+.m{text-align:center;padding:10px 0;border-radius:10px;background:#0f0c07;border:1px solid #2c2413;font-size:12px;font-weight:700;color:var(--muted)}
+.m.now{border-color:var(--gold);color:var(--gold);background:#1c1609}
+.m.deadline{background:var(--green);color:#000;border-color:var(--green)}
+.count{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.count div{flex:1;min-width:110px;text-align:center;background:#0f0c07;border:1px solid var(--gold);border-radius:16px;padding:14px}
+.count strong{display:block;font-size:34px;font-weight:800;color:var(--gold)}
+.count small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #261f10;font-size:14px;line-height:1.5;cursor:pointer}
+.check input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{background:#0f0c07;border:1px solid #2c2413;border-radius:16px;padding:16px;cursor:pointer;min-height:120px;transition:.25s}
+.flip:hover{border-color:var(--gold)}
+.flip b{display:block;margin-bottom:6px;color:var(--gold)}
+.flip span{font-size:13px;color:#cfc9c0;line-height:1.5;display:none}
+.flip.open span{display:block}
+.flip em{font-size:12px;color:var(--muted);font-style:normal}
+.flip.open em{display:none}
+
+/* quiz */
+.quiz{margin-top:22px;border:1px solid var(--gold);border-radius:18px;padding:20px;background:#17120a}
+.quiz .tag{display:inline-block;background:var(--gold);color:#000;font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px;letter-spacing:.6px;margin-bottom:10px}
+.quiz h3{font-size:18px;line-height:1.4;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:#0f0c07;color:#fff;border:1px solid #3a2e14;border-radius:12px;padding:13px 14px;margin-bottom:9px;font:inherit;font-size:15px;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.right{background:#0d2a20;border-color:var(--green)}
+.opt.wrong{background:#2a1010;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.explain{display:none;margin-top:10px;font-size:14px;line-height:1.6;color:#e7e5e4;background:#0f0c07;border-radius:12px;padding:13px;border-left:4px solid var(--gold)}
+.explain.show{display:block}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;font-size:15px;transition:.2s}
+.btn.pri{background:var(--gold);color:#000}
+.btn.pri:disabled{background:#3a3220;color:#7c7260;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--muted);border:1px solid #3a2e14}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.hint{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
+
+/* result */
+.result{text-align:center;padding:10px 0}
+.badge{font-size:70px;margin-bottom:6px}
+.result h2{font-size:34px}
+.disc{margin-top:26px;color:#78716c;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="News_Blog.html">← Daily News &amp; Weekly Blog</a>
+
+  <div class="head">
+    <div class="bar"></div>
+    <h1>LTCG ₹1.25L Harvesting</h1>
+    <div class="pill">Zero → Hero</div>
+  </div>
+  <p class="sub">A free yearly tax trick for equity investors. Five quick slides, five questions — and you'll know exactly what to do before 31 March.</p>
+
+  <div class="tracker" id="tracker"></div>
+  <div class="scorebar"><span id="levelName">Level: <b>Zero</b></span><span>Score: <b id="score">0</b> / 5</span></div>
+
+  <!-- INTRO HOOK -->
+  <section class="slide active" id="intro">
+    <div class="kicker">🔥 Start here · A 100% legal hack</div>
+    <h2 style="font-size:clamp(26px,5vw,42px);line-height:1.15">Sold Stocks or Mutual Funds at a profit… and paid tax on the <span class="hl">complete profit?</span> 🤔</h2>
+    <p class="lead" style="font-size:18px">Here is a <b>legal hack</b> that can save you up to</p>
+    <div style="text-align:center;margin:4px 0 14px">
+      <div style="font-size:clamp(44px,10vw,72px);font-weight:800;color:var(--green);letter-spacing:-1px;line-height:1" id="heroNum">₹0</div>
+      <div style="color:var(--muted);font-size:14px;margin-top:6px">in tax <b class="hl">every single year</b> — and most investors never use it</div>
+    </div>
+    <div class="stats" style="margin:0 0 18px">
+      <div class="stat" style="text-align:center"><small>HOW</small><strong style="font-size:15px">Sell &amp; rebuy to reset your cost</strong></div>
+      <div class="stat" style="text-align:center"><small>WHY</small><strong style="font-size:15px">₹1.25L profit is tax-free yearly</strong></div>
+      <div class="stat" style="text-align:center"><small>WHERE &amp; WHEN</small><strong style="font-size:15px">Your broker / fund app, before 31 March</strong></div>
+    </div>
+    <p class="lead" style="margin-bottom:12px">Let's learn <b>how, why and where</b> — in 5 quick slides. But first, be honest:</p>
+    <div class="quiz" style="margin-top:0" id="hook">
+      <span class="tag">YOUR TURN</span>
+      <h3>Have you ever paid tax on a long-term equity profit?</h3>
+      <button class="opt" data-r="Yes">😬 Yes, I have</button>
+      <button class="opt" data-r="No">😎 No, never</button>
+      <button class="opt" data-r="Unsure">🤔 Not sure</button>
+      <div class="explain" id="hookEx"></div>
+    </div>
+    <div class="nav" style="justify-content:flex-end"><button class="btn pri" id="startBtn" style="display:none">Start Zero → Hero 🚀</button></div>
+  </section>
+
+  <!-- SLIDE 1 -->
+  <section class="slide" data-i="0">
+    <div class="kicker">🔥 Slide 1 · The Basics</div>
+    <h2>What is LTCG — and why is ₹1.25 lakh special?</h2>
+    <p class="lead">When you sell <b>listed shares or equity mutual funds after holding them for more than 12 months</b>, your profit is called <b>Long Term Capital Gain (LTCG)</b>. Every financial year (1 April – 31 March), the first <b>₹1.25 lakh</b> of that profit is <b class="good">completely tax-free</b>. Anything above it is taxed at <b>12.5%</b> (plus 4% cess).</p>
+    <div class="panel">
+      <h4>Try it · How much of your LTCG is taxed?</h4>
+      <label class="sl">Your LTCG booked this year <span id="s1v">₹2,00,000</span></label>
+      <input type="range" id="s1" min="0" max="500000" step="5000" value="200000">
+      <div class="stackbar"><div class="seg-free" id="s1free"></div><div class="seg-tax" id="s1tax"></div></div>
+      <div class="stats">
+        <div class="stat"><small>Tax-free part</small><strong class="good" id="s1a"></strong></div>
+        <div class="stat"><small>Taxable part</small><strong class="hl" id="s1b"></strong></div>
+        <div class="stat"><small>Tax you pay (12.5% + cess)</small><strong class="bad" id="s1c"></strong></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-bottom:0">👉 The catch: this ₹1.25L allowance <b>resets every April and cannot be carried forward</b>. Use it or lose it. That is where harvesting comes in.</p>
+    <div class="quiz" data-correct="1" data-exp="The exemption is ₹1.25 lakh of LTCG per financial year on listed equity shares and equity-oriented mutual funds. Above that, LTCG is taxed at 12.5%.">
+      <span class="tag">QUICK CHECK 1</span>
+      <h3>What is the LTCG tax-free limit per financial year on equity?</h3>
+      <button class="opt">₹1 lakh</button><button class="opt">₹1.25 lakh</button><button class="opt">₹1.5 lakh</button><button class="opt">₹2 lakh</button>
+      <div class="explain"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-i="1">
+    <div class="kicker">🔥 Slide 2 · The Trick</div>
+    <h2>Harvesting = sell, then buy back</h2>
+    <p class="lead">Tax-gain harvesting means <b>selling units to book up to ₹1.25L of profit tax-free</b>, then <b>immediately buying the same investment again</b>. Your money stays invested, but your <b>purchase cost is reset higher</b> — so future profit (and future tax) is smaller.</p>
+    <div class="panel">
+      <h4>Step through an example · Invested ₹1,00,000</h4>
+      <div class="steps" id="steps">
+        <div class="step"><div class="n">1</div><b>Buy</b><span>You invest ₹1,00,000 in an equity fund.</span></div>
+        <div class="step"><div class="n">2</div><b>Wait &gt; 12 months</b><span>It grows to ₹2,25,000. Unrealised gain: ₹1,25,000.</span></div>
+        <div class="step"><div class="n">3</div><b>Sell (before 31 Mar)</b><span>You book ₹1,25,000 gain. It is within the limit, so tax = ₹0.</span></div>
+        <div class="step"><div class="n">4</div><b>Buy back same fund</b><span>Your new cost is ₹2,25,000. Gain starts again from zero.</span></div>
+      </div>
+      <button class="btn pri" id="stepBtn" style="padding:10px 20px;font-size:14px">Reveal next step →</button>
+    </div>
+    <div class="panel">
+      <h4>Later: fund grows to ₹3,25,000 and you sell everything</h4>
+      <div class="cmp">
+        <div class="no"><h5 class="bad">❌ Without harvesting</h5><ul><li>Cost: ₹1,00,000</li><li>Gain: ₹2,25,000</li><li>Taxable (above ₹1.25L): ₹1,00,000</li></ul><div class="big bad">Tax ≈ ₹13,000</div></div>
+        <div class="yes"><h5 class="good">✅ With harvesting</h5><ul><li>Cost: ₹2,25,000 (reset)</li><li>Gain: ₹1,00,000</li><li>Taxable: ₹0 (within the limit)</li></ul><div class="big good">Tax = ₹0</div></div>
+      </div>
+      <p class="lead" style="margin:12px 0 0;font-size:14px">Same investment, same returns. You simply used the free allowance in time. (Tax shown includes 4% cess; surcharge may apply for high incomes.)</p>
+    </div>
+    <div class="quiz" data-correct="2" data-exp="After you sell and rebuy, your purchase cost becomes the higher price you rebought at. That is the benefit: future gains are measured from this higher base.">
+      <span class="tag">QUICK CHECK 2</span>
+      <h3>After you harvest and buy back, what happens to your cost of purchase?</h3>
+      <button class="opt">It stays at the original price</button><button class="opt">It becomes zero</button><button class="opt">It resets to the higher price you rebought at</button><button class="opt">It is taxed again</button>
+      <div class="explain"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-i="2">
+    <div class="kicker">🔥 Slide 3 · The Power of Repeating</div>
+    <h2>One year is small. Ten years is big.</h2>
+    <p class="lead">Harvesting works because it is <b>repeated every year</b>. Each year you use a fresh ₹1.25L allowance that would otherwise vanish on 31 March.</p>
+    <div class="panel">
+      <h4>Calculator · Your cumulative tax saved</h4>
+      <label class="sl">Gain harvested every year <span id="s3av">₹1,25,000</span></label>
+      <input type="range" id="s3a" min="25000" max="125000" step="5000" value="125000">
+      <label class="sl">Number of years <span id="s3yv">10 years</span></label>
+      <input type="range" id="s3y" min="1" max="25" step="1" value="10">
+      <div class="stats">
+        <div class="stat"><small>Tax saved each year</small><strong class="good" id="s3p"></strong></div>
+        <div class="stat"><small>Total tax saved</small><strong class="hl" id="s3t"></strong></div>
+      </div>
+      <div class="chart" id="s3chart"></div>
+      <p class="lead" style="margin:12px 0 0;font-size:13px">Assumes 12.5% LTCG tax + 4% cess (13% effective) and that you have enough unrealised long-term gains to harvest each year. Illustrative, not a forecast.</p>
+    </div>
+    <div class="quiz" data-correct="1" data-exp="₹1,25,000 × 10 years × 13% (12.5% tax + 4% cess) = ₹1,62,500 of tax avoided, simply by not letting the yearly allowance go unused.">
+      <span class="tag">QUICK CHECK 3</span>
+      <h3>If you harvest ₹1.25L every year for 10 years, roughly how much tax do you avoid (incl. cess)?</h3>
+      <button class="opt">₹15,625</button><button class="opt">About ₹1.62 lakh</button><button class="opt">About ₹12.5 lakh</button><button class="opt">Nothing</button>
+      <div class="explain"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-i="3">
+    <div class="kicker">🔥 Slide 4 · The Deadline</div>
+    <h2>Why by March? Because the allowance expires on 31 March</h2>
+    <p class="lead">The ₹1.25L limit belongs to the <b>financial year</b>. Whatever you do not use by <b>31 March</b> is gone forever. Plan it early — do not leave it to the last day.</p>
+    <div class="panel">
+      <h4>Your countdown</h4>
+      <div class="count"><div><strong id="cd">–</strong><small>days left</small></div><div><strong id="cw">–</strong><small>weeks left</small></div><div><strong id="cy">FY</strong><small id="cfy"></small></div></div>
+      <div class="months" id="months"></div>
+    </div>
+    <div class="panel check">
+      <h4>Your March checklist (tap to tick)</h4>
+      <label><input type="checkbox"> Check your Capital Gains statement: units held 12+ months and your gains booked so far this FY</label>
+      <label><input type="checkbox"> Work out the headroom: ₹1.25L minus gains already booked</label>
+      <label><input type="checkbox"> Pick units to sell so that gain ≈ headroom (not more)</label>
+      <label><input type="checkbox"> Sell by mid-March, not the last day, so settlement and holidays do not trap you</label>
+      <label><input type="checkbox"> Buy back the same day (or per your plan) and note the new cost</label>
+    </div>
+    <div class="panel">
+      <h4>📍 Where do you do it?</h4>
+      <p class="lead" style="font-size:14px;margin:0"><b>Stocks:</b> your broker app (Zerodha, Groww, Upstox etc.). Check the Capital Gains / P&amp;L report for your long-term gains, then sell and rebuy there.<br><b>Mutual funds:</b> your AMC, MF platform or app. Redeem units, then reinvest in the same fund. Check your capital gains statement from the AMC, CAMS or KFintech first.</p>
+    </div>
+    <div class="quiz" data-correct="3" data-exp="The ₹1.25L exemption applies per financial year and does not carry forward. Unused allowance simply lapses on 31 March.">
+      <span class="tag">QUICK CHECK 4</span>
+      <h3>What happens to your unused ₹1.25L exemption on 31 March?</h3>
+      <button class="opt">It carries forward to next year</button><button class="opt">You can claim it back later</button><button class="opt">It doubles next year</button><button class="opt">It lapses — use it or lose it</button>
+      <div class="explain"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-i="4">
+    <div class="kicker">🔥 Slide 5 · Become the Hero</div>
+    <h2>Smart harvesting: know the fine print</h2>
+    <p class="lead">Tap each card. Harvesting is simple, but a few details separate a pro from a beginner.</p>
+    <div class="flips">
+      <div class="flip"><b>Only long-term units count</b><em>Tap to read</em><span>Units must be held more than 12 months. Shorter holdings are STCG (20%) and do not use this allowance.</span></div>
+      <div class="flip"><b>Costs are real</b><em>Tap to read</em><span>Brokerage, STT, exit load and stamp duty can eat into the saving. Harvest only when the tax saved clearly beats the costs.</span></div>
+      <div class="flip"><b>Do not overshoot</b><em>Tap to read</em><span>Gain above ₹1.25L is taxed at 12.5%. Sell just enough units to land near the limit, and count gains already booked this year.</span></div>
+      <div class="flip"><b>Your holding clock restarts</b><em>Tap to read</em><span>Rebought units are a new purchase. They need another 12 months to be long-term, and the market can move between sell and buy.</span></div>
+      <div class="flip"><b>Report it properly</b><em>Tap to read</em><span>Capital gains are reported in your ITR (Schedule 112A). Keep your contract notes and statements.</span></div>
+      <div class="flip"><b>Rules can change</b><em>Tap to read</em><span>Rates and limits are set in the Union Budget. Verify the current figures, and consult a tax professional for your situation.</span></div>
+    </div>
+    <div class="quiz" data-correct="1" data-exp="Sell just enough units to use the remaining ₹35,000 of headroom (₹1.25L − ₹90,000). Selling the full ₹2L gain would push ₹75,000 into the taxable zone, and selling nothing wastes the free allowance.">
+      <span class="tag">HERO QUESTION</span>
+      <h3>Rahul has already booked ₹90,000 LTCG this year. He holds a fund with ₹2,00,000 unrealised LTCG. What is the smartest harvest before 31 March?</h3>
+      <button class="opt">Sell everything: book the full ₹2,00,000</button><button class="opt">Sell units carrying about ₹35,000 of gain</button><button class="opt">Sell nothing</button><button class="opt">Sell units carrying ₹1,25,000 of gain</button>
+      <div class="explain"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="slide" id="result">
+    <div class="result">
+      <div class="badge" id="rBadge">🏆</div>
+      <div class="kicker" style="justify-content:center">Your result</div>
+      <h2 id="rTitle"></h2>
+      <p class="lead" id="rText"></p>
+      <div class="stats" style="max-width:420px;margin:0 auto 18px"><div class="stat"><small>Score</small><strong class="hl" id="rScore"></strong></div><div class="stat"><small>Level</small><strong class="good" id="rLevel"></strong></div></div>
+      <button class="btn pri" onclick="restart()">Play again</button>
+    </div>
+  </section>
+
+  <div class="nav" id="nav">
+    <button class="btn sec" id="prev">← Back</button>
+    <button class="btn pri" id="next" disabled>Next →</button>
+  </div>
+  <div class="hint" id="hint">Answer the question to unlock the next slide</div>
+
+  <!-- COMMUNITY CTA: replace the href below with your community link (WhatsApp / Telegram / etc.) if you have one -->
+  <div style="margin-top:28px;border:1px solid var(--gold);border-radius:22px;padding:24px;text-align:center;background:linear-gradient(160deg,#1b1508,#0c0a06)">
+    <div class="kicker" style="justify-content:center">🤝 Finmet Community</div>
+    <h2 style="font-size:clamp(20px,3.5vw,28px)">Don't harvest alone. We're here to help.</h2>
+    <p class="lead" style="margin-bottom:16px">Not sure how much headroom you have or which units to sell? Connect with the Finmet community, ask your questions, and make the most of every financial year.</p>
+    <a class="btn pri" href="https://www.finmet.org" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Connect with Finmet →</a>
+  </div>
+
+  <p class="disc">Disclaimer: This content is for education only and is not investment, tax or legal advice. Figures reflect rates understood to apply to listed equity and equity-oriented mutual funds (12.5% LTCG above ₹1.25 lakh per financial year, 4% cess; surcharge may apply). Tax laws change — please verify current rules or consult a qualified tax professional before acting. Mutual fund investments are subject to market risks.</p>
+</div>
+
+<script>
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const LIM=125000, RATE=0.125, CESS=1.04;
+const levels=['Zero','Learner','Investor','Pro','Hero'];
+const slides=[...document.querySelectorAll('.slide[data-i]')];
+let idx=0, score=0, answered=new Array(5).fill(false);
+
+/* tracker */
+const tr=document.getElementById('tracker');
+levels.forEach(l=>{const d=document.createElement('div');d.className='lvl';d.textContent=l;tr.appendChild(d)});
+function paint(){
+  [...tr.children].forEach((el,i)=>{el.className='lvl'+(i<idx?' done':'')+(i===idx?' on':'')});
+  document.getElementById('levelName').innerHTML='Level: <b>'+levels[Math.min(idx,4)]+'</b>';
+  document.getElementById('score').textContent=score;
+}
+function show(i){
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('result').classList.remove('active');
+  idx=i;paint();
+  document.getElementById('prev').style.visibility=i===0?'hidden':'visible';
+  const nx=document.getElementById('next');
+  nx.textContent=i===4?'See my result 🏆':'Next →';
+  nx.disabled=!answered[i];
+  document.getElementById('hint').style.display=answered[i]?'none':'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').onclick=()=>show(idx-1);
+document.getElementById('next').onclick=()=>{ if(idx<4) show(idx+1); else finish(); };
+
+/* quizzes */
+slides.forEach((s,i)=>{
+  const q=s.querySelector('.quiz'); if(!q) return;
+  const correct=+q.dataset.correct, opts=[...q.querySelectorAll('.opt')], ex=q.querySelector('.explain');
+  opts.forEach((o,k)=>o.onclick=()=>{
+    if(answered[i]) return;
+    answered[i]=true;
+    opts.forEach(b=>b.disabled=true);
+    opts[correct].classList.add('right');
+    if(k===correct){score++;ex.innerHTML='<b class="good">Correct! 🎉</b> '+q.dataset.exp}
+    else{o.classList.add('wrong');ex.innerHTML='<b class="bad">Not quite.</b> '+q.dataset.exp}
+    ex.classList.add('show');
+    document.getElementById('next').disabled=false;
+    document.getElementById('hint').style.display='none';
+    paint();
+  });
+});
+
+function finish(){
+  slides.forEach(s=>s.classList.remove('active'));
+  document.getElementById('result').classList.add('active');
+  document.getElementById('nav').style.display='none';
+  document.getElementById('hint').style.display='none';
+  const map=[['🌱','Still at Zero','Re-read the slides and try again — this one is worth mastering.','Zero'],
+             ['🌱','Good start','You have the idea. One more pass will make it stick.','Learner'],
+             ['📘','Getting there','You understand the basics. Revisit the ones you missed.','Learner'],
+             ['📈','Smart Investor','Solid grasp. Plan your harvest before March.','Investor'],
+             ['💪','Almost a Hero','Just one slip. You know how to do this.','Pro'],
+             ['🏆','LTCG Hero!','Perfect score. Set a March reminder and use your ₹1.25L every year.','Hero']][score];
+  document.getElementById('rBadge').textContent=map[0];
+  document.getElementById('rTitle').textContent=map[1];
+  document.getElementById('rText').textContent=map[2];
+  document.getElementById('rLevel').textContent=map[3];
+  document.getElementById('rScore').textContent=score+' / 5';
+  document.getElementById('score').textContent=score;
+  [...tr.children].forEach(el=>el.className='lvl done');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restart(){
+  score=0;answered.fill(false);
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=false;o.className='opt'});
+  document.querySelectorAll('.explain').forEach(e=>{e.className='explain';e.innerHTML=''});
+  showIntro();
+}
+
+/* slide 1 */
+const s1=document.getElementById('s1');
+function u1(){
+  const g=+s1.value, free=Math.min(g,LIM), tx=Math.max(0,g-LIM), tax=tx*RATE*CESS;
+  document.getElementById('s1v').textContent=inr(g);
+  document.getElementById('s1a').textContent=inr(free);
+  document.getElementById('s1b').textContent=inr(tx);
+  document.getElementById('s1c').textContent=inr(tax);
+  const f=document.getElementById('s1free'),t=document.getElementById('s1tax');
+  const tot=g||1;
+  f.style.width=(free/tot*100)+'%'; t.style.width=(tx/tot*100)+'%';
+  f.textContent=free>0?'Tax-free':''; t.textContent=tx>0?'Taxed':'';
+}
+s1.oninput=u1;u1();
+
+/* slide 2 stepper */
+let st=0;const stepEls=[...document.querySelectorAll('#steps .step')];
+const sb=document.getElementById('stepBtn');
+sb.onclick=()=>{
+  if(st<stepEls.length){stepEls[st].classList.add('show');st++}
+  if(st===stepEls.length){sb.textContent='All steps shown ✓';sb.disabled=true}
+};
+sb.click();
+
+/* slide 3 */
+const a3=document.getElementById('s3a'),y3=document.getElementById('s3y');
+function u3(){
+  const a=+a3.value,y=+y3.value,per=Math.min(a,LIM)*RATE*CESS;
+  document.getElementById('s3av').textContent=inr(a);
+  document.getElementById('s3yv').textContent=y+(y===1?' year':' years');
+  document.getElementById('s3p').textContent=inr(per);
+  document.getElementById('s3t').textContent=inr(per*y);
+  const ch=document.getElementById('s3chart');ch.innerHTML='';
+  const max=per*25||1;
+  for(let i=1;i<=y;i++){const b=document.createElement('i');b.title='Year '+i+': '+inr(per*i);b.style.height=Math.max(3,(per*i/max*100))+'%';ch.appendChild(b)}
+}
+a3.oninput=u3;y3.oninput=u3;u3();
+
+/* slide 4 countdown */
+(function(){
+  const now=new Date();
+  let y=now.getFullYear();
+  let end=new Date(y,2,31,23,59,59);
+  if(now>end){y++;end=new Date(y,2,31,23,59,59)}
+  const days=Math.ceil((end-now)/86400000);
+  document.getElementById('cd').textContent=days;
+  document.getElementById('cw').textContent=Math.floor(days/7);
+  document.getElementById('cfy').textContent='FY '+(y-1)+'-'+String(y).slice(2);
+  const names=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+  const cur=(now.getMonth()+9)%12;
+  const box=document.getElementById('months');
+  names.forEach((n,i)=>{const d=document.createElement('div');d.className='m'+(i===cur?' now':'')+(i===11?' deadline':'');d.textContent=n+(i===11?' 31':'');box.appendChild(d)});
+})();
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+
+/* intro hook */
+const intro=document.getElementById('intro');
+function showIntro(){
+  slides.forEach(s=>s.classList.remove('active'));
+  document.getElementById('result').classList.remove('active');
+  intro.classList.add('active');
+  document.getElementById('nav').style.display='none';
+  document.getElementById('hint').style.display='none';
+  document.getElementById('startBtn').style.display='none';
+  const ex=document.getElementById('hookEx');ex.className='explain';ex.innerHTML='';
+  intro.querySelectorAll('.opt').forEach(o=>{o.disabled=false;o.className='opt'});
+  idx=0;paint();
+  [...tr.children].forEach(el=>el.className='lvl');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  const el=document.getElementById('heroNum'),target=16250,t0=performance.now(),d=1600;
+  function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);
+    el.textContent='₹'+Math.round(target*e).toLocaleString('en-IN');
+    if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})();
+intro.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+  const r=o.dataset.r;
+  intro.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  o.classList.add('right');
+  const msg={Yes:'You are in good company — but part of that tax may have been avoidable.',
+             No:'Great, but are you using your free allowance every year?',
+             Unsure:'That is common — most investors never check.'}[r];
+  const ex=document.getElementById('hookEx');
+  ex.innerHTML='<b class="hl">'+msg+'</b><br>Here is the twist: after 12 months, the first <b>₹1.25 lakh</b> of profit in every financial year is <b class="good">tax-free</b>. Above that, 12.5% applies. Smart investors <i>harvest</i> that free allowance before 31 March — and most people never do. Let us fix that in 5 slides.';
+  ex.classList.add('show');
+  document.getElementById('startBtn').style.display='inline-block';
+});
+document.getElementById('startBtn').onclick=()=>{
+  intro.classList.remove('active');
+  document.getElementById('nav').style.display='flex';
+  show(0);
+};
+showIntro();
+</script>
+</body>
+</html>
