@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-07T14:27:14.853Z",
+  "updated_at": "2026-12-07T22:09:11.815Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
       "value": 25921.2,
-      "change_pct": 0.87
+      "change_pct": 1.06
     },
     "sensex": {
       "label": "SENSEX",
       "value": 84199.85,
-      "change_pct": 0.48
+      "change_pct": 1
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 83.35,
-      "change_pct": 0.24,
+      "value": 81.24,
+      "change_pct": -2.3,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 112685,
-      "change_pct": -0.08,
+      "value": 113451,
+      "change_pct": 0.6,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3780.3,
-      "change_pct": -0.08,
+      "value": 3806,
+      "change_pct": 0.6,
       "unit": "USD/oz"
     }
   },
@@ -34,7 +34,7 @@
     {
       "symbol": "NIFTY MIDCAP 150",
       "price": 22811.05,
-      "change_pct": 0.46
+      "change_pct": 0.38
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
@@ -46,39 +46,39 @@
     {
       "symbol": "NIFTY BANK",
       "price": 64265.6,
-      "change_pct": 0.23
+      "change_pct": 1.56
     },
     {
       "symbol": "NIFTY IT",
       "price": 34443.95,
-      "change_pct": 4.62
+      "change_pct": 6.65
     },
     {
       "symbol": "NIFTY AUTO",
       "price": 28119.35,
-      "change_pct": 0.59
+      "change_pct": -0.03
     },
     {
       "symbol": "NIFTY FMCG",
       "price": 49623.45,
-      "change_pct": 0.84
+      "change_pct": 1.69
     },
     {
       "symbol": "NIFTY METAL",
       "price": 11977.4,
-      "change_pct": 1.49
+      "change_pct": 1.3
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 46420.7,
-      "change_pct": 0.03
+      "price": 47761.31,
+      "change_pct": 2.91
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1452.04,
-      "change_pct": 1.45
+      "price": 1454.14,
+      "change_pct": 1.6
     }
   ],
   "news": {
