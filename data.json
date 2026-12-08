@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-07T23:51:47.970Z",
+  "updated_at": "2026-12-08T15:01:19.247Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25921.2,
-      "change_pct": 1.06
+      "value": 25935.35,
+      "change_pct": 0.05
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 84199.85,
-      "change_pct": 1
+      "value": 84539.02,
+      "change_pct": 0.07
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81.12,
-      "change_pct": -2.44,
+      "value": 81.86,
+      "change_pct": 0.33,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 113401,
-      "change_pct": 0.56,
+      "value": 113091,
+      "change_pct": 0.45,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3804.3,
-      "change_pct": 0.56,
+      "value": 3801.7,
+      "change_pct": 0.45,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22811.05,
-      "change_pct": 0.38
+      "price": 22980.35,
+      "change_pct": 0.74
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19917.65,
-      "change_pct": 1.01
+      "price": 19950.2,
+      "change_pct": 0.16
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 64265.6,
-      "change_pct": 1.56
+      "price": 64155.65,
+      "change_pct": -0.17
     },
     {
       "symbol": "NIFTY IT",
-      "price": 34443.95,
-      "change_pct": 6.65
+      "price": 34655.9,
+      "change_pct": 0.62
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28119.35,
-      "change_pct": -0.03
+      "price": 28404.8,
+      "change_pct": 1.02
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 49623.45,
-      "change_pct": 1.69
+      "price": 49675.6,
+      "change_pct": 0.11
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11977.4,
-      "change_pct": 1.3
+      "price": 11999.2,
+      "change_pct": 0.18
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 47508.52,
-      "change_pct": 2.37
+      "price": 46786.53,
+      "change_pct": -1.3
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1448.13,
-      "change_pct": 1.18
+      "price": 1419.82,
+      "change_pct": -1.54
     }
   ],
   "news": {
@@ -87,22 +87,22 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
+            "title": "Wall Street’s new 23-hour trading day gets underway in Asia",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-06/wall-street-s-new-trading-day-begins-monday-morning-in-asia",
+            "published_at": "2026-12-07T05:49:15Z"
+          },
+          {
+            "title": "Clean-tech bets backfire as investors navigate AI ‘Recalibration’",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-06/clean-tech-bets-backfire-as-investors-navigate-ai-recalibration",
+            "published_at": "2026-12-07T03:39:36Z"
+          },
+          {
             "title": "In the wreckage of Crypto, a warning for Wall Street’s tech boom",
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-04/in-the-wreckage-of-crypto-a-warning-for-wall-street-s-tech-boom",
             "published_at": "2026-12-05T16:28:35Z"
-          },
-          {
-            "title": "Walmart offers to buy Flipkart employees’ stock as IPO is delayed",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-04/walmart-offers-to-buy-flipkart-employees-stock-as-ipo-delayed",
-            "published_at": "2026-12-04T06:49:31Z"
-          },
-          {
-            "title": "Gold holds gains as AI-driven crypto rout revives haven demand",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-as-ai-driven-crypto-rout-revives-haven-demand",
-            "published_at": "2026-12-04T04:39:13Z"
           }
         ]
       },
@@ -120,10 +120,10 @@
         "outlet": "economictimes.indiatimes.com",
         "articles": [
           {
-            "title": "SBI chairman CS Setty backs RBI's focus on price stability amid growth resilience",
+            "title": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
             "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/industry/banking/finance/banking/sbi-chairman-cs-setty-backs-rbis-focus-on-price-stability-amid-growth-resilience/articleshow/136452986.cms",
-            "published_at": "2026-12-06T14:01:42Z"
+            "url": "https://m.economictimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
+            "published_at": "2026-12-07T14:41:43Z"
           }
         ]
       },
@@ -154,22 +154,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Gold price crosses ₹1.30 lakh again despite RBI rate hike: Why bullion prices are rising and what investors should know",
+            "title": "Home loans get costlier after RBI repo rate hike: Which banks offer the lowest interest rates?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-crosses-1-30-lakh-again-despite-rbi-rate-hike-why-bullion-prices-are-rising-and-what-investors-should-know-11796564366770.html",
-            "published_at": "2026-12-06T14:01:10Z"
+            "url": "https://www.livemint.com/money/home-loans-get-costlier-after-rbi-repo-rate-hike-which-banks-offer-the-lowest-interest-rates-11796649127576.html",
+            "published_at": "2026-12-07T14:00:01Z"
           },
           {
-            "title": "SpiceJet's survival plans run into auditor doubts",
+            "title": "Gold, silver price outlook: Can the recent rebound continue? Key levels to watch as Fed decision, US inflation data loom",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/spicejet-budget-airline-fundraising-earnings-auditor-doubts-11796551747654.html",
-            "published_at": "2026-12-06T13:42:53Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-silver-price-outlook-can-the-recent-rebound-continue-key-levels-to-watch-as-fed-decision-us-inflation-data-loom-11796649870202.html",
+            "published_at": "2026-12-07T13:34:31Z"
           },
           {
-            "title": "Gold price crash: No reason to worry about gold loans, says Sitharaman; borrowers should get time to reclaim jewellery",
+            "title": "Tata Sons IPO: Tata Steel, Tata Motors, Tata Power: Report reveals which companies could cash in on listing",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-crash-no-reason-to-worry-about-gold-loan-market-says-nirmala-sitharaman-borrowers-should-get-time-to-recla-11796558283233.html",
-            "published_at": "2026-12-06T12:03:38Z"
+            "url": "https://www.livemint.com/companies/news/tata-sons-ipo-tata-steel-tata-motors-tata-power-report-reveals-which-companies-could-cash-in-on-listing-11796646262675.html",
+            "published_at": "2026-12-07T12:38:13Z"
           }
         ]
       }
@@ -178,32 +178,32 @@
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "SpiceJet posts ₹1,843-crore FY26 loss; auditors flag revival uncertainties",
-        "url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-posts-1843-crore-fy26-loss-auditors-flag-revival-uncertainties/article71783362.ece"
+        "title": "Tips Films board approves delisting at Rs 400 per share, 18% premium to floor price",
+        "url": "https://m.economictimes.com/markets/stocks/news/tips-films-board-approves-delisting-at-rs-400-per-share-18-premium-to-floor-price/articleshow/136533507.cms"
+      },
+      {
+        "symbol": "QIP",
+        "cap": "Large/Mid Cap",
+        "title": "AU Small Finance Bank launches up to ₹6,000 crore QIP; floor price set at ₹950",
+        "url": "https://www.thehindubusinessline.com/markets/au-small-finance-bank-launches-up-to-6000-crore-qip-floor-price-set-at-950/article71787738.ece"
+      },
+      {
+        "symbol": "QIP",
+        "cap": "Large/Mid Cap",
+        "title": "SC Agrotech Weighs ₹300 Crore QIP, Eyes Mining Technology Expansion",
+        "url": "https://www.freepressjournal.in/business/sc-agrotech-weighs-300-crore-qip-eyes-mining-technology-expansion"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Divis Laboratories among 6 stocks hitting 52-week highs; stock rallies up to 25% in a month",
+        "url": "https://m.economictimes.com/markets/stocks/news/divis-laboratories-among-6-stocks-hitting-52-week-highs-stock-rallies-up-to-25-in-a-month/new-highs/slideshow/136528522.cms"
       },
       {
         "symbol": "NSE",
         "cap": "Large/Mid Cap",
-        "title": "NSE trading rules change from December 7: What stock market investors and F&O traders need to know",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/nse-trading-rules-change-from-december-7-what-stock-market-investors-and-fo-traders-need-to-know/articleshow/136497921.cms"
-      },
-      {
-        "symbol": "FII",
-        "cap": "Large/Mid Cap",
-        "title": "Dalal Street outlook: Fed's rate decision, FII flows and crude oil prices to shape stock market this week",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/dalal-street-outlook-feds-rate-decision-fii-flows-and-crude-oil-prices-to-shape-stock-market-this-week/articleshow/136497079.cms"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "SpiceJet posts Rs 705 cr March qtr loss; Ajay Singh says co in process of raising funds",
-        "url": "https://m.economictimes.com/industry/transportation/airlines-/-aviation/spicejet-posts-rs-705-cr-march-qtr-loss-ajay-singh-says-co-in-process-of-raising-funds/articleshow/136496975.cms"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "SpiceJet posts Rs 1,843 crore net loss in FY26, revenue falls 12% YoY",
-        "url": "https://navbharattimesprint.indiatimes.com/spicejet-posts-rs-1843-crore-net-loss-in-fy26-revenue-falls-12-yoy/articleshow/136493653.cms"
+        "title": "‘Single-stock futures a low-hanging fruit for NSE IX’: V Balasubramanian",
+        "url": "https://www.thehindubusinessline.com/markets/single-stock-futures-a-low-hanging-fruit-for-nse-ix-v-balasubramanian/article71785863.ece"
       }
     ]
   }
