@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Employee Help Tools | Finmet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Help tools for salaried people: new vs old tax regime comparison, EPFO withdrawal help and PF growth, and an HRA exemption calculator.">
+<link rel="icon" type="image/png" href="finmet_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: dark-first, one hero with a live compounding calculator, a module explorer, then proof, tools, FAQ and a closing call to action. */
+:root{
+  --bg:#060908; --bg2:#0A100D; --surface:#0E1713; --surface2:#15211B;
+  --line:rgba(255,255,255,.09); --lineb:rgba(255,255,255,.2);
+  --fg:#D9E3DD; --head:#FFFFFF; --mut:#8FA196;
+  --em:#1FC57F; --em-d:#0F9F6E; --on-em:#03130B; --amb:#F2B544; --down:#FB7185;
+  --glow:rgba(31,197,127,.16); --nav:rgba(6,9,8,.78);
+  --f-display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --f-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F6F9F7; --bg2:#ECF3EF; --surface:#FFFFFF; --surface2:#EEF4F0;
+    --line:rgba(11,29,58,.1); --lineb:rgba(11,29,58,.22);
+    --fg:#2B3A34; --head:#0B1D3A; --mut:#586A61;
+    --em:#0F9F6E; --em-d:#0B7F58; --on-em:#FFFFFF; --amb:#A86A0C; --down:#D93025;
+    --glow:rgba(15,159,110,.14); --nav:rgba(246,249,247,.82); color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F6F9F7; --bg2:#ECF3EF; --surface:#FFFFFF; --surface2:#EEF4F0;
+  --line:rgba(11,29,58,.1); --lineb:rgba(11,29,58,.22);
+  --fg:#2B3A34; --head:#0B1D3A; --mut:#586A61;
+  --em:#0F9F6E; --em-d:#0B7F58; --on-em:#FFFFFF; --amb:#A86A0C; --down:#D93025;
+  --glow:rgba(15,159,110,.14); --nav:rgba(246,249,247,.82); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--f-display);color:var(--head);margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hide{display:none!important}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em)}
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(28px,4vw,42px);margin-top:10px}
+.sec-h p{color:var(--mut);margin-top:14px;font-size:17px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:14px 26px;border-radius:12px;border:1px solid transparent;background:var(--em);color:var(--on-em);font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px -10px var(--em)}
+.btn.sec{background:transparent;color:var(--head);border-color:var(--lineb)}
+.btn.sec:hover{background:var(--surface);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px;border-radius:10px}
+.btn.gbtn{width:100%;background:#fff;color:#1f2937;border-color:#CBD5E1}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
+
+/* header */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:8px;height:68px}
+.brand img{height:34px;width:auto;display:block}
+:root[data-theme="light"] .brand img{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .brand img{filter:invert(1) hue-rotate(180deg)}}
+.brand .wm{font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--head);letter-spacing:-.03em}
+.menu{display:none;gap:2px;margin-left:22px;font-size:14px;font-weight:600}
+.menu a{padding:8px 12px;border-radius:8px;color:var(--mut);transition:.15s}
+.menu a:hover{color:var(--head);background:var(--surface)}
+@media(min-width:1100px){.menu{display:flex}}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:none;border:0;color:var(--mut)}
+.ib:hover{background:var(--surface);color:var(--head)}
+.who{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--head)}
+.who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+#mnav{border-top:1px solid var(--line);padding:8px 0 16px;display:grid;gap:2px}
+#mnav a{padding:14px 8px;border-radius:10px;font-weight:600}
+#mnav a:hover{background:var(--surface)}
+@media(min-width:1100px){#burger,#mnav{display:none!important}}
+.signin{display:none}
+@media(min-width:560px){.signin{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(44px,7vw,92px) clamp(48px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:90%;background:radial-gradient(60% 60% at 18% 0%,var(--glow),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 80%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.05fr .95fr;gap:56px}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--fg)}
+.pill b{background:var(--em);color:var(--on-em);border-radius:99px;padding:2px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,5.2vw,58px);margin:20px 0 20px;font-weight:800}
+.hero h1{min-height:4.4em}
+.hero h1 em{font-style:normal;color:var(--em)}
+.caret{color:var(--em);font-weight:400;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-size:13px;color:var(--mut)}
+.micro span{display:inline-flex;align-items:center;gap:7px}
+.micro svg{color:var(--em)}
+
+/* calculator card */
+.calc{background:var(--surface);border:1px solid var(--lineb);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px var(--line);min-width:0}
+.calc h3{font-size:19px;margin-bottom:4px}
+.calc .sub{font-size:13px;color:var(--mut);margin-bottom:22px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--head);margin-bottom:6px}
+.row output{color:var(--em);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--em);margin:0 0 18px;height:6px}
+.out{margin-top:6px;padding-top:20px;border-top:1px solid var(--line)}
+.out .big{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5vw,46px);color:var(--head);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.out .cap{font-size:13px;color:var(--mut);margin:6px 0 16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;gap:5px;font-size:12px;color:var(--mut)}
+.bar .t{display:flex;justify-content:space-between;gap:10px}
+.bar .t b{color:var(--head);font-variant-numeric:tabular-nums}
+.bar .tr{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.fill.a{background:linear-gradient(90deg,var(--em-d),var(--em))}
+.fill.b{background:var(--mut);opacity:.7}
+.fill.c{background:var(--amb)}
+.fine{font-size:11.5px;color:var(--mut);margin-top:16px;line-height:1.5}
+
+/* proof strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(min-width:760px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+.strip .it{padding:24px 8px;text-align:left}
+@media(min-width:760px){.strip .it{padding:30px 24px;border-left:1px solid var(--line)}.strip .it:first-child{border-left:0;padding-left:0}}
+.strip b{display:block;font-family:var(--f-display);font-size:clamp(26px,3.4vw,36px);color:var(--head);letter-spacing:-.03em;line-height:1.1}
+.strip span{font-size:13px;color:var(--mut)}
+
+/* mistakes */
+.mist{display:grid;gap:16px}
+@media(min-width:860px){.mist{grid-template-columns:repeat(3,1fr)}}
+.m{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.m .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--down)}
+.m h3{font-size:21px;margin:10px 0 8px}
+.m p{color:var(--mut);font-size:15px}
+.m .fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--fg)}
+.m .fix b{color:var(--em)}
+
+/* explorer */
+.explore{display:grid;gap:18px}
+@media(min-width:900px){.explore{grid-template-columns:340px 1fr;gap:28px;align-items:start}}
+.tabs{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.tabs{grid-template-columns:1fr}}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:.15s;min-width:0}
+.tab:hover{border-color:var(--lineb)}
+.tab .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;background:var(--surface2);color:var(--mut)}
+.tab span.l{font-size:14px;font-weight:600;color:var(--head);line-height:1.3;min-width:0}
+.tab[aria-selected="true"]{border-color:var(--em);background:linear-gradient(135deg,var(--glow),var(--surface))}
+.tab[aria-selected="true"] .n{background:var(--em);color:var(--on-em)}
+.panel{padding:clamp(22px,3vw,34px);border:1px solid var(--lineb);border-radius:24px;background:var(--surface);min-width:0}
+.panel .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--surface2);color:var(--head)}
+.chip.g{background:var(--glow);color:var(--em)}
+.panel h3{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.panel .d{color:var(--mut);margin-bottom:20px}
+.panel ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.panel li svg{flex:none;margin-top:4px;color:var(--em)}
+.lbl{font-size:12px!important;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--em)!important;margin-bottom:10px!important}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.topics .chip{font-size:13px;padding:7px 14px;font-weight:600}
+.prac{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.prac div{padding:14px;border-radius:14px;background:var(--surface2);font-size:13px;color:var(--mut)}
+.prac b{display:block;color:var(--head);font-size:14px;margin-bottom:2px}
+
+/* level 2 + steps */
+.l2{margin-top:24px;padding:clamp(22px,3vw,32px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,var(--surface),var(--bg2));display:grid;gap:18px}
+@media(min-width:900px){.l2{grid-template-columns:1fr 1.3fr;align-items:center}}
+.l2 h3{font-size:26px;margin:8px 0}
+.l2 p{color:var(--mut);font-size:15px}
+.l2 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.l2 .lock{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--amb)}
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--em);color:var(--on-em);font-family:var(--f-display);font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--mut)}
+
+/* certificate */
+.cert-wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.cert-wrap{grid-template-columns:1fr 1fr;gap:56px}}
+.cert{position:relative;aspect-ratio:1.414;width:100%;max-width:560px;border-radius:14px;padding:3.2%;background:#FBF8EF;color:#2a2418;border:1px solid #D9C98F;box-shadow:0 30px 70px -30px rgba(0,0,0,.65);overflow:hidden;container-type:inline-size}
+.cert::before{content:"";position:absolute;inset:2.6%;border:2px solid #C9A64A;border-radius:6px;pointer-events:none}
+.cert .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding:3% 4%}
+.cert .tag{font-size:max(7px,1.9cqw);letter-spacing:.3em;text-transform:uppercase;color:#8a6d1f;font-weight:700}
+.cert .ttl{font-family:var(--f-display);font-weight:800;font-size:max(14px,5.4cqw);line-height:1.05;color:#1a2a22}
+.cert .nm{font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;font-size:max(16px,6.4cqw);color:#1B3FC4}
+.cert .sm{font-size:max(7px,1.9cqw);color:#5b5340;max-width:80%}
+.cert .ft{width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:max(6px,1.6cqw);color:#6b6350}
+.cert .qr{width:max(26px,9cqw);height:max(26px,9cqw);background:
+ conic-gradient(#111 25%,transparent 0 50%,#111 0 75%,transparent 0) 0 0/33% 33%, #fff;border:1px solid #bbb;border-radius:3px}
+.cert .stamp{position:absolute;top:6%;right:5%;font-size:max(7px,1.7cqw);font-weight:800;letter-spacing:.14em;color:#b3402f;border:1.5px solid #b3402f;border-radius:5px;padding:2px 7px;transform:rotate(8deg);text-transform:uppercase}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;margin-top:5px;color:var(--em)}
+
+/* tools */
+.tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tool{display:flex;flex-direction:column;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:.18s;min-width:0}
+.tool:hover{border-color:var(--lineb);transform:translateY(-3px)}
+.tool .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--glow);color:var(--em);margin-bottom:18px}
+.tool h3{font-size:18px;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tool p{font-size:14px;color:var(--mut);flex:1}
+.tool .go{margin-top:16px;font-size:14px;font-weight:700;color:var(--em)}
+.dot{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.dot.live{color:var(--down);background:color-mix(in srgb,var(--down) 14%,transparent)}
+.dot.new{color:var(--em);background:var(--glow)}
+
+/* blog */
+.blog{display:grid;gap:22px;padding:clamp(24px,4vw,40px);border-radius:24px;border:1px solid color-mix(in srgb,var(--amb) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--amb) 10%,var(--surface)),var(--surface))}
+@media(min-width:800px){.blog{grid-template-columns:1fr auto;align-items:center}}
+.blog .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amb)}
+.blog h3{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.blog p{color:var(--mut);max-width:620px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:0 20px}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;color:var(--head);display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--em);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mut);font-size:15px}
+
+/* final cta */
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(40px,7vw,72px) 20px;border-radius:28px;border:1px solid var(--lineb);background:radial-gradient(70% 120% at 50% 0%,var(--glow),transparent 70%),var(--surface)}
+.final h2{font-size:clamp(30px,5vw,50px);max-width:720px;margin:0 auto 14px}
+.final p{color:var(--mut);max-width:520px;margin:0 auto 28px;font-size:17px}
+.final .cta{justify-content:center;margin-top:0}
+
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:36px 44px;font-size:13px;color:var(--mut)}
+footer .in{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+footer a:hover,footer button:hover{color:var(--head)}
+footer button{background:none;border:0;padding:0;font-weight:600}
+footer .disc{max-width:760px;line-height:1.6}
+
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.md{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--lineb);border-radius:24px;padding:32px;position:relative;box-shadow:0 30px 80px -30px #000}
+.md.wide{max-width:720px}
+.x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--mut);width:36px;height:36px;border-radius:50%}
+.x:hover{background:var(--surface);color:var(--head)}
+.md h3{font-size:22px;margin-bottom:8px;padding-right:24px}
+.md p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.note{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13px;margin-bottom:16px}
+.lock-i{width:48px;height:48px;border-radius:14px;background:var(--glow);display:grid;place-items:center;color:var(--em);margin-bottom:16px}
+.fi{width:100%;background:var(--bg);color:var(--head);border:1px solid var(--lineb);border-radius:12px;padding:12px;font:inherit;font-size:15px}
+.err{color:var(--down);font-size:13px;min-height:20px;margin:6px 0}
+.cc{font-size:15px;font-weight:700;padding:0 14px;border-radius:12px;background:var(--surface2);color:var(--head);display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--surface2);color:var(--head);text-align:left;padding:12px;font-size:12px;text-transform:uppercase}td{padding:12px;border-top:1px solid var(--line)}.tw{overflow-x:auto}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+section[id]{scroll-margin-top:90px}
+
+.blink{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--em);vertical-align:middle;animation:blinkp 1.3s ease-in-out infinite}
+@keyframes blinkp{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--glow)}50%{opacity:.25;box-shadow:0 0 0 7px transparent}}
+
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabbar button{padding:11px 18px;border-radius:99px;border:1px solid var(--lineb);background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tabbar button[aria-selected=true]{background:var(--em);color:var(--on-em);border-color:var(--em)}
+.tp{display:none}.tp.on{display:block}
+.g2{display:grid;gap:20px;grid-template-columns:1fr;align-items:start}
+@media(min-width:900px){.g2{grid-template-columns:1fr 1fr}}
+.g2>*{min-width:0}
+.fld{display:grid;gap:5px;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--head)}
+.fld small{font-weight:500;color:var(--mut)}
+.fld input,.fld select{width:100%;background:var(--bg);color:var(--head);border:1px solid var(--lineb);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.res{display:grid;gap:12px}
+.rc{padding:16px 18px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);min-width:0}
+.rc .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rc .v{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--head);letter-spacing:-.02em;margin-top:4px;overflow-wrap:anywhere}
+.rc .s{font-size:13px;color:var(--mut);margin-top:4px}
+.rc.hl{border-color:var(--em);background:var(--glow)}
+.verdict{padding:14px 16px;border-radius:14px;border:1px solid var(--lineb);font-size:14.5px}
+.verdict b{color:var(--em)}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lst li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.lst li svg{flex:none;margin-top:3px;color:var(--em)}
+.sub2{font-size:13px;color:var(--mut);margin-bottom:18px}
+.card2{background:var(--surface);border:1px solid var(--lineb);border-radius:24px;padding:clamp(20px,3vw,30px);min-width:0}
+.card2 h3{font-size:19px;margin-bottom:4px}
+.card2+.card2{margin-top:20px}
+</style></head><body>
+<a class="fab" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" aria-label="Join the Finmet WhatsApp community">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9 9 0 1 1 7.1 3.8Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.800 11.800 0 0 0 4.500 4c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
+<header class="nav">
+  <div class="wrap in">
+    <a class="brand" href="index.html" aria-label="Finmet home"><img src="finmet_logo.png" alt="Finmet" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'finmet'}))"></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html#path">Course</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Q2 Sector Report</a><a href="News_Blog.html">Blog</a>
+    </nav>
+    <div class="sp"></div>
+    <a href="index.html" class="btn sec sm">Home</a>
+    <button class="ib" id="theme-btn" aria-label="Toggle light or dark theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main>
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-h" style="max-width:760px"><span class="eyebrow">Employee Help Tools</span><h2>Tax, PF and HRA for salaried people</h2><p>Plain-language calculators and checklists. Numbers are illustrative, for education only.</p></div>
+  <div class="tabbar" role="tablist" aria-label="Employee tools">
+    <button role="tab" id="t-tax" data-t="tax" aria-selected="true">New vs Old Tax Regime</button>
+    <button role="tab" id="t-epfo" data-t="epfo" aria-selected="false">EPFO Help</button>
+    <button role="tab" id="t-hra" data-t="hra" aria-selected="false">HRA Calculator</button>
+  </div>
+
+  <div class="tp on" id="p-tax">
+   <div class="g2">
+    <div class="card2"><h3>Your salary and deductions (per year)</h3><p class="sub2">FY 2026-27 slabs. Rupee amounts, annual.</p>
+      <label class="fld" for="x-gross">Gross taxable salary<input id="x-gross" type="number" inputmode="numeric" min="0" step="1000" value="1500000"></label>
+      <label class="fld" for="x-enps">Employer NPS contribution<small>Section 80CCD(2), allowed in both regimes</small><input id="x-enps" type="number" inputmode="numeric" min="0" step="1000" value="0"></label>
+      <div class="two"><label class="fld" for="x-80c">80C investments<small>Capped at 1,50,000</small><input id="x-80c" type="number" inputmode="numeric" min="0" step="1000" value="150000"></label><label class="fld" for="x-80d">80D health insurance<input id="x-80d" type="number" inputmode="numeric" min="0" step="1000" value="25000"></label></div>
+      <div class="two"><label class="fld" for="x-hli">Home loan interest<small>Self-occupied, capped at 2,00,000</small><input id="x-hli" type="number" inputmode="numeric" min="0" step="1000" value="0"></label><label class="fld" for="x-nps">Own NPS 80CCD(1B)<small>Capped at 50,000</small><input id="x-nps" type="number" inputmode="numeric" min="0" step="1000" value="0"></label></div>
+      <div class="two"><label class="fld" for="x-hra">HRA exemption<small>From the HRA tab</small><input id="x-hra" type="number" inputmode="numeric" min="0" step="1000" value="0"></label><label class="fld" for="x-oth">Other old-regime deductions<small>80E, 80G etc.</small><input id="x-oth" type="number" inputmode="numeric" min="0" step="1000" value="0"></label></div>
+    </div>
+    <div class="card2 res" aria-live="polite">
+      <div class="rc"><div class="k">New regime tax</div><div class="v" id="r-new">-</div><div class="s" id="r-new-s"></div></div>
+      <div class="rc"><div class="k">Old regime tax</div><div class="v" id="r-old">-</div><div class="s" id="r-old-s"></div></div>
+      <div class="verdict" id="r-verdict"></div>
+      <p class="fine">Includes 4% cess. Surcharge (income above ₹50 lakh) and special-rate incomes are not modelled. New regime: standard deduction ₹75,000, rebate up to ₹12 lakh taxable income. Old regime: standard deduction ₹50,000, rebate up to ₹5 lakh. Confirm with the Income Tax portal or a CA before filing.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="tp" id="p-epfo">
+   <div class="g2">
+    <div class="card2"><h3>Can I withdraw my PF?</h3><p class="sub2">Based on EPFO's October 2025 board decisions. Verify on the EPFO member portal before you apply.</p>
+      <label class="fld" for="e-bal">EPF balance (₹)<input id="e-bal" type="number" inputmode="numeric" min="0" step="1000" value="500000"></label>
+      <label class="fld" for="e-svc">Total service so far (months)<input id="e-svc" type="number" min="0" step="1" value="30"></label>
+      <label class="fld" for="e-st">Your situation<select id="e-st"><option value="work">Still working</option><option value="u1">Not working, less than 12 months</option><option value="u12">Not working for 12 months or more</option><option value="ret">Retiring at 55 or older</option></select></label>
+      <div class="verdict" id="e-out" aria-live="polite"></div>
+      <p class="fine">Partial withdrawal reasons were merged into three groups: essential needs (illness, education, marriage), housing, and special circumstances. Final EPS pension withdrawal now needs a 36 month wait. The meaning of "eligible balance" is still being clarified, so the 75% figure is a guide.</p>
+    </div>
+    <div class="card2"><h3>Before you make any PF claim</h3>
+      <ul class="lst" style="margin-top:12px">
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>UAN is active and your mobile is linked to it.</span></li>
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Aadhaar, PAN and bank account are in KYC and verified.</span></li>
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Nominee is added through e-nomination.</span></li>
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Your employer has updated the date of exit.</span></li>
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>On a job change, transfer the old PF instead of withdrawing. It keeps your service continuous and keeps earning interest.</span></li>
+       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Check your passbook on the EPFO member portal for every employer.</span></li>
+      </ul>
+    </div>
+   </div>
+   <div class="card2"><h3>What could my EPF grow to?</h3><p class="sub2">Employee 12% of basic. Employer 12%, of which up to ₹1,250 a month goes to EPS pension. Interest is credited yearly.</p>
+    <div class="g2"><div>
+      <label class="fld" for="j-bal">Current EPF balance (₹)<input id="j-bal" type="number" inputmode="numeric" min="0" step="1000" value="500000"></label>
+      <label class="fld" for="j-basic">Monthly basic + DA (₹)<input id="j-basic" type="number" inputmode="numeric" min="0" step="1000" value="50000"></label>
+      <div class="two"><label class="fld" for="j-age">Current age<input id="j-age" type="number" min="18" max="59" value="30"></label><label class="fld" for="j-ret">Retirement age<input id="j-ret" type="number" min="19" max="65" value="60"></label></div>
+      <div class="two"><label class="fld" for="j-g">Yearly salary growth %<input id="j-g" type="number" min="0" max="30" step="0.5" value="6"></label><label class="fld" for="j-r">Interest rate % a year<small>Latest declared 8.25%, can change</small><input id="j-r" type="number" min="0" max="15" step="0.05" value="8.25"></label></div>
+     </div>
+     <div class="res" aria-live="polite">
+      <div class="rc hl"><div class="k">Estimated corpus at retirement</div><div class="v" id="j-corp">-</div></div>
+      <div class="rc"><div class="k">You and employer put in</div><div class="v" id="j-in">-</div></div>
+      <div class="rc"><div class="k">Interest earned</div><div class="v" id="j-int">-</div></div>
+     </div></div>
+   </div>
+  </div>
+
+  <div class="tp" id="p-hra">
+   <div class="g2">
+    <div class="card2"><h3>HRA exemption (old regime)</h3><p class="sub2">The least of three amounts is tax-free.</p>
+      <label class="fld" for="h-basic">Annual basic + DA (₹)<input id="h-basic" type="number" inputmode="numeric" min="0" step="1000" value="600000"></label>
+      <label class="fld" for="h-hra">HRA received in a year (₹)<input id="h-hra" type="number" inputmode="numeric" min="0" step="1000" value="240000"></label>
+      <label class="fld" for="h-rent">Rent paid in a year (₹)<input id="h-rent" type="number" inputmode="numeric" min="0" step="1000" value="300000"></label>
+      <label class="fld" for="h-city">City<select id="h-city"><option value="0.5">Metro (50% of basic)</option><option value="0.4">Non-metro (40% of basic)</option></select><small>Check the current metro list in the Income-tax rules.</small></label>
+    </div>
+    <div class="card2 res" aria-live="polite">
+      <div class="rc"><div class="k">1. HRA received</div><div class="v" id="h-1">-</div></div>
+      <div class="rc"><div class="k">2. Rent paid minus 10% of basic</div><div class="v" id="h-2">-</div></div>
+      <div class="rc"><div class="k">3. 50% / 40% of basic</div><div class="v" id="h-3">-</div></div>
+      <div class="rc hl"><div class="k">Tax-free HRA</div><div class="v" id="h-x">-</div><div class="s" id="h-t"></div></div>
+      <button class="btn" id="h-use" type="button">Use in New vs Old Tax Regime</button>
+      <p class="fine">HRA exemption applies only under the old regime. Keep rent receipts. Landlord PAN is needed if yearly rent is above ₹1,00,000.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+  <div class="wrap in">
+    <div><b style="color:var(--head)">Finmet</b> · <a href="https://www.finmet.org" style="color:var(--em);font-weight:600">www.finmet.org</a></div>
+    <nav>
+      <a href="finmet_learner.html" >Learning Hub</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a><a href="News_Blog.html">Blog</a>
+      
+    </nav>
+    <p class="disc">© 2026 Finmet. For education only, not investment advice. Mutual fund and equity investments are subject to market risks. Examples and calculators use assumed numbers and are not forecasts.</p>
+  </div>
+</footer>
+<script>
+const root=document.documentElement;
+try{const t=localStorage.getItem('finmet-theme');if(t==='light'||t==='dark')root.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('theme-btn').onclick=()=>{const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');const n=cur==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('finmet-theme',n)}catch(e){}};
+const $=id=>document.getElementById(id);
+const inr=n=>{n=Math.round(n);if(n>=1e7)return '₹'+(n/1e7).toFixed(2)+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2)+' L';return '₹'+n.toLocaleString('en-IN')};
+const R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+/* tabs */
+function showTab(t){if(!['tax','epfo','hra'].includes(t))t='tax';
+ document.querySelectorAll('.tp').forEach(e=>e.classList.toggle('on',e.id==='p-'+t));
+ document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));}
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{showTab(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)});
+showTab(location.hash.slice(1));window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+/* tax */
+function slabTax(x,s){let t=0,prev=0;for(const [lim,rate] of s){if(x>prev){t+=(Math.min(x,lim)-prev)*rate}prev=lim}return t}
+const NEW=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+const OLD=[[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]];
+function taxNew(ti){let t=slabTax(ti,NEW);if(ti<=1200000)t=Math.max(0,t-Math.min(t,60000));else t=Math.min(t,ti-1200000);return t*1.04}
+function taxOld(ti){let t=slabTax(ti,OLD);if(ti<=500000)t=Math.max(0,t-Math.min(t,12500));return t*1.04}
+window.__tax={taxNew,taxOld};
+function calcTax(){
+ const g=num('x-gross'),en=num('x-enps');
+ const ded=Math.min(num('x-80c'),150000)+num('x-80d')+Math.min(num('x-hli'),200000)+Math.min(num('x-nps'),50000)+num('x-hra')+num('x-oth');
+ const tn=Math.max(0,g-75000-en),to=Math.max(0,g-50000-en-ded);
+ const a=taxNew(tn),b=taxOld(to);
+ $('r-new').textContent=R(a);$('r-old').textContent=R(b);
+ $('r-new-s').textContent='Taxable income '+R(tn)+(g?', effective rate '+(a/g*100).toFixed(1)+'%':'');
+ $('r-old-s').textContent='Taxable income '+R(to)+' after '+R(ded+50000)+' deductions'+(g?', effective rate '+(b/g*100).toFixed(1)+'%':'');
+ const d=Math.abs(a-b);let v;
+ if(Math.round(a)===Math.round(b))v='Both regimes cost the same for these numbers.';
+ else if(a<b)v='<b>New regime</b> costs you about '+R(d)+' less a year.';
+ else v='<b>Old regime</b> costs you about '+R(d)+' less a year.';
+ $('r-verdict').innerHTML=v;
+}
+['x-gross','x-enps','x-80c','x-80d','x-hli','x-nps','x-hra','x-oth'].forEach(i=>$(i).addEventListener('input',calcTax));calcTax();
+/* hra */
+function calcHra(){
+ const b=num('h-basic'),h=num('h-hra'),r=num('h-rent'),p=+$('h-city').value;
+ const c1=h,c2=Math.max(0,r-.1*b),c3=p*b,x=Math.min(c1,c2,c3);
+ $('h-1').textContent=R(c1);$('h-2').textContent=R(c2);$('h-3').textContent=R(c3);$('h-x').textContent=R(x);
+ $('h-t').textContent='Taxable HRA: '+R(Math.max(0,h-x));window.__hra=x;
+}
+['h-basic','h-hra','h-rent','h-city'].forEach(i=>$(i).addEventListener('input',calcHra));calcHra();
+$('h-use').onclick=()=>{$('x-hra').value=Math.round(window.__hra||0);calcTax();showTab('tax');history.replaceState(null,'','#tax');window.scrollTo({top:0,behavior:'smooth'})};
+/* epfo */
+function calcEp(){
+ const bal=num('e-bal'),svc=num('e-svc'),st=$('e-st').value;let m;
+ if(st==='ret')m='At 55 or older and retired, the full balance can be withdrawn, including the 25% minimum balance. Estimated: <b>'+R(bal)+'</b>.';
+ else if(svc<12)m='Partial withdrawals need at least <b>12 months</b> of service. You have '+svc+'. Wait '+(12-svc)+' more month(s), or check whether a special-circumstance claim applies.';
+ else if(st==='work')m='While working you can usually take a partial withdrawal of up to about <b>'+R(bal*.75)+'</b> (75%). At least 25% ('+R(bal*.25)+') must stay as minimum balance and keep earning interest.';
+ else if(st==='u1')m='Final settlement now needs <b>12 months</b> without employment (earlier it was 2 months). Meanwhile a partial withdrawal of up to about <b>'+R(bal*.75)+'</b> is possible. Better still, transfer the PF when you join a new employer.';
+ else m='After 12 months without employment you can apply for final settlement of about <b>'+R(bal)+'</b>. Pension (EPS) final withdrawal needs a 36 month wait.';
+ $('e-out').innerHTML=m;
+}
+['e-bal','e-svc','e-st'].forEach(i=>$(i).addEventListener('input',calcEp));calcEp();
+function calcCorp(){
+ let bal=num('j-bal'),basic=num('j-basic');const a=num('j-age'),rt=num('j-ret'),g=num('j-g')/100,r=num('j-r')/100;
+ const yrs=Math.max(0,Math.round(rt-a));let put=0,intr=0;
+ for(let y=0;y<yrs;y++){const eps=Math.min(basic,15000)*.0833;const c=basic*.12+(basic*.12-eps);let yi=0;
+  for(let m=0;m<12;m++){yi+=bal*r/12;bal+=c;put+=c}bal+=yi;intr+=yi;basic*=1+g}
+ const open=num('j-bal');
+ $('j-corp').textContent=inr(bal);$('j-in').textContent=inr(put);$('j-int').textContent=inr(intr);
+}
+['j-bal','j-basic','j-age','j-ret','j-g','j-r'].forEach(i=>$(i).addEventListener('input',calcCorp));calcCorp();
+</script>
+</body></html>
