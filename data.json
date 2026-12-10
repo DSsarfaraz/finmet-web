@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-10T00:56:59.964Z",
+  "updated_at": "2026-12-10T19:04:01.224Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25963.35,
-      "change_pct": 0.16
+      "value": 25719.45,
+      "change_pct": -0.83
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 84492.79,
-      "change_pct": 0.02
+      "value": 83968.29,
+      "change_pct": -0.52
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 82.16,
-      "change_pct": -0.16,
+      "value": 81.96,
+      "change_pct": -0.06,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 114118,
-      "change_pct": 1.14,
+      "value": 111477,
+      "change_pct": -1.57,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3840.3,
-      "change_pct": 1.14,
+      "value": 3742.1,
+      "change_pct": -1.57,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22965.2,
-      "change_pct": 0.68
+      "price": 22787.6,
+      "change_pct": -0.84
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 20100.3,
-      "change_pct": 0.75
+      "price": 19923.7,
+      "change_pct": -0.88
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 64295.95,
-      "change_pct": 0.05
+      "price": 63869.55,
+      "change_pct": -0.45
     },
     {
       "symbol": "NIFTY IT",
-      "price": 35143.75,
-      "change_pct": 2.03
+      "price": 34495.1,
+      "change_pct": -0.46
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28259,
-      "change_pct": 0.5
+      "price": 28235.9,
+      "change_pct": -0.59
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 49261.8,
-      "change_pct": -0.73
+      "price": 49034.35,
+      "change_pct": -1.29
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11938.5,
-      "change_pct": -0.32
+      "price": 11744.85,
+      "change_pct": -2.12
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 49807.67,
-      "change_pct": 5.31
+      "price": 47374.16,
+      "change_pct": -6.04
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1498.49,
-      "change_pct": 4.88
+      "price": 1462.36,
+      "change_pct": -3.13
     }
   ],
   "news": {
@@ -86,6 +86,12 @@
       {
         "outlet": "bloomberg.com",
         "articles": [
+          {
+            "title": "Trump demands rate cut in reported email appeal to Fed governors",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-09/trump-scolds-us-federal-reserve-on-eve-of-expected-rate-hike",
+            "published_at": "2026-12-09T05:25:55Z"
+          },
           {
             "title": "India’s blue-chip comeback may gather pace after RBI rate hike",
             "source": "Bloomberg",
@@ -97,12 +103,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-06/wall-street-s-new-trading-day-begins-monday-morning-in-asia",
             "published_at": "2026-12-07T05:49:15Z"
-          },
-          {
-            "title": "Clean-tech bets backfire as investors navigate AI ‘Recalibration’",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-06/clean-tech-bets-backfire-as-investors-navigate-ai-recalibration",
-            "published_at": "2026-12-07T03:39:36Z"
           }
         ]
       },
@@ -124,22 +124,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Auto ancillaries: Sansera, UNO Minda, Sona BLW zoom up to 5%; hit new highs",
+            "title": "Market radar - October 20, 2026 to November 20, 2026",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/auto-ancillaries-sansera-uno-minda-sona-blw-hit-new-highs-zoom-up-to-5-126120300619_1.html",
-            "published_at": "2026-12-03T09:29:56Z"
+            "url": "https://www.business-standard.com/blueprint-defence-magazine/data/market-radar-october-20-2026-to-november-20-2026-126120700686_1.html",
+            "published_at": "2026-12-09T18:58:21Z"
           },
           {
-            "title": "Indian banks raise reserve buffers on rising bets of upsized RBI rate hike",
+            "title": "Repo hike may weigh on loans for consumption, not biz: SBI Chairman Setty",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/indian-banks-raise-reserve-buffers-on-rising-bets-of-upsized-rbi-rate-hike-126120300572_1.html",
-            "published_at": "2026-12-03T08:45:02Z"
+            "url": "https://www.business-standard.com/finance/news/repo-hike-may-weigh-on-loans-for-consumption-not-biz-sbi-chairman-setty-126120901427_1.html",
+            "published_at": "2026-12-09T17:32:29Z"
           },
           {
-            "title": "Indian insurers leave ₹1.63 trillion on the table for private funds",
+            "title": "'Mkt value addition by top 100 wealth creators dipped in 5 yrs to FY26'",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/industry/news/domestic-investors-aif-share-ivca-crisil-insurance-pension-funds-126120300527_1.html",
-            "published_at": "2026-12-03T08:14:25Z"
+            "url": "https://www.business-standard.com/markets/news/mkt-value-addition-by-top-100-wealth-creators-dipped-in-5-yrs-to-fy26-126120901394_1.html",
+            "published_at": "2026-12-09T17:10:28Z"
           }
         ]
       },
@@ -147,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Navi raises $100 million led by Elevation and Prosus as IPO plans gather pace",
+            "title": "Zero returns after ₹28.65 crore investment: NRI investors demand cancellation of Jatayu Earth’s Center deal",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/navi-raises-100-million-led-by-elevation-and-prosus-as-ipo-plans-gather-pace-11796734819276.html",
-            "published_at": "2026-12-08T16:36:19Z"
+            "url": "https://www.livemint.com/companies/news/zero-returns-after-28-65-crore-investment-nri-investors-demand-cancellation-of-jatayu-earth-s-center-deal-11796836461950.html",
+            "published_at": "2026-12-09T18:08:50Z"
           },
           {
-            "title": "RBI proposes a common disclosure framework for loan interest rates",
+            "title": "Where to invest ₹10 lakh in 2027: Equity, gold or silver? Here's how experts split your portfolio",
             "source": "Livemint",
-            "url": "https://www.livemint.com/industry/banking/rbi-proposes-a-common-disclosure-framework-for-loan-interest-rates-11796734825772.html",
-            "published_at": "2026-12-08T14:52:44Z"
+            "url": "https://www.livemint.com/money/personal-finance/where-to-invest-10-lakh-in-2027-equity-gold-or-silver-heres-how-experts-split-your-portfolio-11796834188304.html",
+            "published_at": "2026-12-09T17:26:56Z"
           },
           {
-            "title": "Federal Bank revises term deposit rates after RBI repo rate hike: Senior citizens can earn up to 7.75% interest",
+            "title": "Gold-silver ratio hits 82: Why silver looks undervalued now and how equities stack up against the yellow metal",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/federal-bank-revises-term-deposit-rates-after-rbi-repo-rate-hike-senior-citizens-can-earn-up-to-7-75-interest-11796738268629.html",
-            "published_at": "2026-12-08T14:05:04Z"
+            "url": "https://www.livemint.com/money/personal-finance/goldsilver-ratio-hits-82-why-silver-looks-undervalued-now-and-how-equities-stack-up-against-the-yellow-metal-11796828504573.html",
+            "published_at": "2026-12-09T16:30:15Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "IPO",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "InCred raises Rs 445 crore from anchors ahead of IPO; BlackRock, ADIA among buyers",
-        "url": "https://m.economictimes.com/markets/ipos/fpos/incred-raises-rs-445-crore-from-anchors-ahead-of-ipo-blackrock-adia-among-buyers/articleshow/136568857.cms"
-      },
-      {
-        "symbol": "GIC",
-        "cap": "Large/Mid Cap",
-        "title": "GIC, LIC set to lead anchor investment in SoftBank-backed Oyo parent's IPO: Sources",
-        "url": "https://www.channelnewsasia.com/singapore/gic-lic-prism-oyo-hotels-ipo-lead-anchor-investment-6641431"
-      },
-      {
-        "symbol": "APL",
-        "cap": "Large/Mid Cap",
-        "title": "Tata Steel’s open offer for APL Apollo starts on January 15",
-        "url": "https://www.thehindubusinessline.com/companies/tata-steels-open-offer-for-apl-apollo-starts-on-january-15/article71791783.ece"
-      },
-      {
-        "symbol": "TTK",
-        "cap": "Large/Mid Cap",
-        "title": "TTK Prestige looks to cook up a comeback with ₹500-crore makeover",
-        "url": "https://www.livemint.com/companies/ttk-prestige-looks-to-cook-up-a-comeback-with-500-crore-makeover-cookware-applainces-investment-11796727389899.html"
+        "title": "Hyderabad scientist alleges Rs 15-crore patent fraud, police book bizman",
+        "url": "https://timesofindia.indiatimes.com/city/hyderabad/hyderabad-scientist-alleges-rs-15-crore-patent-fraud-police-book-bizman/articleshow/136603466.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Piccadily Agro Industries among 8 stocks that hit 52-week lows and fell up to 20% in a month",
-        "url": "https://m.economictimes.com/markets/stocks/news/piccadily-agro-industries-among-8-stocks-that-hit-52-week-lows-and-fell-up-to-20-in-a-month/fresh-lows/slideshow/136562157.cms"
+        "title": "Blackstone eyes ₹4,159 crore Mphasis stake sale through block deal",
+        "url": "https://www.business-standard.com/markets/news/blackstone-eyes-4-159-crore-mphasis-stake-sale-through-block-deal-126120901169_1.html"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Gold-silver ratio hits 82: Why silver looks undervalued now and how equities stack up against the yellow metal",
+        "url": "https://www.livemint.com/money/personal-finance/goldsilver-ratio-hits-82-why-silver-looks-undervalued-now-and-how-equities-stack-up-against-the-yellow-metal-11796828504573.html"
+      },
+      {
+        "symbol": "SAIF",
+        "cap": "Large/Mid Cap",
+        "title": "Rs 2,000 crore Paytm block deal: SAIF Partners, Elevation Capital sell shares; Morgan Stanley among top buyers",
+        "url": "https://m.economictimes.com/markets/stocks/news/rs-2000-crore-paytm-block-deal-saif-partners-elevation-capital-sell-shares-morgan-stanley-among-top-buyers/articleshow/136598821.cms"
+      },
+      {
+        "symbol": "NSE",
+        "cap": "Large/Mid Cap",
+        "title": "NSE adds 7 stocks to F&O segment from December 30. One stock rallied 300%",
+        "url": "https://m.economictimes.com/markets/stocks/news/nse-adds-7-stocks-to-fo-segment-from-december-30-one-stock-rallied-300/articleshow/136598713.cms"
       }
     ]
   }
