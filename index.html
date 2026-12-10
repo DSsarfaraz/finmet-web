@@ -1,4 +1,9 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Finmet Landing Page</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Finmet Landing Page</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Finmet: a foundation course for beginners who want the confidence to stay in the market and build real wealth, plus Portfolio X-Ray, daily market news and sector reports.">
 <link rel="icon" type="image/png" href="finmet_logo.png">
@@ -67,7 +72,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 .menu{display:none;gap:2px;margin-left:22px;font-size:14px;font-weight:600}
 .menu a{padding:8px 12px;border-radius:8px;color:var(--mut);transition:.15s}
 .menu a:hover{color:var(--head);background:var(--surface)}
-@media(min-width:1100px){.menu{display:flex}}
+@media(min-width:900px){.menu{display:flex}}
 .sp{flex:1}
 .ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:none;border:0;color:var(--mut)}
 .ib:hover{background:var(--surface);color:var(--head)}
@@ -76,7 +81,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 #mnav{border-top:1px solid var(--line);padding:8px 0 16px;display:grid;gap:2px}
 #mnav a{padding:14px 8px;border-radius:10px;font-weight:600}
 #mnav a:hover{background:var(--surface)}
-@media(min-width:1100px){#burger,#mnav{display:none!important}}
+@media(min-width:900px){#burger,#mnav{display:none!important}}
 .signin{display:none}
 @media(min-width:560px){.signin{display:inline-flex}}
 
@@ -258,99 +263,23 @@ footer .disc{max-width:760px;line-height:1.6}
 table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--surface2);color:var(--head);text-align:left;padding:12px;font-size:12px;text-transform:uppercase}td{padding:12px;border-top:1px solid var(--line)}.tw{overflow-x:auto}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-section[id]{scroll-margin-top:90px}
-.rform{display:grid;gap:12px}
-.rform .two{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:640px){.rform .two{grid-template-columns:1fr 1fr}}
-.rform label{font-size:13px;font-weight:600;color:var(--head);display:grid;gap:5px;min-width:0}
-.rform select.fi{appearance:auto}
-.rform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mut);font-size:13px}
-.rform .chk input{margin-top:3px;accent-color:var(--em);flex:none}
-.rform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.rform .fe{color:var(--down);font-size:12.5px;min-height:0}
-.rform .fi[aria-invalid=true]{border-color:var(--down)}
-.rform .fail{padding:12px 14px;border-radius:12px;border:1px solid var(--down);font-size:13px;color:var(--fg)}
-.rform .fail a{color:var(--em);font-weight:700;text-decoration:underline}
-.toast{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:var(--head);color:var(--bg);padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 18px 50px -12px #000;opacity:0;pointer-events:none;transition:.3s;z-index:90}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-.blink{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--em);vertical-align:middle;animation:blinkp 1.3s ease-in-out infinite}
-@keyframes blinkp{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--glow)}50%{opacity:.25;box-shadow:0 0 0 7px transparent}}
-.mq{position:fixed;right:calc(max(18px,env(safe-area-inset-right,0px)) + 64px);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;height:54px;width:min(330px,calc(100vw - 112px - env(safe-area-inset-right,0px)));border-radius:27px;overflow:hidden;background:var(--surface);color:var(--head);border:1px solid var(--em);display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);font:inherit;font-weight:700;font-size:13px;text-align:left}
-.mq .blink{flex:none}
-.mq .vp{overflow:hidden;flex:1;min-width:0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq .tr{display:inline-flex;width:max-content;animation:mqs 16s linear infinite}
-.mq .tr .mi{padding-right:34px;display:inline-block}.mq .tr .dup{display:inline-flex}.mq .tr .dup .mi{display:inline-block}.mq a,.mq .mqi{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer}.mq a:hover,.mq .mqi:hover{color:var(--em)}.mq .mi::before{content:"•";color:var(--em);margin-right:10px}
-.mq:hover .tr{animation-play-state:paused}
-@keyframes mqs{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.blink{animation:none}.mq .tr{animation:none}.mq .vp{text-overflow:ellipsis}}
-.toast{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:var(--head);color:var(--bg);padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 18px 50px -12px #000;opacity:0;pointer-events:none;transition:.3s;z-index:95}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.lrn{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:900px){.lrn{grid-template-columns:1.25fr 1fr 1fr}.lrn .course{grid-row:span 2}}
-.course{padding:clamp(22px,3vw,32px);border-radius:24px;background:var(--surface);border:1px solid var(--lineb);min-width:0}
-.course h3{font-size:clamp(22px,2.6vw,28px);margin:10px 0 8px}
-.course>p{color:var(--mut);margin-bottom:18px}
-.course ol{list-style:none;counter-reset:m;margin:0 0 22px;padding:0;display:grid;gap:9px}
-.course li{counter-increment:m;display:flex;gap:12px;align-items:baseline;font-size:14.5px;color:var(--fg)}
-.course li::before{content:counter(m);flex:none;width:24px;height:24px;border-radius:8px;background:var(--glow);color:var(--em);display:grid;place-items:center;font-weight:800;font-size:12px}
-.help-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.nri-card{display:grid;gap:22px;padding:clamp(22px,3vw,34px);border-radius:24px;background:var(--surface);border:1px solid var(--lineb)}
-@media(min-width:900px){.nri-card{grid-template-columns:1.4fr 1fr;align-items:center}}
-.nri-card>*{min-width:0}
-.nri-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.nri-card li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.nri-card li svg{flex:none;margin-top:4px;color:var(--em)}
-
-.qa{min-width:0}
-.qa .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--em);margin:0 4px 10px;display:flex;align-items:center;gap:8px}
-.qtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.qtabs button{flex:1 1 auto;padding:10px 14px;border-radius:12px;border:1px solid var(--lineb);background:var(--surface);color:var(--mut);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s}
-.qtabs button[aria-selected=true]{background:var(--em);color:var(--on-em);border-color:var(--em)}
-.qp{display:none}.qp.on{display:block}
-.qa .calc .big{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5vw,46px);color:var(--head);letter-spacing:-.03em;line-height:1}
-.vd{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--glow);border:1px solid var(--em);font-size:14.5px;color:var(--head)}
-.vd b{color:var(--em)}
-.two-r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
-.two-r div{padding:12px 14px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
-.two-r small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.two-r b{font-family:var(--f-display);font-size:20px;color:var(--head)}
-.more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--em)}
-.trust{border-block:1px solid var(--line);background:var(--bg2)}
-.trust .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px;padding-block:22px}
-@media(min-width:900px){.trust .wrap{grid-template-columns:repeat(4,1fr)}}
-.trust div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--fg);min-width:0}
-.trust svg{flex:none;margin-top:2px;color:var(--em)}
-.trust b{display:block;color:var(--head)}
-.wa-band{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:20px;border:1px solid var(--em);background:var(--glow)}
-.wa-band b{color:var(--head);font-size:16px;display:block}
-.wa-band span{font-size:14px;color:var(--mut)}
-.wa-band .btn{background:#25D366;color:#fff}
-.why3{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:800px){.why3{grid-template-columns:repeat(3,1fr);gap:30px}}
-.why3 h4{font-family:var(--f-display);font-size:17px;color:var(--head);margin-bottom:4px}
-.why3 p{font-size:14px;color:var(--mut)}
-
-.fstrip{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
-.ftr{display:flex;width:max-content;animation:fsl 40s linear infinite;padding-block:11px}
-.fgrp{display:inline-flex}
-.fstrip:hover .ftr{animation-play-state:paused}
-@keyframes fsl{to{transform:translateX(-50%)}}
-.ms{white-space:nowrap;font-weight:700;font-size:14px;color:var(--head);padding-right:44px;display:inline-flex;align-items:center;gap:44px}
-.ms::after{content:"•";color:var(--em)}
-@media (prefers-reduced-motion:reduce){.ftr{animation:none;width:auto;flex-wrap:wrap;padding-inline:20px}.fgrp+.fgrp{display:none}.ms{white-space:normal;padding-right:0;gap:12px}.ms::after{display:none}.fgrp{flex-wrap:wrap;gap:6px 24px}}
-</style></head><body>
+</style>
+</head>
+<body>
 <a class="fab" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" aria-label="Join the Finmet WhatsApp community">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9 9 0 1 1 7.1 3.8Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.800 11.800 0 0 0 4.500 4c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>
 </a>
-<div class="mq" id="mq" role="region" aria-label="Finmet 6th Anniversary Roundtable"><i class="blink" aria-hidden="true"></i><span class="vp"><span class="tr"><span class="mi"><button type="button" class="mqi" data-rt>Finmet 6th Anniversary Roundtable · Bangalore · 20 curated seats · Register by 22 Dec</button></span><span aria-hidden="true" class="dup"><span class="mi"><button tabindex="-1" type="button" class="mqi" data-rt>Finmet 6th Anniversary Roundtable · Bangalore · 20 curated seats · Register by 22 Dec</button></span></span></span></span></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <header class="nav">
   <div class="wrap in">
     <a class="brand" href="index.html" aria-label="Finmet home"><img src="finmet_logo.png" alt="Finmet" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:'finmet'}))"></a>
-    <nav class="menu" aria-label="Main"><a href="#learning">Learning</a><a href="#nri">Global Indian &amp; NRI</a><a href="#employees">Employee Tools</a></nav>
+    <nav class="menu" aria-label="Main">
+      <a href="#path">Course</a>
+      <a href="overlap.html">Portfolio X-Ray</a>
+      <a href="Daily_News.html">Daily News</a>
+      <a href="sector_q2.html">Q2 Sector Report</a>
+      <a href="News_Blog.html">Blog</a>
+    </nav>
     <div class="sp"></div>
     <a href="login.html" id="auth-out" class="btn sec sm signin">Sign in</a>
     <a href="login.html" id="auth-in" class="who hide"><img id="auth-avatar" src="" alt=""><span id="auth-name"></span></a>
@@ -362,9 +291,10 @@ section[id]{scroll-margin-top:90px}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
-  <div class="wrap hide" id="mnav"><a href="#learning">Learning</a><a href="#nri">Global Indian &amp; NRI</a><a href="#employees">Employee Tools</a><a href="login.html">Sign in</a></div>
+  <div class="wrap hide" id="mnav">
+    <a href="#path">Course</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Q2 Sector Report</a><a href="News_Blog.html">Blog</a><a href="login.html">Sign in</a>
+  </div>
 </header>
-<div class="fstrip" role="region" aria-label="What Finmet offers"><div class="ftr"><span class="fgrp"><span class="ms">Learn investing from scratch: 8 interactive modules, a final refresher and a certificate.</span><span class="ms">NRI Help Tools: check your RNOR window if you are coming back, or your NRI status if you live abroad.</span><span class="ms">Tax regime, EPFO and startup stock (RSU/ESOP) planning for salaried people, in minutes.</span></span><span class="fgrp" aria-hidden="true"><span class="ms">Learn investing from scratch: 8 interactive modules, a final refresher and a certificate.</span><span class="ms">NRI Help Tools: check your RNOR window if you are coming back, or your NRI status if you live abroad.</span><span class="ms">Tax regime, EPFO and startup stock (RSU/ESOP) planning for salaried people, in minutes.</span></span></div></div>
 
 <main>
   <section class="hero">
@@ -376,7 +306,7 @@ section[id]{scroll-margin-top:90px}
         <div class="cta">
           <a href="finmet_learner.html" data-course class="btn">Start the course
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="Employee.html#tax" class="btn sec">Compare old vs new tax</a>
+          <a href="overlap.html" class="btn sec">Try Portfolio X-Ray</a>
         </div>
         <div class="micro">
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Quick Google sign-in</span>
@@ -385,14 +315,7 @@ section[id]{scroll-margin-top:90px}
         </div>
       </div>
 
-      <div class="qa">
-        <div class="lbl"><i class="blink" aria-hidden="true"></i>Get an answer in 30 seconds. No sign-up.</div>
-        <div class="qtabs" role="tablist" aria-label="Quick answers">
-          <button role="tab" data-q="sip" aria-selected="true">SIP growth</button>
-          <button role="tab" data-q="tax" aria-selected="false">Old vs new tax</button>
-          <button role="tab" data-q="pf" aria-selected="false">PF at 60</button>
-        </div>
-        <div class="qp on" id="qa-sip"><div class="calc" id="calc" aria-labelledby="calc-h">
+      <div class="calc" id="calc" aria-labelledby="calc-h">
         <h3 id="calc-h">What could a monthly SIP become?</h3>
         <p class="sub">Move the sliders. This is the idea behind Module 1.</p>
         <label class="row" for="c-sip">Monthly SIP <output id="o-sip">₹10,000</output></label>
@@ -411,106 +334,156 @@ section[id]{scroll-margin-top:90px}
           </div>
         </div>
         <p class="fine">Illustrative maths with a steady return, not a forecast. Real returns vary and can be negative. Education only, not investment advice.</p>
-      </div></div>
-        <div class="qp" id="qa-tax"><div class="calc" id="qp-tax" aria-labelledby="qt-h">
-        <h3 id="qt-h">Old or new tax regime: which costs you less?</h3>
-        <p class="sub">FY 2026-27. Two sliders, one answer.</p>
-        <label class="row" for="q-g">Yearly gross salary <output id="q-go">₹15,00,000</output></label>
-        <input id="q-g" type="range" min="300000" max="5000000" step="25000" value="1500000">
-        <label class="row" for="q-d">Old-regime deductions (80C, 80D, loan interest...) <output id="q-do">₹1,75,000</output></label>
-        <input id="q-d" type="range" min="0" max="600000" step="5000" value="175000">
-        <div class="two-r"><div><small>New regime</small><b id="q-n">-</b></div><div><small>Old regime</small><b id="q-o">-</b></div></div>
-        <div class="vd" id="q-v" aria-live="polite"></div>
-        <a class="more" href="Employee.html#tax">Full comparison with HRA, NPS and home loan →</a>
-        <p class="fine">Includes 4% cess; surcharge not modelled. Education only. Confirm with the Income Tax portal or a CA.</p>
-      </div></div>
-        <div class="qp" id="qa-pf"><div class="calc" id="qp-pf" aria-labelledby="qf-h">
-        <h3 id="qf-h">What could your PF grow to by 60?</h3>
-        <p class="sub">Employee 12% plus employer share, interest at the latest declared rate.</p>
-        <label class="row" for="f-b">Monthly basic + DA <output id="f-bo">₹50,000</output></label>
-        <input id="f-b" type="range" min="15000" max="300000" step="5000" value="50000">
-        <label class="row" for="f-a">Your age today <output id="f-ao">30</output></label>
-        <input id="f-a" type="range" min="21" max="55" step="1" value="30">
-        <div class="out" aria-live="polite"><div class="big" id="f-c">-</div><div class="cap" id="f-cap"></div></div>
-        <a class="more" href="Employee.html#epfo">EPFO Help: withdrawals, checklist, full projection →</a>
-        <p class="fine">Assumes 8.25% interest (can change) and 6% yearly salary growth. Illustrative, not a promise.</p>
-      </div></div>
       </div>
     </div>
   </section>
-  <section class="trust" aria-label="How Finmet works"><div class="wrap">
-    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Education first</b>No product selling, no commissions</span></div>
-    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Private by design</b>Calculators run in your browser</span></div>
-    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Current rules</b>FY 2026-27 tax slabs</span></div>
-    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Updated EPFO guide</b>Reflects the October 2025 changes</span></div>
-  </div></section>
 
-  <section class="sec" id="learning" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <section class="strip" aria-label="What you get">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Learning</span><h2>Learn the basics, then keep up with the market</h2></div>
-      <div class="lrn">
-        <article class="course">
-          <span class="chip g">Inside this Course</span>
-          <h3>Foundation: 8 modules, about 30 minutes each</h3>
-          <p>Case studies, quizzes and hands-on activities, then a final refresher and a certificate.</p>
-          <ol><li>Foundation of Money &amp; Wealth</li><li>Stock Market Basics</li><li>Equity Investing</li><li>Mutual Funds &amp; SIP</li><li>Risk Management &amp; Portfolio Building</li><li>Fundamental Analysis</li><li>Investor Taxation</li><li>Long-Term Wealth Creation</li></ol>
-          <a href="finmet_learner.html" data-course class="btn">Start the course</a>
-        </article>
-        <a href="Daily_News.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></div><h3>Daily News</h3><p>The market's day in plain language, updated every trading day.</p><span class="go">Read today's news →</span></a>
-        <a href="sector_q2.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l5 3V8l5 3V5l6 3v12H4Z"/></svg></div><h3>Q2 Sector Report</h3><p>How each sector performed this quarter and what drove it.</p><span class="go">Open the report →</span></a>
-        <a href="News_Blog.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></div><h3>Blog</h3><p>Finmet Blogs, learning made easy. One fresh read at a time.</p><span class="go">Read the blog →</span></a>
-        <div class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg></div><h3>Calculators</h3><p>See what a monthly SIP can become, and how much your funds overlap.</p><span class="go" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a href="#calc">SIP calculator →</a><a href="overlap.html">Portfolio X-Ray →</a></span></div>
-      </div>
-      <div class="wa-band"><div><b>Get the market in plain words, every day</b><span>Join the Finmet WhatsApp community for the daily brief and new tools.</span></div><a class="btn" href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer">Join on WhatsApp</a></div>
+      <div class="it"><b>8 + 5</b><span>modules across Foundation and Level 2</span></div>
+      <div class="it"><b>~30 min</b><span>per module, self-paced</span></div>
+      <div class="it"><b>10 questions</b><span>final refresher, then your certificate</span></div>
+      <div class="it"><b>Level 2</b><span>opens with your certificate</span></div>
     </div>
   </section>
 
-  <section class="sec" id="nri">
+  <section class="sec" id="why">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Global Indian &amp; NRI</span><h2>Help Tools for Indians abroad and those coming home</h2></div>
-      <div class="nri-card">
+      <div class="sec-h">
+        <span class="eyebrow">Why it exists</span>
+        <h2>Most beginners lose money the same three ways</h2>
+        <p>None of them is bad luck. Each comes from a missing basic, and it is what makes people quit the market, or stay in it on noise. Each one has a case study in the course.</p>
+      </div>
+      <div class="mist">
+        <article class="m"><span class="k">Mistake 1</span><h3>Buying a hot tip</h3><p>A friend, a reel or a group message says a stock is about to jump. You buy without knowing what the company earns or owes.</p><p class="fix"><b>In the course:</b> you read the numbers behind a stock before you decide.</p></article>
+        <article class="m"><span class="k">Mistake 2</span><h3>Selling in a panic</h3><p>The market drops 20% in a month, and you sell near the bottom. Then it recovers without you.</p><p class="fix"><b>In the course:</b> you replay a real crash and decide, round by round, what to do.</p></article>
+        <article class="m"><span class="k">Mistake 3</span><h3>Owning the same stocks twice</h3><p>Three mutual funds, one set of companies. It feels diversified, but the risk sits in the same place.</p><p class="fix"><b>In the course:</b> you learn how to spread risk, then check your own funds with Portfolio X-Ray.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="path" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Foundation course</span>
+        <h2>Eight modules, in the order a beginner needs them</h2>
+        <p>Each module has a short lesson, a case study, a quiz and a hands-on tool. Pick one to see what it covers.</p>
+      </div>
+      <div class="explore">
+        <div class="tabs" role="tablist" aria-label="Foundation modules" id="tabs"></div>
+        <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="l2">
         <div>
-          <p style="color:var(--mut);font-size:17px">Your residency status decides how foreign income, RSUs and overseas accounts are taxed in India. Check your window first, then read what usually goes wrong.</p>
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Coming back: RNOR window and foreign-income tax-free period calculator</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Living abroad: check whether you stay an NRI this year</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>RSU / ESOP double tax and LRS pitfalls</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>NRI property sale: TDS and repatriation basics</span></li>
-          </ul>
+          <span class="eyebrow">After your certificate</span>
+          <h3>Level 2: Practical Investor</h3>
+          <p>Five practical modules for people who finished Foundation. Open it with your certificate.</p>
+          <span class="lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Unlocks with your Foundation certificate</span>
         </div>
-        <div><a class="btn" href="NRI.html">Open the NRI Help Tool</a></div>
+        <div class="chips">
+          <span class="chip">Mutual fund types</span><span class="chip">Sectoral and thematic funds</span><span class="chip">Alpha, beta and risk-adjusted returns</span><span class="chip">Stock derivatives (F&amp;O)</span><span class="chip g">Run your portfolio</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="employees" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Employees</span><h2>Help Tools for salaried people</h2></div>
-      <div class="help-grid">
-        <a href="Employee.html#epfo" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4V10Z"/><path d="M9 20v-6h6v6"/></svg></div><h3>EPFO Help</h3><p>What you can withdraw, what to fix before a claim, and what your PF could grow to.</p><span class="go">Open EPFO Help →</span></a>
-        <a href="Employee.html#tax" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><h3>New vs Old Tax Regime</h3><p>Put your salary and deductions in and see which regime costs you less.</p><span class="go">Compare regimes →</span></a>
-        <a href="Employee.html#hra" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3v-9Z"/><path d="M9 20v-5h6v5"/></svg><a href="RSU_ESOP.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>RSU / ESOP Planner</h3><p>Startup or foreign-company stock: what is taxed, how much cash you need, and how concentrated you are.</p><span class="go">Plan your stock →</span></a>
-      </div><h3>HRA Exemption Calculator</h3><p>Work out how much of your HRA is tax-free, then send it to the regime comparison.</p><span class="go">Calculate HRA →</span></a>
+      <div class="sec-h">
+        <span class="eyebrow">How it works</span>
+        <h2>From zero to certified in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Sign in</h3><p>Use Google and add your mobile number. It takes under a minute.</p></div>
+        <div class="step"><h3>Learn by doing</h3><p>Predict, read a short lesson, make decisions in a case study, then take the quiz.</p></div>
+        <div class="step"><h3>Pass the refresher</h3><p>After all 8 modules, answer 10 questions that cover the whole course. 7 correct passes.</p></div>
+        <div class="step"><h3>Get certified</h3><p>Download your certificate and unlock Level 2.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="trust" style="border-bottom:0"><div class="wrap" style="display:block;padding-block:40px">
-    <div style="margin-bottom:22px"><span class="eyebrow">Why Finmet</span></div>
-    <div class="why3">
-      <div style="display:block"><h4>Six years of teaching, not selling</h4><p>Finmet turns six this month. The focus has always been helping people understand money before they act on it.</p></div>
-      <div style="display:block"><h4>Rules you can check</h4><p>Tax slabs and EPFO rules come from official announcements. Every tool says what it assumes and where to verify.</p></div>
-      <div style="display:block"><h4>Your numbers stay with you</h4><p>The calculators run in your browser. Nothing you type into them is sent to us.</p></div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap cert-wrap">
+      <div>
+        <span class="eyebrow">Your certificate</span>
+        <h2 style="font-size:clamp(28px,4vw,42px);margin-top:10px">Something you can show for the work</h2>
+        <ul class="checks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Your name, a unique certificate ID and a QR code.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Download it as a PDF and share it.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>It opens Level 2, so there is always a next step.</span></li>
+        </ul>
+      </div>
+      <div class="cert" role="img" aria-label="Sample Finmet certificate">
+        <span class="stamp">Sample</span>
+        <div class="in">
+          <div class="tag">Finmet · Certificate of completion</div>
+          <div class="ttl">Finmet Wealth Builder</div>
+          <div class="sm">This certifies that</div>
+          <div class="nm">Your Name Here</div>
+          <div class="sm">has completed the 8-module Foundation course and passed the final assessment.</div>
+          <div class="ft"><span>www.finmet.org</span><span class="qr" aria-hidden="true"></span><span>Authorised Signatory</span></div>
+        </div>
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <section class="sec" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Tools for every day</span>
+        <h2>Learn it, then use it on your own money</h2>
+      </div>
+      <div class="tools">
+        <a href="overlap.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div><h3>Portfolio X-Ray</h3><p>Compare mutual funds and see how many stocks they share, before you invest in both.</p><span class="go">Run a check →</span></a>
+        <a href="Daily_News.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></div><h3>Daily News <span class="dot live">Live</span></h3><p>Market headlines and stocks in the news, with context, refreshed every day.</p><span class="go">Read today →</span></a>
+        <a href="sector_q2.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l5 3V8l5 3V5l6 3v12H4Z"/></svg></div><h3>Q2 Sector Report <span class="dot new">New</span></h3><p>Earnings, revenue growth and margin trends by sector, in one place.</p><span class="go">Open the report →</span></a>
+        <a href="News_Blog.html" class="tool"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></div><h3>Finmet Blogs</h3><p>Short, practical reads on investing and tax, one at a time.</p><span class="go">Read the blog →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="blog">
+        <div>
+          <span class="k">Latest from the blog</span>
+          <h3>LTCG ₹1.25L harvesting: free tax savings before 31 March</h3>
+          <p>An interactive Zero-to-Hero guide to tax-gain harvesting, how it resets your cost, and why smart investors do it every year before March.</p>
+        </div>
+        <a href="LTCG_Harvesting.html" class="btn sec">Read the guide →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="faq">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Questions</span><h2>Before you start</h2></div>
+      <div class="faq">
+        <details><summary>Who is this course for?</summary><p>Anyone who is new to investing, or who has started but does not feel confident yet. You need no finance background. It is built to give you the basics and the confidence to stay in the market and build wealth over years, not to chase noise.</p></details>
+        <details><summary>Why do you ask for my mobile number?</summary><p>We use it for course updates and support, as you agree when you join. We do not ask for bank, card or PAN details.</p></details>
+        <details><summary>How long does it take?</summary><p>About 30 minutes a module, around 4 hours in total. It is self-paced, and your progress is saved in your browser so you can pick up where you stopped.</p></details>
+        <details><summary>How do I get the certificate?</summary><p>Pass the quiz in each of the 8 modules, then score 7 out of 10 in the final refresher. Your certificate is ready to download right away.</p></details>
+        <details><summary>Is this investment advice?</summary><p>No. Finmet is for education only. Nothing here tells you what to buy or sell. For personal advice, speak to a SEBI-registered adviser.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Build the confidence to stay invested.</h2>
+        <p>Start with Module 1 today. It takes about 30 minutes.</p>
+        <div class="cta">
+          <a href="finmet_learner.html" data-course class="btn">Start the course
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://wa.me/917893918311" target="_blank" rel="noopener noreferrer" class="btn sec">Join the WhatsApp community</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap in">
-    <div><b style="color:var(--head)">Finmet</b> · <a href="https://www.finmet.org" style="color:var(--em);font-weight:600">www.finmet.org</a></div>
-    <nav><a href="#learning">Learning</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a><a href="News_Blog.html">Blog</a><a href="NRI.html">Global Indian &amp; NRI</a><a href="Employee.html">Employee Tools</a><a href="RSU_ESOP.html">RSU / ESOP</a><button onclick="openModal('riskModal')">Risk Matrix</button></nav>
-    <p class="disc">© 2026 Finmet. For education only, not investment advice. Mutual fund and equity investments are subject to market risks. Examples and calculators use assumed numbers and are not forecasts.</p>
-  </div>
-</footer>
 <div id="joinModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="jt">
   <div class="md"><button class="x" onclick="closeModal('joinModal')" aria-label="Close">×</button>
     <div class="lock-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
@@ -529,30 +502,19 @@ section[id]{scroll-margin-top:90px}
   </div>
 </div>
 
-<div id="rtModal" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="rtt">
-  <div class="md wide"><button class="x" onclick="closeModal('rtModal')" aria-label="Close">×</button>
-    <h3 id="rtt">Finmet 6th Anniversary Roundtable — Bangalore (20 Curated Seats)</h3>
-    <p>In-person case clinics on R2I, RSUs, and Cross-Border Wealth. Zero stock tips. Zero sales pitches. Registrations close on 22 December.</p>
-    <form class="rform" id="r2i-form" novalidate>
-          <label>Full Name<input class="fi" id="rf-name" name="name" autocomplete="name" maxlength="80" required><span class="fe" id="rf-name-e"></span></label>
-          <label>WhatsApp Number / Email<input class="fi" id="rf-contact" name="contact" autocomplete="email" maxlength="120" required placeholder="+91 98xxxxxx or you@example.com"><span class="fe" id="rf-contact-e"></span></label>
-          <div class="two">
-            <label>Profile<select class="fi" id="rf-profile" required><option value="">Select…</option><option>Returning NRI (R2I)</option><option>Overseas NRI</option><option>Senior Tech / RSU Holder</option><option>Founder / Business</option></select><span class="fe" id="rf-profile-e"></span></label>
-            <label>City / Interest<select class="fi" id="rf-city" required><option value="">Select…</option><option>Bangalore Meetup (6th Anniversary)</option><option>Hyderabad Meetup</option><option>Pune Meetup</option><option>1-on-1 Remote Diagnostic</option></select><span class="fe" id="rf-city-e"></span></label>
-          </div>
-          <label>Biggest financial/tax puzzle you want solved<input class="fi" id="rf-puzzle" name="puzzle" maxlength="200" placeholder="One line is enough"></label>
-          <label class="hp" aria-hidden="true">Leave blank<input id="rf-hp" tabindex="-1" autocomplete="off"></label>
-          <label class="chk"><input type="checkbox" id="rf-consent"><span>I agree that Finmet may contact me about this request. No marketing lists, no selling of my details.</span></label>
-          <span class="fe" id="rf-consent-e"></span>
-          <div id="rf-fail" class="fail hide" role="alert"></div>
-          <button class="btn" type="submit" id="rf-submit">Request a seat / diagnostic</button>
-        </form>
+<footer>
+  <div class="wrap in">
+    <div><b style="color:var(--head)">Finmet</b> · <a href="https://www.finmet.org" style="color:var(--em);font-weight:600">www.finmet.org</a></div>
+    <nav>
+      <a href="finmet_learner.html" data-course>Learning Hub</a><a href="overlap.html">Portfolio X-Ray</a><a href="Daily_News.html">Daily News</a><a href="sector_q2.html">Sector Q2</a><a href="News_Blog.html">Blog</a>
+      <button onclick="openModal('riskModal')">Risk Matrix</button>
+    </nav>
+    <p class="disc">© 2026 Finmet. For education only, not investment advice. Mutual fund and equity investments are subject to market risks. Examples and calculators use assumed numbers and are not forecasts.</p>
   </div>
-</div>
+</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script>
 /* ---------- theme, menu, modals ---------- */
 const root=document.documentElement;
@@ -605,6 +567,33 @@ function calc(){
   setTimeout(()=>{del=true;tick()},2600);
 })();
 
+/* ---------- module explorer ---------- */
+const MODS=[
+ ['Foundation of Money & Wealth','Money, inflation, compounding and goal-based investing.'],
+ ['Stock Market Basics','Companies, shares, NSE, BSE, Sensex, Nifty, SEBI and IPOs.'],
+ ['Equity Investing','Growth, value, bluechips and large, mid and small caps.'],
+ ['Mutual Funds & SIP','NAV, SIP, lumpsum and the main fund categories.'],
+ ['Risk Management & Portfolio Building','Diversification, asset allocation, emergency fund, gold, debt and equity.'],
+ ['Fundamental Analysis','Revenue, profit, EPS, P/E, ROE, debt-to-equity and market cap.'],
+ ['Investor Taxation','Old vs new regime, 80C, 80D, NPS, capital gains and ITR basics.'],
+ ['Long-Term Wealth Creation','Behavioural finance, avoiding FOMO and panic, financial freedom and retirement.']
+];
+const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const tabs=$('tabs'),panel=$('panel');let cur=0;
+function paintPanel(i){
+  cur=i;const m=MODS[i];
+  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const pts=m[1].replace(/\.$/,'').split(/,\s*(?:and\s+)?|\s+and\s+/).filter(Boolean);
+  panel.innerHTML=`<div class="top"><span class="chip g">Module ${i+1} of 8</span><span class="chip">About 30 min</span></div>
+   <h3>${m[0]}</h3><p class="d">${m[1]}</p>
+   <p class="lbl">You will cover</p><div class="topics">${pts.map(t=>`<span class="chip">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('')}</div>
+   <div class="prac"><div><b>Predict</b>Guess first, then see the answer.</div><div><b>Case study</b>Make decisions in a real situation.</div><div><b>Quiz</b>Pass it to unlock the next module.</div></div>`;
+}
+MODS.forEach((m,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML=`<span class="n">${i+1}</span><span class="l">${m[0]}</span>`;b.onclick=()=>paintPanel(i);
+  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const n=(cur+1)%8;paintPanel(n);tabs.children[n].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const n=(cur+7)%8;paintPanel(n);tabs.children[n].focus()}};
+  tabs.appendChild(b)});
+paintPanel(0);
+
 /* ---------- Firebase sign-in + course gate (Google login + mobile number) ---------- */
 const firebaseConfig={apiKey:"AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",authDomain:"finmet-336f6.firebaseapp.com",projectId:"finmet-336f6",storageBucket:"finmet-336f6.firebasestorage.app",messagingSenderId:"864658917637",appId:"1:864658917637:web:c36f586cdc193d3d628f6c",measurementId:"G-7HWJGXWLHF"};
 let authUser=null;const hasFB=typeof firebase!=='undefined';
@@ -631,73 +620,5 @@ function renderJoin(){const b=$('joinBody');
     $('jf').onsubmit=ev=>{ev.preventDefault();const er=$('jerr'),v=m.value.trim();if(!/^[6-9]\d{9}$/.test(v)){er.textContent='Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.';return}if(!$('jc').checked){er.textContent='Please tick the consent box to continue.';return}try{localStorage.setItem(mobKey(authUser.uid),v)}catch(x){er.textContent='Your browser blocked storage. Please enable it and retry.';return}location.href='finmet_learner.html'};return}
   location.href='finmet_learner.html'}
 </script>
-<script>
-(function(){
-  if(!document.getElementById('r2i-form'))return;
-  /* intake form */
-  const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),5200)};
-  const setE=(id,msg)=>{const e=$(id+'-e');if(e)e.textContent=msg||'';const f=$(id);if(f){if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}};
-  let busy=false;
-  $('r2i-form').addEventListener('submit',async ev=>{
-    ev.preventDefault();if(busy)return;
-    const name=$('rf-name').value.trim(),contact=$('rf-contact').value.trim();
-    const profile=$('rf-profile').value,city=$('rf-city').value;
-    const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
-    const digits=contact.replace(/[\s\-()+]/g,'');
-    const isPhone=/^\d{8,15}$/.test(digits)&&/^[+\d][\d\s\-()]*$/.test(contact);
-    let bad=false;
-    const chk=(id,ok,msg)=>{setE(id,ok?'':msg);if(!ok)bad=true};
-    chk('rf-name',name.length>=2,'Please enter your full name.');
-    chk('rf-contact',isMail||isPhone,'Enter a valid email or a WhatsApp number (8 to 15 digits, country code welcome).');
-    chk('rf-profile',!!profile,'Please choose your profile.');
-    chk('rf-city',!!city,'Please choose a city or interest.');
-    if(!$('rf-consent').checked){$('rf-consent-e').textContent='Please tick the consent box so we can contact you.';bad=true}else $('rf-consent-e').textContent='';
-    const fail=$('rf-fail');fail.classList.add('hide');
-    if(bad){const f=document.querySelector('#r2i-form [aria-invalid=true]');if(f)f.focus();return}
-    if($('rf-hp').value){toast('Thanks, we have your request.');return} // honeypot: silently drop bots
-    const payload={name,contact,contactType:isMail?'email':'phone',profile,interest:city,
-      puzzle:$('rf-puzzle').value.trim().slice(0,200),consent:true,source:'landing-roundtable',page:location.pathname};
-    const wa=()=>'https://wa.me/917893918311?text='+encodeURIComponent('Hi Finmet, I tried the Global Indians & R2I Desk form and it did not go through. Interested in: '+(city||'the roundtable')+'.');
-    const showFail=msg=>{fail.innerHTML=msg+' You can also message us on <a href="'+wa()+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';fail.classList.remove('hide')};
-    if(!onSite){showFail('This is a preview, so the form does not send anything here. It will work on finmet.org.');return}
-    if(typeof firebase==='undefined'||!firebase.firestore){showFail('The request service could not load. Please check your connection or ad-blocker and try again.');return}
-    busy=true;const btn=$('rf-submit'),old=btn.textContent;btn.textContent='Sending…';btn.disabled=true;
-    try{
-      await firebase.firestore().collection('desk_leads').add(Object.assign({},payload,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
-      $('r2i-form').reset();closeModal('rtModal');
-      toast('Request received. We will reach out on '+(payload.contactType==='email'?'email':'WhatsApp')+' within 2 working days.');
-    }catch(e){showFail('We could not save your request just now.')}
-    finally{busy=false;btn.textContent=old;btn.disabled=false}
-  });
-  ['rf-name','rf-contact','rf-profile','rf-city'].forEach(id=>$(id).addEventListener('input',()=>setE(id,'')));
-})();
-</script>
-<script>
-(function(){
- const g=id=>document.getElementById(id),R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
- document.querySelectorAll('.qtabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.qtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.querySelectorAll('.qp').forEach(p=>p.classList.toggle('on',p.id==='qa-'+b.dataset.q))});
- const slab=(x,s)=>{let t=0,p=0;for(const [l,r] of s){if(x>p)t+=(Math.min(x,l)-p)*r;p=l}return t};
- const NEW=[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[2e6,.2],[24e5,.25],[Infinity,.3]],OLD=[[25e4,0],[5e5,.05],[1e6,.2],[Infinity,.3]];
- const tn=ti=>{let t=slab(ti,NEW);t=ti<=12e5?0:Math.min(t,ti-12e5);return t*1.04};
- const to=ti=>{let t=slab(ti,OLD);if(ti<=5e5)t=0;return t*1.04};
- window.__q={tn,to};
- function tax(){const G=+g('q-g').value,D=+g('q-d').value;g('q-go').textContent=R(G);g('q-do').textContent=R(D);
-  const a=tn(Math.max(0,G-75000)),b=to(Math.max(0,G-50000-D));g('q-n').textContent=R(a);g('q-o').textContent=R(b);
-  g('q-v').innerHTML=Math.round(a)===Math.round(b)?'Both cost the same here.':(a<b?'<b>New regime</b> saves you about '+R(b-a)+' a year.':'<b>Old regime</b> saves you about '+R(a-b)+' a year.')}
- ['q-g','q-d'].forEach(i=>g(i).addEventListener('input',tax));tax();
- function pf(){let basic=+g('f-b').value;const age=+g('f-a').value;g('f-bo').textContent=R(basic);g('f-ao').textContent=age;
-  let bal=0,put=0;for(let y=age;y<60;y++){const eps=Math.min(basic,15000)*.0833,c=basic*.24-eps;let yi=0;for(let m=0;m<12;m++){yi+=bal*.0825/12;bal+=c;put+=c}bal+=yi;basic*=1.06}
-  g('f-c').textContent=inr(bal);g('f-cap').textContent='by age 60. You and your employer put in about '+inr(put)+', the rest is interest.'}
- ['f-b','f-a'].forEach(i=>g(i).addEventListener('input',pf));pf();
-})();
-</script>
-<script>
-/* Roundtable items and the form disappear after 22 December 2026 (IST); the feature strip stays. */
-(function(){var gone=Date.now()>new Date('2026-12-22T23:59:59+05:30').getTime();
- if(gone){['mq','rtModal'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()})}
- else{document.addEventListener('click',function(e){if(e.target.closest('[data-rt]'))openModal('rtModal')});
-  if(location.hash==='#roundtable')document.addEventListener('DOMContentLoaded',function(){openModal('rtModal')});
-  window.addEventListener('hashchange',function(){if(location.hash==='#roundtable')openModal('rtModal')})}})();
-</script></body></html>
+</body>
+</html>
