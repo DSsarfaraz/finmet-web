@@ -48,6 +48,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
   <!-- PDF generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between custom-scrollbar">
@@ -267,10 +268,20 @@
       </div>
 
       <div id="xr-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 px-5 py-4">
+        <div class="flex-1 min-w-[220px]"><div class="text-sm font-bold text-white">Take your report with you</div><div class="text-xs text-slate-400">A slide deck of your portfolio status and the fixes, built on your device. Nothing is uploaded.</div></div>
+        <button id="xr-ppt" onclick="downloadXrayPPT()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">Download PPT</button>
+        <span id="xr-ppt-st" class="text-xs text-slate-400"></span>
+      </div>
 
       <div class="finmet-card rounded-2xl p-6 glow-accent">
         <h3 class="text-sm font-bold text-white mb-1">Where your money is, ranked</h3>
         <p class="text-xs text-slate-400 mb-4">Your biggest holdings first. Rank 1 is where most of your money sits.</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <input id="xr-q" type="search" placeholder="Search your holdings..." class="flex-1 min-w-[160px] bg-slate-950/80 border border-slate-800 focus:border-emerald-500 text-xs text-white rounded-lg px-3 py-2 outline-none">
+          <select id="xr-sort" class="bg-slate-950/80 border border-slate-800 text-xs text-white rounded-lg px-3 py-2"><option value="value">Sort: biggest first</option><option value="gain">Sort: best gain</option><option value="loss">Sort: weakest gain</option><option value="name">Sort: name A-Z</option></select>
+          <select id="xr-type" class="bg-slate-950/80 border border-slate-800 text-xs text-white rounded-lg px-3 py-2"><option value="">All types</option><option>Stock</option><option>Mutual Fund</option><option>Index / ETF</option><option>Commodity</option><option>Debt / Cash</option></select>
+        </div>
         <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/40">
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800"><tr>
@@ -283,7 +294,13 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="finmet-card rounded-2xl p-6 glow-accent">
-          <h3 class="text-sm font-bold text-white mb-1">Sector-wise allocation</h3>
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2"><h3 class="text-sm font-bold text-white">Sector-wise allocation</h3>
+          <div id="xr-tabs" class="inline-flex rounded-lg border border-slate-800 p-0.5 text-[11px] font-semibold">
+            <button data-v="bar" class="xr-tab px-2.5 py-1 rounded-md bg-emerald-500 text-black">You vs market</button>
+            <button data-v="donut" class="xr-tab px-2.5 py-1 rounded-md text-slate-400">Sector mix</button>
+            <button data-v="type" class="xr-tab px-2.5 py-1 rounded-md text-slate-400">Asset type</button>
+            <button data-v="top" class="xr-tab px-2.5 py-1 rounded-md text-slate-400">Top holdings</button>
+          </div></div>
           <p class="text-xs text-slate-400 mb-3">Your mix against a typical broad-market mix (approximate, for education). Funds are broken into sectors by category estimate.</p>
           <div class="relative h-72"><canvas id="xrSectorChart"></canvas></div>
           <p id="xr-unclass" class="hidden text-[11px] text-slate-500 mt-2"></p>
@@ -301,9 +318,26 @@
       </div>
 
       <div class="bg-gradient-to-br from-emerald-500/5 to-slate-950/60 border border-emerald-500/20 rounded-2xl p-6">
-        <div class="flex items-center gap-2 mb-3"><i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400"></i><h3 class="text-sm font-bold text-white">What this means, in plain words</h3></div>
-        <ul id="xr-actions" class="space-y-3"></ul>
-        <p class="text-[11px] text-slate-500 mt-4">This report looks at how your portfolio is built, not at whether any holding will rise or fall. Educational only, not investment advice.</p>
+        <div class="flex items-center gap-2 mb-3"><i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400"></i><h3 class="text-sm font-bold text-white">What to fix, and the research behind it</h3></div>
+        <div id="xr-actions" class="space-y-3"></div>
+        <p class="text-[11px] text-slate-500 mt-4">This report looks at how your portfolio is built, not at whether any holding will rise or fall. The research notes are short, simplified summaries of well-known finance ideas. Read the originals before relying on them. Educational only, not investment advice.</p>
+      </div>
+
+      <div class="finmet-card rounded-2xl p-6 glow-accent">
+        <div class="flex items-center gap-2 mb-1"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i><h3 class="text-sm font-bold text-white">Try a fix: what if you moved some money?</h3></div>
+        <p class="text-xs text-slate-400 mb-4">Move part of your biggest holding into a broad index fund and watch your score change. This is an illustration, not a suggestion to trade.</p>
+        <div class="grid grid-cols-1 md:grid-cols-[1fr,auto] gap-6 items-center">
+          <div>
+            <label class="flex justify-between text-xs text-slate-300 mb-2"><span>Move from <b id="sim-name" class="text-white">your biggest holding</b></span><span><b id="sim-pct" class="text-emerald-400">0%</b> of it</span></label>
+            <input id="sim-range" type="range" min="0" max="60" step="5" value="0" class="w-full accent-emerald-500">
+            <div id="sim-detail" class="text-[11.5px] text-slate-400 mt-2"></div>
+          </div>
+          <div class="flex items-center gap-4 text-center">
+            <div><div class="text-[10px] uppercase text-slate-500 font-bold">Now</div><div id="sim-now" class="text-3xl font-black text-slate-300">0</div></div>
+            <div class="text-slate-600 text-xl">&rarr;</div>
+            <div><div class="text-[10px] uppercase text-slate-500 font-bold">After</div><div id="sim-after" class="text-3xl font-black text-emerald-400">0</div></div>
+          </div>
+        </div>
       </div>
 
       <div id="xr-privacy" class="finmet-card rounded-2xl p-6">
@@ -1341,7 +1375,7 @@
           }
           if (res.error) { xrErr(res.error); document.getElementById('upload-file-name').innerText = 'Click to choose your Excel or CSV file'; return; }
           document.getElementById('upload-file-name').innerText = 'Report ready. You can upload another file.';
-          renderXray(xrBuild(res.holdings), false);
+          window.__xrRows=res.holdings; renderXray(xrBuild(res.holdings), false);
         } catch (err) {
           console.error(err);
           xrErr('We could not read this file. Please upload a .csv, .xlsx or .xls holdings statement.');
@@ -1355,7 +1389,7 @@
     function loadSamplePortfolio(){
       const s = [['HDFC Bank',60,1650],['ICICI Bank',40,1250],['Reliance Industries',30,1400],['Infosys',25,1500],['TCS',10,3900],['ITC',100,430],['Axis Bank',30,1100],['Bharti Airtel',20,1700],['Parag Parikh Flexi Cap Fund - Direct Plan - Growth',1,150000],['Nippon India Silver ETF',500,95],['Sun Pharma',15,1700]];
       const rows = s.map(r => ({name:r[0], invested:r[1]*r[2]*0.88, value:r[1]*r[2]}));
-      renderXray(xrBuild(rows), true);
+      window.__xrRows=rows; renderXray(xrBuild(rows), true);
     }
 
     // ---- Opt-in save ----
@@ -1398,6 +1432,170 @@
       } catch (e) { console.error(e); st.style.color = '#fb7185'; st.textContent = 'Could not delete right now. Please try again.'; }
     }
 
+
+
+    // ============ X-RAY v2: interactivity, fixes with research, PPT ============
+    const XR_STUDIES = {
+      conc:{t:'Concentration risk',s:'Evans & Archer (1968) found that most of the risk reduction from adding stocks comes from the first 10 to 15 holdings. Statman (1987) argued that more, around 30 or so, may be needed. Both point the same way: a few big bets raise risk without a matching reward.'},
+      sector:{t:'Sector spread',s:'Markowitz (1952), the base of modern portfolio theory, showed that mixing assets that do not move together lowers risk for the same expected return. Stocks in one sector tend to move together, so spreading across sectors does the work.'},
+      mix:{t:'Asset mix',s:'Brinson, Hood and Beebower (1986) found that the split between asset types explained most of the ups and downs of pension fund returns over time. Later researchers have debated how far this goes, but the main idea is widely accepted.'},
+      theme:{t:'Growth themes',s:'No sector leads every year. Keeping some exposure to several major themes means you are not relying on one to carry you. This is a general portfolio principle, not a forecast of any sector.'},
+      trade:{t:'Fewer, deliberate changes',s:'Barber and Odean (2000) studied thousands of brokerage accounts and found that the most active traders earned less after costs than those who traded less.'},
+      rebal:{t:'Regular check-ups',s:'Studies of rebalancing generally find it controls how far a portfolio drifts from its plan, which manages risk, more than it adds return. A once or twice a year review is a common habit.'}
+    };
+    function xrFixes(x){
+      const f=[]; const top=x.holdings[0];
+      if (x.top1>10) f.push({sev:x.top1>20?'high':'med',h:`${top.name} is ${x.top1.toFixed(0)}% of your money`,w:'If this one holding falls sharply, your whole portfolio feels it.',fix:'Many investors cap any single stock at about 10%. You can do this by directing new money elsewhere instead of selling.',st:'conc'});
+      if (x.top5>55) f.push({sev:x.top5>75?'high':'med',h:`Your top 5 holdings are ${x.top5.toFixed(0)}% of the portfolio`,w:'A handful of names decide most of your results.',fix:'Add positions in different businesses, or use a diversified fund for part of your money.',st:'conc'});
+      if (x.largestSec[1]>30) f.push({sev:x.largestSec[1]>45?'high':'med',h:`${x.largestSec[0]} is ${x.largestSec[1].toFixed(0)}% of your portfolio`,w:'A bad year for this one sector would hit you hard.',fix:'Point new investments to sectors where you hold little, until no single sector is above about 30%.',st:'sector'});
+      if (x.missing.length) f.push({sev:x.missing.length>=4?'med':'low',h:`Little or no exposure to ${x.missing.slice(0,3).map(m=>m.name).join(', ')}`,w:'These are major themes in India\'s growth story.',fix:'A diversified or sector-spread fund can fill the gap without you picking stocks.',st:'theme'});
+      if (x.holdings.length<10) f.push({sev:'med',h:`You hold only ${x.holdings.length} positions`,w:'Fewer holdings means one surprise matters more.',fix:'Build towards 12 to 15 positions across sectors, or hold a broad index fund as your core.',st:'conc'});
+      if (!x.types['Debt / Cash']&&!x.types['Commodity']) f.push({sev:'low',h:'Your portfolio is all equity',w:'Equity can fall a lot in a bad year, and you have nothing to cushion it.',fix:'Many investors keep some gold or debt. How much depends on your goals and age.',st:'mix'});
+      if (x.holdings.length>25) f.push({sev:'low',h:`You hold ${x.holdings.length} positions`,w:'Very many small positions are hard to follow and add little extra diversification.',fix:'Consider whether the smallest holdings are worth the effort, and avoid frequent switching.',st:'trade'});
+      f.push({sev:'ok',h:'Set a review habit',w:'Portfolios drift as prices move.',fix:'Check your split once or twice a year and rebalance only if something has drifted well above its share.',st:'rebal'});
+      return f;
+    }
+    const SEV={high:['Fix first','bg-rose-500/15 text-rose-300 border-rose-500/40'],med:['Worth fixing','bg-amber-500/15 text-amber-300 border-amber-500/40'],low:['Consider','bg-sky-500/15 text-sky-300 border-sky-500/40'],ok:['Habit','bg-emerald-500/15 text-emerald-300 border-emerald-500/40']};
+    function xrRenderFixes(x){
+      const f=xrFixes(x); x.fixes=f;
+      document.getElementById('xr-actions').innerHTML=f.map(i=>{const st=XR_STUDIES[i.st];return `<div class="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+        <div class="flex items-start gap-3"><span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border ${SEV[i.sev][1]}">${SEV[i.sev][0]}</span><div class="min-w-0"><div class="text-[13px] font-bold text-white">${xrEsc(i.h)}</div><div class="text-[12px] text-slate-400 mt-0.5">${xrEsc(i.w)}</div></div></div>
+        <div class="text-[12.5px] text-slate-200 mt-2.5"><b class="text-emerald-400">What to do:</b> ${xrEsc(i.fix)}</div>
+        <details class="mt-2 text-[11.5px] text-slate-400"><summary class="cursor-pointer text-emerald-400 font-semibold">The research: ${xrEsc(st.t)}</summary><p class="mt-1.5 leading-relaxed">${xrEsc(st.s)}</p></details></div>`}).join('');
+    }
+
+    // ---- chart tabs ----
+    const XR_COLORS=['#10b981','#38bdf8','#f59e0b','#a78bfa','#f43f5e','#22d3ee','#84cc16','#fb923c','#e879f9','#94a3b8','#14b8a6','#eab308'];
+    function xrDraw(view){
+      const x=window.__xray; if(!x) return;
+      if(xrChart) xrChart.destroy();
+      const el=document.getElementById('xrSectorChart');
+      const tick={color:'#94a3b8'};
+      if(view==='bar'){
+        const keys=Array.from(new Set([...Object.keys(x.sec),...Object.keys(XR_REF_MIX)])).filter(k=>k!=='Unclassified'&&(x.sec[k]||0)+(XR_REF_MIX[k]||0)>1.5).sort((a,b)=>(x.sec[b]||0)-(x.sec[a]||0)).slice(0,12);
+        xrChart=new Chart(el,{type:'bar',data:{labels:keys,datasets:[{label:'Your portfolio %',data:keys.map(k=>+(x.sec[k]||0).toFixed(1)),backgroundColor:'#10b981'},{label:'Typical broad market %',data:keys.map(k=>XR_REF_MIX[k]||0),backgroundColor:'#475569'}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}},scales:{x:{ticks:tick,grid:{color:'rgba(148,163,184,.12)'}},y:{ticks:{color:'#cbd5e1',font:{size:10}},grid:{display:false}}}}});
+        return;
+      }
+      let labels,data;
+      if(view==='donut'){const e=Object.entries(x.sec).filter(([k])=>k!=='Unclassified').sort((a,b)=>b[1]-a[1]).slice(0,10);labels=e.map(a=>a[0]);data=e.map(a=>+a[1].toFixed(1));}
+      else if(view==='type'){const e=Object.entries(x.types).sort((a,b)=>b[1]-a[1]);labels=e.map(a=>a[0]);data=e.map(a=>+a[1].toFixed(1));}
+      else {const e=x.holdings.slice(0,8);labels=e.map(h=>h.name.length>18?h.name.slice(0,17)+'…':h.name);data=e.map(h=>+h.w.toFixed(1));const rest=100-data.reduce((a,b)=>a+b,0);if(rest>0.5){labels.push('Everything else');data.push(+rest.toFixed(1));}}
+      xrChart=new Chart(el,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:XR_COLORS,borderWidth:0}]},options:{maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{color:'#cbd5e1',font:{size:10},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}}}});
+    }
+    document.addEventListener('click',e=>{const b=e.target.closest('.xr-tab');if(!b)return;document.querySelectorAll('.xr-tab').forEach(t=>{t.className='xr-tab px-2.5 py-1 rounded-md text-slate-400'});b.className='xr-tab px-2.5 py-1 rounded-md bg-emerald-500 text-black';xrDraw(b.dataset.v);});
+
+    // ---- ranked table: search / sort / filter ----
+    function xrRenderTable(){
+      const x=window.__xray; if(!x) return;
+      const q=(document.getElementById('xr-q').value||'').toLowerCase(), so=document.getElementById('xr-sort').value, ty=document.getElementById('xr-type').value;
+      let rows=x.holdings.map((h,i)=>({h,rank:i+1,gain:h.invested?(h.value-h.invested)/h.invested*100:0}));
+      if(q) rows=rows.filter(r=>r.h.name.toLowerCase().includes(q));
+      if(ty) rows=rows.filter(r=>r.h.type===ty);
+      if(so==='gain') rows.sort((a,b)=>b.gain-a.gain); else if(so==='loss') rows.sort((a,b)=>a.gain-b.gain); else if(so==='name') rows.sort((a,b)=>a.h.name.localeCompare(b.h.name));
+      const shown=rows.slice(0,25);
+      document.getElementById('xr-rank').innerHTML=shown.map(r=>{const h=r.h;return `<tr class="hover:bg-slate-900/50"><td class="py-2.5 px-3 text-slate-500">${r.rank}</td><td class="py-2.5 px-3 text-white font-medium min-w-[140px]">${xrEsc(h.name)}<div class="text-[10px] text-slate-500 font-normal">${h.type}</div></td><td class="py-2.5 px-3 text-slate-400">${xrEsc(['Stock','Commodity','Debt / Cash'].includes(h.type)?h.sector:'Spread across sectors')}</td><td class="py-2.5 px-3 text-right whitespace-nowrap">${xrInr(h.invested)}</td><td class="py-2.5 px-3 text-right whitespace-nowrap">${xrInr(h.value)}<div class="text-[10px] ${r.gain>=0?'text-emerald-400':'text-rose-400'}">${r.gain>=0?'+':''}${r.gain.toFixed(1)}%</div></td><td class="py-2.5 px-3 text-right min-w-[90px]"><div class="font-bold text-white">${h.w.toFixed(1)}%</div><div class="h-1.5 rounded bg-slate-800 mt-1"><div class="h-1.5 rounded bg-emerald-500" style="width:${Math.min(100,h.w*2.5)}%"></div></div></td></tr>`}).join('')||'<tr><td colspan="6" class="py-6 text-center text-slate-500">No holdings match.</td></tr>';
+      document.getElementById('xr-rank-note').textContent=rows.length>25?`Showing 25 of ${rows.length} matching holdings. Use search to find others.`:`${rows.length} holding${rows.length===1?'':'s'} shown.`;
+    }
+    ['xr-q','xr-sort','xr-type'].forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',xrRenderTable);e.addEventListener('change',xrRenderTable);});
+
+    // ---- what-if simulator ----
+    function xrSim(){
+      const x=window.__xray, rows=window.__xrRows; if(!x||!rows) return;
+      const p=+document.getElementById('sim-range').value;
+      document.getElementById('sim-pct').textContent=p+'%';
+      document.getElementById('sim-name').textContent=x.holdings[0].name;
+      const top=x.holdings[0]; const moved=top.value*p/100;
+      let after=x.score;
+      if(p>0){
+        const r2=rows.map(r=>r.name===top.name?{...r,value:r.value-moved,invested:isNaN(r.invested)?r.value-moved:r.invested*(1-p/100)}:{...r});
+        r2.push({name:'Diversified Nifty index fund (illustration)',value:moved,invested:moved});
+        after=xrBuild(r2.filter(r=>r.value>0)).score;
+      }
+      document.getElementById('sim-now').textContent=x.score;
+      const a=document.getElementById('sim-after'); a.textContent=after;
+      a.className='text-3xl font-black '+(after>x.score?'text-emerald-400':after<x.score?'text-rose-400':'text-slate-300');
+      document.getElementById('sim-detail').textContent=p===0?'Drag the slider to try it.':`Moving ${xrInr(moved)} (${p}% of ${top.name}) into a broad index fund changes your score from ${x.score} to ${after}.`;
+    }
+    document.getElementById('sim-range').addEventListener('input',xrSim);
+
+    // ---- wrap renderXray ----
+    const __xrBase=renderXray;
+    renderXray=function(x,isSample){
+      __xrBase(x,isSample);
+      x.score_final=x.score;
+      xrRenderFixes(x);
+      xrRenderTable();
+      document.querySelectorAll('.xr-tab').forEach(t=>{t.className='xr-tab px-2.5 py-1 rounded-md text-slate-400'});
+      const t0=document.querySelector('.xr-tab[data-v="bar"]'); t0.className='xr-tab px-2.5 py-1 rounded-md bg-emerald-500 text-black';
+      xrDraw('bar');
+      document.getElementById('sim-range').value=0; xrSim();
+      // count-up + marker glide
+      const el=document.getElementById('xr-score'), mk=document.getElementById('xr-marker'); mk.style.transition='left 1.1s cubic-bezier(.2,.8,.2,1)'; mk.style.left='0%';
+      requestAnimationFrame(()=>{mk.style.left=Math.min(98.5,x.score)+'%';});
+      const t=performance.now(); (function tick(n){const k=Math.min(1,(n-t)/900);el.textContent=Math.round(x.score*k);if(k<1)requestAnimationFrame(tick);})(t);
+    };
+    // keep raw rows for the simulator
+    const __xrBuildBase=xrBuild;
+    window.__xrRows=null;
+
+    // ---- PPT ----
+    async function downloadXrayPPT(){
+      const x=window.__xray, st=document.getElementById('xr-ppt-st');
+      if(!x) return;
+      if(typeof PptxGenJS==='undefined'){st.style.color='#fb7185';st.textContent='The slide maker could not load. Check your connection and try again.';return;}
+      try{
+        st.style.color='#94a3b8'; st.textContent='Building your slides...';
+        const P=new PptxGenJS(); P.layout='LAYOUT_WIDE'; P.title='Finmet Portfolio X-Ray';
+        const BG='0B0F17',FG='E2E8F0',MUT='94A3B8',EM='10B981',F='Calibri';
+        const band=xrBandOf(x.score).n, d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+        const mk=()=>{const s=P.addSlide();s.background={color:BG};s.addText('finmet',{x:0.5,y:0.25,w:3,h:0.4,fontFace:F,fontSize:16,bold:true,color:EM});return s;};
+        const ttl=(s,t)=>s.addText(t,{x:0.5,y:0.7,w:12.3,h:0.7,fontFace:F,fontSize:28,bold:true,color:'FFFFFF'});
+        const foot=s=>s.addText('Educational only, not investment advice. Generated on your device on '+d+'.',{x:0.5,y:7.0,w:12.3,h:0.3,fontFace:F,fontSize:10,color:MUT});
+        // 1 title
+        let s=P.addSlide(); s.background={color:BG};
+        s.addText('Your Portfolio X-Ray',{x:0.7,y:2.2,w:12,h:1,fontFace:F,fontSize:44,bold:true,color:'FFFFFF'});
+        s.addText('Status today and fixes to make it more robust',{x:0.7,y:3.2,w:12,h:0.6,fontFace:F,fontSize:20,color:EM});
+        s.addText(d+'  |  finmet.org',{x:0.7,y:4.0,w:12,h:0.4,fontFace:F,fontSize:14,color:MUT});
+        // 2 snapshot
+        s=mk(); ttl(s,'Where you stand today');
+        s.addText(String(x.score),{x:0.7,y:1.8,w:3.5,h:1.6,fontFace:F,fontSize:88,bold:true,color:EM,align:'center'});
+        s.addText('Health score out of 100 ('+band+')',{x:0.7,y:3.4,w:3.5,h:0.5,fontFace:F,fontSize:14,color:FG,align:'center'});
+        const pl=x.total-x.totalInv;
+        [['Total value',xrInr(x.total)],['Holdings',String(x.holdings.length)],['Top 5 holdings',x.top5.toFixed(0)+'% of portfolio'],['Biggest sector',x.largestSec[0]+' ('+x.largestSec[1].toFixed(0)+'%)'],['Gain vs invested',(pl>=0?'+':'-')+xrInr(Math.abs(pl))]].forEach((r,i)=>{
+          s.addText(r[0],{x:5,y:1.8+i*0.9,w:3.2,h:0.5,fontFace:F,fontSize:14,color:MUT});
+          s.addText(r[1],{x:8.2,y:1.8+i*0.9,w:4.6,h:0.5,fontFace:F,fontSize:18,bold:true,color:'FFFFFF'});});
+        s.addText(({'Well-built':'Well spread across holdings, sectors and themes.','Solid':'A good base. A few tweaks would make it stronger.','Developing':'Right start, but it leans on a few names or sectors.','Needs attention':'Concentrated in a few places, so one bad turn can hurt a lot.'})[band],{x:0.7,y:5.4,w:12,h:0.6,fontFace:F,fontSize:16,color:FG}); foot(s);
+        // 3 holdings
+        s=mk(); ttl(s,'Where your money is, ranked');
+        const hdr=['#','Holding','Sector','Current value','Share'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:'1E293B'}}}));
+        const body=x.holdings.slice(0,10).map((h,i)=>[String(i+1),h.name,['Stock','Commodity','Debt / Cash'].includes(h.type)?h.sector:'Fund (spread)',xrInr(h.value),h.w.toFixed(1)+'%'].map(t=>({text:t,options:{color:FG}})));
+        s.addTable([hdr,...body],{x:0.5,y:1.6,w:12.3,colW:[0.6,5,2.8,2.4,1.5],fontFace:F,fontSize:12,border:{type:'solid',color:'334155',pt:0.5},fill:{color:'111827'}});
+        if(x.holdings.length>10) s.addText('Showing top 10 of '+x.holdings.length+' holdings.',{x:0.5,y:6.6,w:8,h:0.3,fontFace:F,fontSize:11,color:MUT}); foot(s);
+        // 4 sector chart
+        s=mk(); ttl(s,'Sector allocation vs a typical broad market');
+        const keys=Array.from(new Set([...Object.keys(x.sec),...Object.keys(XR_REF_MIX)])).filter(k=>k!=='Unclassified'&&(x.sec[k]||0)+(XR_REF_MIX[k]||0)>1.5).sort((a,b)=>(x.sec[b]||0)-(x.sec[a]||0)).slice(0,10);
+        s.addChart(P.charts.BAR,[{name:'Your portfolio %',labels:keys,values:keys.map(k=>+(x.sec[k]||0).toFixed(1))},{name:'Typical market %',labels:keys,values:keys.map(k=>XR_REF_MIX[k]||0)}],{x:0.5,y:1.5,w:12.3,h:5.2,barDir:'bar',barGrouping:'clustered',chartColors:[EM,'64748B'],catAxisLabelColor:FG,valAxisLabelColor:MUT,catAxisLabelFontSize:11,valAxisLabelFontSize:10,showLegend:true,legendPos:'b',legendColor:FG,valGridLine:{color:'1E293B',size:0.5},catAxisOrientation:'maxMin'});
+        s.addText('Fund holdings are split by sector using their category, so this is an estimate.',{x:0.5,y:6.7,w:12,h:0.3,fontFace:F,fontSize:10,color:MUT}); foot(s);
+        // 5 themes
+        s=mk(); ttl(s,'Growth themes to look at');
+        if(x.missing.length){x.missing.slice(0,6).forEach((m,i)=>{s.addText(m.name+'  ('+m.have+'% in your portfolio)',{x:0.7,y:1.6+i*0.85,w:12,h:0.35,fontFace:F,fontSize:16,bold:true,color:'FBBF24'});s.addText(m.reason,{x:0.7,y:1.95+i*0.85,w:12,h:0.4,fontFace:F,fontSize:12,color:MUT});});}
+        else s.addText('All six major growth themes are present in your portfolio.',{x:0.7,y:2,w:12,h:0.6,fontFace:F,fontSize:18,color:EM}); foot(s);
+        // 6+ fixes
+        const fx=x.fixes||xrFixes(x);
+        for(let i=0;i<fx.length;i+=3){
+          s=mk(); ttl(s,'Fixes to make it more robust'+(fx.length>3?' ('+(i/3+1)+')':''));
+          fx.slice(i,i+3).forEach((f,j)=>{const y=1.5+j*1.75;
+            s.addText(SEV[f.sev][0].toUpperCase()+': '+f.h,{x:0.6,y:y,w:12.2,h:0.4,fontFace:F,fontSize:16,bold:true,color:'FFFFFF'});
+            s.addText('What to do: '+f.fix,{x:0.6,y:y+0.4,w:12.2,h:0.5,fontFace:F,fontSize:12.5,color:EM});
+            s.addText('Research: '+XR_STUDIES[f.st].s,{x:0.6,y:y+0.9,w:12.2,h:0.75,fontFace:F,fontSize:10.5,color:MUT,valign:'top'});});
+          foot(s);}
+        // last
+        s=mk(); ttl(s,'Read this first');
+        s.addText(['This report describes how your portfolio is built. It does not predict whether any holding will rise or fall.','The research notes are short, simplified summaries of well-known finance ideas. Read the original papers before relying on them.','Sector splits for funds are estimates from the fund category.','Finmet is an education platform and does not give investment advice. Speak to a SEBI-registered adviser for personal advice.','Your file was read on your device. Nothing was uploaded to create this deck.'].map(t=>({text:t,options:{bullet:true,breakLine:true}})),{x:0.7,y:1.7,w:12,h:4,fontFace:F,fontSize:15,color:FG,paraSpaceAfter:10,valign:'top'});
+        await P.writeFile({fileName:'Finmet_Portfolio_XRay_'+new Date().toISOString().slice(0,10)+'.pptx'});
+        st.style.color='#34d399'; st.textContent='Downloaded.';
+      }catch(e){console.error(e);st.style.color='#fb7185';st.textContent='Could not build the slides. Please try again.';}
+    }
 
     function setReportStatus(msg, isError){
       const el = document.getElementById('report-status');
