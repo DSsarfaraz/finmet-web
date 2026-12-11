@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mutual Fund Overlap & Sector Intelligence | Finmet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Portfolio X-Ray &amp; Sector Intelligence | Finmet</title>
+  <meta name="description" content="Upload your holdings and get a plain-English portfolio report: sector allocation, concentration, missing growth themes and a health score. Processed in your browser.">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -41,11 +42,17 @@
       border-radius: 4px;
     }
   </style>
+  <!-- Firebase (Sign In state + Firestore save) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+  <!-- PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between custom-scrollbar">
-
   <!-- TOP NAVBAR -->
-  <header class="border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md sticky top-0 z-40">
+  <header class="border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md sticky top-0 z-40" style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center gap-2">
         <div class="p-1.5 bg-emerald-500/10 rounded-lg border border-emerald-500/20 text-emerald-400">
@@ -80,10 +87,10 @@
         Portfolio Intelligence & Sector Insights
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-        Mutual Fund Overlap & Sector Analytics
+        Portfolio X-Ray & Sector Analytics
       </h1>
       <p class="text-slate-400 text-sm max-w-2xl mx-auto">
-        Analyze overlapping stocks, sector exposure, missing macro tailwinds, and real-time industry trends across your investments.
+        Compare two funds, or upload your own holdings and get a plain-English report: where your money is, which sectors you lean on, and what is missing.
       </p>
     </div>
 
@@ -94,7 +101,7 @@
           <i data-lucide="git-compare" class="w-4 h-4 inline mr-1.5"></i> Fund vs Fund
         </button>
         <button id="mode-upload-vs-fund" onclick="switchMode('upload-vs-fund')" class="px-5 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition">
-          <i data-lucide="upload-cloud" class="w-4 h-4 inline mr-1.5"></i> Upload Portfolio vs Fund
+          <i data-lucide="upload-cloud" class="w-4 h-4 inline mr-1.5"></i> Upload &amp; X-Ray My Portfolio
         </button>
       </div>
     </div>
@@ -102,7 +109,7 @@
     <!-- CALCULATOR & INPUT CARD -->
     <div class="finmet-card rounded-2xl p-6 sm:p-8 glow-accent mb-8">
       
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+      <div id="inputs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
         
         <!-- SELECT FUND A / FILE UPLOAD -->
         <div class="space-y-2">
@@ -128,20 +135,40 @@
 
           <!-- Upload Container -->
           <div id="container-upload-a" class="hidden">
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 mb-3 text-[11.5px] leading-relaxed text-slate-300">
+              <div class="flex items-center gap-2 mb-2 text-emerald-400 font-bold text-xs"><i data-lucide="shield-check" class="w-4 h-4"></i> Your file stays with you &middot; <a href="privacy.html" target="_blank" class="underline">Privacy policy</a></div>
+              <ul class="space-y-1.5">
+                <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>The file is read <b class="text-white">inside your browser</b>. It is not uploaded while we build your report.</span></li>
+                <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>We only read stock or fund names, quantities and values. We <b class="text-white">never need</b> your password, PAN, demat login or bank details, and we ignore those columns if they are in the file.</span></li>
+                <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Nothing is saved unless you <b class="text-white">sign in and tick the save box</b> on your report. You can delete a saved copy any time.</span></li>
+              </ul>
+            </div>
             <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-800 hover:border-emerald-500/50 rounded-xl cursor-pointer bg-slate-950/50 transition group">
               <div class="flex flex-col items-center justify-center pt-3 pb-3">
                 <i data-lucide="file-up" class="w-7 h-7 text-emerald-400 mb-1.5 group-hover:scale-110 transition-transform"></i>
-                <p id="upload-file-name" class="text-xs text-slate-300 font-medium text-center px-2">Click to upload Excel or CSV file</p>
-                <p class="text-[10px] text-slate-500 mt-1">Supports Zerodha, Groww, Angel One, Upstox, CAMS (.csv, .xlsx, .xls)</p>
-                <p class="text-[9px] text-emerald-400/80 mt-1">🔒 Processed 100% locally in browser</p>
+                <p id="upload-file-name" class="text-xs text-slate-300 font-medium text-center px-2">Click to choose your Excel or CSV file</p>
+                <p class="text-[10px] text-slate-500 mt-1">Zerodha, Groww, Angel One, Upstox, CAMS (.csv, .xlsx, .xls)</p>
               </div>
               <input id="file-input-a" type="file" accept=".csv, .xlsx, .xls, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" class="hidden" onchange="handleFileUpload(event)" />
             </label>
+            <button type="button" onclick="loadSamplePortfolio()" class="mt-3 text-xs text-emerald-400 hover:text-emerald-300 underline underline-offset-2">Not ready to upload? See a sample report</button>
+                        <details class="mt-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3 text-[11.5px] text-slate-300">
+              <summary class="cursor-pointer font-bold text-emerald-400">How to get your holdings file (30 seconds)</summary>
+              <ul class="mt-2 space-y-1.5 leading-relaxed">
+                <li><b class="text-white">Zerodha:</b> Console &rarr; Portfolio &rarr; Holdings &rarr; download icon (top right) &rarr; Excel or CSV.</li>
+                <li><b class="text-white">Groww:</b> Profile &rarr; Reports &rarr; Holdings Statement &rarr; Download (Excel).</li>
+                <li><b class="text-white">Upstox / Angel One:</b> Reports &rarr; Holdings &rarr; Download as Excel or CSV.</li>
+                <li><b class="text-white">Mutual funds (CAMS / Kfintech):</b> download your holdings or statement as Excel with fund name, units and current value.</li>
+                <li class="text-slate-400">On a phone? Open your broker's website in the browser to download the file, or use a laptop.</li>
+                <li class="text-slate-400">Before uploading, you can delete any column you like (name, PAN, client ID). We only need the holding name, quantity and values.</li>
+              </ul>
+            </details>
+            <p id="upload-error" class="hidden mt-2 text-xs text-rose-400"></p>
           </div>
         </div>
 
         <!-- SELECT FUND B -->
-        <div class="space-y-2">
+        <div id="col-fund-b" class="space-y-2">
           <label class="text-xs font-bold tracking-wider text-emerald-400 uppercase">Select Fund B</label>
           <div id="container-fund-b" class="relative">
             <div class="relative">
@@ -164,6 +191,27 @@
           <div id="overlap-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-400 uppercase tracking-wider bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">
             Select funds to calculate overlap
           </div>
+
+          <div class="flex items-center justify-center gap-3 mt-5 flex-wrap">
+            <a href="login.html" id="report-signin-cta" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">
+              <i class="fa-solid fa-lock"></i> Sign in to save &amp; download PDF
+            </a>
+            <div id="report-actions" class="hidden items-center gap-3 flex-wrap">
+              <button onclick="saveComparisonToHistory()" id="save-report-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">
+                <i class="fa-solid fa-floppy-disk"></i> Save to My History
+              </button>
+              <button onclick="downloadOverlapPDF()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-black transition">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+              </button>
+              <a href="history.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 text-sm font-bold transition">
+                <i class="fa-solid fa-clock-rotate-left"></i> My Reports
+              </a>
+              <a href="profile.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 text-sm font-bold transition">
+                <i class="fa-solid fa-user"></i> My Profile
+              </a>
+            </div>
+            <span id="report-status" class="text-xs text-slate-500"></span>
+          </div>
         </div>
 
         <!-- Metrics Cards -->
@@ -181,10 +229,101 @@
             <div id="weight-overlap-b" class="text-xl font-bold text-emerald-400 mt-1">0.0%</div>
           </div>
         </div>
+
+        <!-- KEY INSIGHTS & ACTION ITEMS -->
+        <div class="bg-gradient-to-br from-emerald-500/5 to-slate-950/60 border border-emerald-500/20 rounded-2xl p-5 sm:p-6 mb-8">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400"></i>
+            <h3 class="text-sm font-bold text-white">Key Insights &amp; What To Do</h3>
+          </div>
+          <ul id="insights-list" class="space-y-3"></ul>
+        </div>
       </div>
     </div>
 
-    <!-- SECTOR VISUALIZATION & TAILWIND ANALYSIS SECTION -->
+    
+    <!-- ============ PORTFOLIO X-RAY REPORT (upload mode) ============ -->
+    <div id="xray-report" class="hidden space-y-6 mb-8">
+      <div id="xr-sample-tag" class="hidden text-center text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2">This is a sample portfolio, not your data.</div>
+
+      <div class="finmet-card rounded-2xl p-6 sm:p-8 glow-accent">
+        <div class="grid grid-cols-1 md:grid-cols-[auto,1fr] gap-6 items-center">
+          <div class="text-center">
+            <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-1">Portfolio Health Score</div>
+            <div class="flex items-end justify-center gap-1"><span id="xr-score" class="text-6xl font-black text-emerald-400">0</span><span class="text-lg text-slate-500 mb-2">/100</span></div>
+            <div id="xr-band" class="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full border"></div>
+          </div>
+          <div>
+            <p id="xr-verdict" class="text-sm text-slate-200 leading-relaxed mb-4"></p>
+            <div class="text-[11px] text-slate-400 mb-1.5">How you compare with a well-built portfolio</div>
+            <div class="relative h-3 rounded-full overflow-hidden flex">
+              <div class="bg-rose-500/70" style="width:40%"></div><div class="bg-amber-500/70" style="width:20%"></div><div class="bg-emerald-500/60" style="width:20%"></div><div class="bg-emerald-400" style="width:20%"></div>
+              <div id="xr-marker" class="absolute top-[-3px] w-1.5 h-[18px] bg-white rounded shadow" style="left:0%"></div>
+            </div>
+            <div class="flex text-[10px] text-slate-500 mt-1"><span style="width:40%">Needs attention</span><span style="width:20%">Developing</span><span style="width:20%">Solid</span><span style="width:20%">Well-built</span></div>
+            <p class="text-[10.5px] text-slate-500 mt-2">Bands come from Finmet's reference model of a well-built portfolio (15 or more holdings, no single stock above about 10%, 6 or more sectors, key growth themes covered). It is a structure score, not a ranking of real investors.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="xr-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <div class="finmet-card rounded-2xl p-6 glow-accent">
+        <h3 class="text-sm font-bold text-white mb-1">Where your money is, ranked</h3>
+        <p class="text-xs text-slate-400 mb-4">Your biggest holdings first. Rank 1 is where most of your money sits.</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/40">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800"><tr>
+              <th class="py-3 px-3">#</th><th class="py-3 px-3">Holding</th><th class="py-3 px-3">Sector</th><th class="py-3 px-3 text-right">Invested</th><th class="py-3 px-3 text-right">Current</th><th class="py-3 px-3 text-right">Share</th></tr></thead>
+            <tbody id="xr-rank" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+        <p id="xr-rank-note" class="text-[11px] text-slate-500 mt-2"></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="finmet-card rounded-2xl p-6 glow-accent">
+          <h3 class="text-sm font-bold text-white mb-1">Sector-wise allocation</h3>
+          <p class="text-xs text-slate-400 mb-3">Your mix against a typical broad-market mix (approximate, for education). Funds are broken into sectors by category estimate.</p>
+          <div class="relative h-72"><canvas id="xrSectorChart"></canvas></div>
+          <p id="xr-unclass" class="hidden text-[11px] text-slate-500 mt-2"></p>
+        </div>
+        <div class="finmet-card rounded-2xl p-6 glow-accent">
+          <div class="flex items-center gap-2 mb-1"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i><h3 class="text-sm font-bold text-white">Growth themes you may be missing</h3></div>
+          <p class="text-xs text-slate-400 mb-3">India's big structural themes with less than 3% of your money in them.</p>
+          <div id="xr-tail" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="finmet-card rounded-2xl p-6 glow-accent">
+        <h3 class="text-sm font-bold text-white mb-3">Score breakdown</h3>
+        <div id="xr-pillars" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-500/5 to-slate-950/60 border border-emerald-500/20 rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-3"><i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400"></i><h3 class="text-sm font-bold text-white">What this means, in plain words</h3></div>
+        <ul id="xr-actions" class="space-y-3"></ul>
+        <p class="text-[11px] text-slate-500 mt-4">This report looks at how your portfolio is built, not at whether any holding will rise or fall. Educational only, not investment advice.</p>
+      </div>
+
+      <div id="xr-privacy" class="finmet-card rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-2 text-emerald-400 font-bold text-sm"><i data-lucide="lock" class="w-4 h-4"></i> Your data, your choice</div>
+        <p class="text-xs text-slate-300 leading-relaxed mb-3">This report was built in your browser and is not saved anywhere yet. If you want to keep it in your Finmet account, tick the box below.</p>
+        <label class="flex items-start gap-2 text-xs text-slate-300 mb-3 cursor-pointer">
+          <input id="xr-consent" type="checkbox" class="mt-0.5 accent-emerald-500">
+          <span>Save this report to my account. I understand the Finmet team can see my holdings summary (names, values, sector split) to improve our tools and help me, and that it is not shared with others. I can delete it at any time. <a href="privacy.html" target="_blank" class="text-emerald-400 underline">Privacy policy</a></span>
+        </label>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="xr-save" onclick="saveXray()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">Save to my account</button>
+          <button id="xr-del" onclick="deleteXray()" class="hidden px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-300 hover:bg-rose-500/10 text-sm font-bold transition">Delete my saved copy</button>
+          <a href="login.html" id="xr-signin" class="hidden text-xs text-emerald-400 underline">Sign in to save</a>
+          <span id="xr-status" class="text-xs text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+<div id="pair-sections">
+<!-- SECTOR VISUALIZATION & TAILWIND ANALYSIS SECTION -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
       
       <!-- DYNAMIC SECTOR GRAPH CARD -->
@@ -276,6 +415,8 @@
         </table>
       </div>
     </div>
+
+  </div>
 
   </main>
 
@@ -541,33 +682,23 @@
 
     function switchMode(mode) {
       currentMode = mode;
+      const up = mode === 'upload-vs-fund';
       const btnFnF = document.getElementById('mode-fund-vs-fund');
       const btnUnF = document.getElementById('mode-upload-vs-fund');
-      const containerFundA = document.getElementById('container-fund-a');
-      const containerUploadA = document.getElementById('container-upload-a');
-      const labelFundA = document.getElementById('label-fund-a');
-      const uploadInfoBtn = document.getElementById('upload-info-btn');
-
-      if (mode === 'fund-vs-fund') {
-        btnFnF.className = "px-5 py-2 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 shadow transition";
-        btnUnF.className = "px-5 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition";
-        containerFundA.classList.remove('hidden');
-        containerUploadA.classList.add('hidden');
-        uploadInfoBtn.classList.add('hidden');
-        labelFundA.innerText = "Select Fund A";
-        document.getElementById('lbl-weight-a').innerText = "Fund A Overlap Weight";
-        document.getElementById('th-weight-a').innerText = "Fund A Weight";
-      } else {
-        btnUnF.className = "px-5 py-2 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 shadow transition";
-        btnFnF.className = "px-5 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition";
-        containerFundA.classList.add('hidden');
-        containerUploadA.classList.remove('hidden');
-        uploadInfoBtn.classList.remove('hidden');
-        labelFundA.innerText = "Upload Your Portfolio Statement";
-        document.getElementById('lbl-weight-a').innerText = "Uploaded Portfolio Weight";
-        document.getElementById('th-weight-a').innerText = "Uploaded Weight";
-      }
-      calculateOverlap();
+      const on = "px-5 py-2 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 shadow transition";
+      const off = "px-5 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition";
+      btnFnF.className = up ? off : on;
+      btnUnF.className = up ? on : off;
+      document.getElementById('container-fund-a').classList.toggle('hidden', up);
+      document.getElementById('container-upload-a').classList.toggle('hidden', !up);
+      document.getElementById('upload-info-btn').classList.toggle('hidden', !up);
+      document.getElementById('col-fund-b').classList.toggle('hidden', up);
+      document.getElementById('inputs-grid').className = up ? "grid grid-cols-1 gap-6 mb-4" : "grid grid-cols-1 md:grid-cols-2 gap-6 mb-4";
+      document.getElementById('label-fund-a').innerText = up ? "Upload Your Portfolio Statement" : "Select Fund A";
+      document.getElementById('results-container').classList.toggle('hidden', up);
+      document.getElementById('pair-sections').classList.toggle('hidden', up);
+      document.getElementById('xray-report').classList.toggle('hidden', !(up && window.__xray));
+      if (!up) calculateOverlap();
     }
 
     // INSTANT CLIENT-SIDE FULL-TEXT SEARCH WITH ALIAS MAPPING & RELEVANCE RANKING
@@ -660,52 +791,11 @@
       return applySchemeVariation(baseHoldings, seedKey);
     }
 
-    // EXCEL / CSV PARSER (EXTRACTS CUSTOM PORTFOLIO NAME & HOLDINGS)
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      uploadedFileName = file.name.replace(/\.[^/.]+$/, "");
-      document.getElementById('upload-file-name').innerText = file.name;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheetName = workbook.SheetNames[0];
-          const rawRows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName]);
-
-          uploadedPortfolio = [];
-          rawRows.forEach(row => {
-            const stockName = row['Stock Name'] || row['Instrument'] || row['Company'] || row['Symbol'] || row['Scheme Name'] || row['Holding Name'] || row['Stock'];
-            const weightVal = parseFloat(row['Weight'] || row['% of Total'] || row['Allocation'] || row['Weightage'] || 5.0);
-            const sectorVal = row['Sector'] || row['Industry'] || 'Equity';
-            
-            if (stockName) {
-              uploadedPortfolio.push({
-                stock: String(stockName).trim(),
-                weight: isNaN(weightVal) ? 5.0 : weightVal,
-                sector: String(sectorVal).trim()
-              });
-            }
-          });
-
-          if (uploadedPortfolio.length === 0) {
-            uploadedPortfolio = HOLDINGS_ENGINE.largecap;
-          }
-
-          calculateOverlap();
-        } catch (err) {
-          console.error("Spreadsheet Parsing Error:", err);
-          alert("Error parsing file format. Please ensure it is a valid .csv, .xlsx, or .xls file.");
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
+    // File upload handled by the Portfolio X-Ray engine below (handleFileUpload).
 
     // MAIN OVERLAP & SECTOR CALCULATION ENGINE
     function calculateOverlap() {
+      if (currentMode === 'upload-vs-fund') return;
       const nameEntityA = (currentMode === 'upload-vs-fund') ? (uploadedFileName || "Uploaded Portfolio") : selectedFundA.name;
       const nameEntityB = selectedFundB.name;
       
@@ -781,6 +871,75 @@
 
       // Compute & Render Sector Intelligence
       renderSectorAnalytics(holdingsA, holdingsB, nameEntityA, nameEntityB);
+
+      // Generate and render the 5 key insights
+      const insights = generateInsights(nameEntityA, nameEntityB, overlapPct, sharedStocks, totalOverlapWeight);
+      renderInsights(insights);
+
+      // Stash the full result so Save-to-History and PDF export can use it
+      window.lastOverlapResult = {
+        fundA: nameEntityA,
+        fundB: nameEntityB,
+        overlapPct,
+        totalOverlapWeight: Number(totalOverlapWeight.toFixed(1)),
+        sharedStocks: sharedStocks.sort((a, b) => b.overlap - a.overlap),
+        insights,
+        computedAt: new Date().toISOString(),
+      };
+    }
+
+    function generateInsights(fundA, fundB, overlapPct, sharedStocks, totalOverlapWeight){
+      const a = shortenName(fundA), b = shortenName(fundB);
+      const insights = [];
+
+      // 1. Headline explainer in plain language
+      insights.push(humanizedSummary({ fundA, fundB, overlapPct }));
+
+      // 2. Biggest single overlap driver
+      if (sharedStocks.length > 0) {
+        const top = [...sharedStocks].sort((x, y) => y.overlap - x.overlap)[0];
+        insights.push(`The single biggest overlap driver is ${top.stock} (${top.overlap.toFixed(1)}% shared weight) — both funds are leaning heavily on this one company.`);
+      } else {
+        insights.push(`No common holdings were found between ${a} and ${b} in the data available — a strong sign these two are genuinely different bets.`);
+      }
+
+      // 3. Sector concentration among the shared/overlapping stocks
+      let topSectorName = null;
+      if (sharedStocks.length > 0) {
+        const sectorTotals = {};
+        sharedStocks.forEach(s => { sectorTotals[s.sector] = (sectorTotals[s.sector] || 0) + s.overlap; });
+        const ranked = Object.entries(sectorTotals).sort((x, y) => y[1] - x[1]);
+        if (ranked.length > 0 && totalOverlapWeight > 0) {
+          topSectorName = ranked[0][0];
+          const sectorSharePct = Math.round((ranked[0][1] / totalOverlapWeight) * 100);
+          insights.push(`${sectorSharePct}% of the overlap comes from the ${topSectorName} sector — if that sector corrects, both funds are likely to fall together, not just one of them.`);
+        }
+      }
+
+      // 4. Tier-based, actionable recommendation
+      if (overlapPct > 40) {
+        insights.push(`Action: with overlap this high, consider holding only one of these two funds, or swapping one out for a fund in a genuinely different category (small cap, international, or a different sector) to get real diversification for your money.`);
+      } else if (overlapPct > 20) {
+        insights.push(`Action: this pairing is acceptable as-is, but if you're adding a third fund, pick one with minimal exposure to ${topSectorName || 'the sectors above'} — otherwise you're stacking the same bet a third time.`);
+      } else {
+        insights.push(`Action: no changes needed here — ${a} and ${b} are doing genuine diversification work for each other.`);
+      }
+
+      // 5. Suggested next check
+      insights.push(`Next step: run this same check against a Nifty 50 index fund too — many actively-managed funds unintentionally "hug" the index, and this comparison often reveals that at a glance.`);
+
+      return insights.slice(0, 5);
+    }
+
+    function renderInsights(insights){
+      const list = document.getElementById('insights-list');
+      if (!list) return;
+      list.innerHTML = insights.map((text, i) => `
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+          <span class="text-sm text-slate-300 leading-relaxed">${text}</span>
+        </li>
+      `).join('');
     }
 
     // SECTOR GRAPH & INTELLIGENCE REPORT RENDERER
@@ -901,6 +1060,509 @@
       if (!name) return "Entity";
       return name.replace(/-(.*)/, '').replace(/Direct Plan|Growth|Fund|Portfolio|\.xlsx|\.csv/gi, '').trim().slice(0, 18);
     }
+
+    // ================= Sign In gate + Save/PDF =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyA8Ra9niO6unHnnvuGm9hCxjw2cGTmvFQQ",
+      authDomain: "finmet-336f6.firebaseapp.com",
+      projectId: "finmet-336f6",
+      storageBucket: "finmet-336f6.firebasestorage.app",
+      messagingSenderId: "864658917637",
+      appId: "1:864658917637:web:c36f586cdc193d3d628f6c",
+      measurementId: "G-7HWJGXWLHF"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let currentUser = null;
+
+    auth.onAuthStateChanged(user => {
+      currentUser = user;
+      try{ xrSyncAuth(); }catch(e){}
+      const signinCta = document.getElementById('report-signin-cta');
+      const actions = document.getElementById('report-actions');
+      if (!signinCta || !actions) return;
+      if (user) {
+        signinCta.classList.add('hidden');
+        actions.classList.remove('hidden');
+        actions.classList.add('flex');
+      } else {
+        signinCta.classList.remove('hidden');
+        actions.classList.add('hidden');
+        actions.classList.remove('flex');
+      }
+    });
+
+    // ================= PORTFOLIO X-RAY (upload mode) =================
+    // Everything in this block runs in the browser. The file is never sent anywhere.
+    const XR_SECTOR_RULES = [
+      ['Financial Services', /hdfc ?bank|hdfcbank|icici ?bank|icicibank|sbin|state bank|axis ?bank|axisbank|kotak|indusind|bajaj ?fin|bajfinance|bajajfinsv|bajaj finserv|sbilife|hdfclife|hdfc life|icicigi|icicipru|lic ?housing|chola|muthoot|manappuram|pnb|bank ?of baroda|bankbaroda|canara|union bank|idfc|bandhan|federal ?bank|aubank|au small|yes ?bank|paytm|one97|policybazaar|pb fintech|jio financial|jiofin|cdsl|bse ltd|angel one|hdfcamc|nippon life|360 one|sbicard|sbi card|mfsl|max financial|l&t finance|lt finance|bank|finserv|finance|insurance|capital markets/i],
+      ['Technology', /tcs|tata consultancy|infosys|infy|wipro|hcl ?tech|hcltech|tech ?m|techm|ltim|mindtree|lti|persistent|coforge|mphasis|oracle fin|ofss|kpit|tata elxsi|elxsi|cyient|zensar|sonata|happiest|latent view|tanla|zomato|eternal|swiggy|nykaa|info edge|naukri|nazara|mapmyindia|netweb|software|infotech|tech$/i],
+      ['Energy', /reliance|ril\b|ongc|ioc\b|indian oil|bpcl|hpcl|gail|oil india|petronet|adani green|adani total|tata power|ntpc|power grid|powergrid|nhpc|jsw energy|torrent power|suzlon|waaree|premier energies|inox wind|coal india|coalindia|adani power|sjvn|irfc|ireda|petro|gas\b/i],
+      ['Healthcare', /sun ?pharma|sunpharma|dr\.? ?reddy|drreddy|cipla|divi|lupin|zydus|aurobindo|torrent pharma|alkem|mankind|biocon|apollo hosp|apollohosp|fortis|max health|maxhealth|narayana|metropolis|dr lal|lal path|syngene|glenmark|ipca|laurus|abbott|gland|natco|pharma|hospital|health|lab/i],
+      ['Automobile', /maruti|tata motors|tatamotors|m&m\b|mahindra &|mahindra and|bajaj auto|bajaj-auto|eicher|hero moto|heromotoco|tvs motor|tvsmotor|ashok leyland|ashokley|bosch|motherson|samvardhana|sona bls|sonacoms|uno minda|endurance|bharat forge|bharatforge|mrf|apollo tyre|apollotyre|ceat|balkrishna|exide|amara raja|schaeffler|auto\b|motors/i],
+      ['Capital Goods', /l&t\b|larsen|\blt\b|siemens|abb\b|bhel|bharat electronics|\bbel\b|hal\b|hindustan aeronautics|bdl|bharat dynamics|mazagon|cochin ship|grse|cummins|thermax|havells|polycab|kei ind|kec intl|kalpataru|supreme ind|astral|carborundum|grindwell|timken|skf|honeywell|ge vernova|ge t&d|hitachi energy|triveni|praj|data pattern|solar industries|dixon|kaynes|engineers|infra|construction/i],
+      ['FMCG', /hindustan unilever|hindunilvr|\bhul\b|itc\b|nestle|britannia|dabur|marico|godrej consumer|godrejcp|colgate|tata consumer|tataconsum|varun bev|united spirits|mcdowell|radico|united breweries|emami|patanjali|bikaji|gillette|p&g|procter|jyothy/i],
+      ['Metals & Mining', /tata steel|tatasteel|jsw steel|jswsteel|hindalco|vedanta|jindal steel|jindalstel|sail\b|nmdc|nalco|national alum|hind zinc|hindzinc|apl apollo|ratnamani|welspun corp|steel|metal|alumin/i],
+      ['Telecom', /bharti airtel|airtel|vodafone|vi\b|idea\b|indus towers|tata comm|tatacomm|route mobile|railtel|telecom/i],
+      ['Consumer & Retail', /titan|trent|dmart|avenue supermarts|asian paints|asianpaint|berger|pidilite|page ind|jubilant food|jublfood|devyani|westlife|indian hotels|indhotel|lemon tree|chalet|bata|relaxo|metro brands|vguard|voltas|blue star|bluestar|whirlpool|crompton|kajaria|havells|ola electric|vedant fash|raymond|kalyan|senco|pvr|inox leisure|irctc|makemytrip/i],
+      ['Materials & Cement', /ultratech|ambuja|acc\b|shree cement|dalmia|jk cement|ramco cem|grasim|srf|upl|pi ind|aarti|deepak|navin|tata chem|atul|sumitomo|coromandel|chambal|fact\b|gnfc|cement|chemical|fertili/i],
+      ['Real Estate', /dlf|godrej prop|godrejprop|prestige|oberoi|lodha|macrotech|phoenix mills|phoenixltd|brigade|sobha|realty|estate|properties/i],
+      ['Services & Logistics', /adani ports|adaniports|concor|container corp|delhivery|blue dart|gateway dist|interglobe|indigo|spicejet|vrl|tci\b|port|logistic|airlines/i]
+    ];
+    const XR_REF_MIX = {'Financial Services':32,'Technology':10,'Energy':11,'Healthcare':6,'Automobile':7,'Capital Goods':7,'FMCG':7,'Metals & Mining':4,'Telecom':3,'Consumer & Retail':5,'Materials & Cement':4,'Real Estate':1,'Services & Logistics':3};
+    const XR_SECTOR_ALIAS = {'Power':'Energy','Services':'Services & Logistics','Consumer Goods':'FMCG','Materials':'Materials & Cement','Real Estate':'Real Estate'};
+
+    function xrSector(name){
+      for (const [sec, re] of XR_SECTOR_RULES) if (re.test(name)) return sec;
+      return null;
+    }
+    function xrType(name){
+      const n = name.toLowerCase();
+      if (/goldbees|gold ?etf|gold fund|silver ?bees|silver etf|silver fund|\bgold\b|\bsilver\b/.test(n)) return {t:'Commodity', s: /silver/.test(n)?'Silver':'Gold'};
+      if (/liquid|overnight|money market|arbitrage|ultra short|low duration|short duration|gilt|bond|debt|income fund|corporate bond|banking & psu|treasury|floater|fixed maturity/.test(n)) return {t:'Debt / Cash', s:'Debt & Cash'};
+      if (/nifty ?bees|niftybees|junior ?bees|bankbees|itbees|\betf\b|index fund|nifty 50 index|sensex index|nifty next|nifty midcap 150|\bbees\b/.test(n)) return {t:'Index / ETF', s:null};
+      if (/fund|growth|direct|\bidcw\b|scheme|elss|flexi|multi ?cap|large ?cap|mid ?cap|small ?cap|focused|hybrid|balanced|\bplan\b/.test(n)) return {t:'Mutual Fund', s:null};
+      return {t:'Stock', s:null};
+    }
+    function xrNum(v){
+      if (v === null || v === undefined || v === '') return NaN;
+      if (typeof v === 'number') return v;
+      const x = parseFloat(String(v).replace(/[₹,\s%]/g,'').replace(/^\((.*)\)$/,'-$1'));
+      return isNaN(x) ? NaN : x;
+    }
+    const XR_COLS = {
+      name: /^(stock name|instrument|company( name)?|symbol|scheme name|holding name|security( name)?|stock|scrip( name)?|fund name|name|isin name|asset name)$/i,
+      qty: /^(qty\.?|quantity|quantity available|units|balance units|shares|holding qty|net qty|no\.? of shares)$/i,
+      avg: /^(avg\.? ?(cost|price)|average (cost|price)|buy avg|avg buy price|purchase price)$/i,
+      ltp: /^(ltp|cmp|closing price|last price|current price|market price|nav|current nav|close price)$/i,
+      inv: /^(invested( value| amount)?|buy value|cost value|total cost|purchase value|invested amt|amount invested)$/i,
+      cur: /^(cur\.? ?val|current value|closing value|market value|present value|value|current amount|value at market|valuation)$/i,
+      w: /^(weight|weightage|% of total|allocation|% allocation|weight %)$/i
+    };
+    function xrMapHeader(row){
+      const map = {}; let hits = 0;
+      row.forEach((cell, i) => {
+        const h = String(cell||'').trim().replace(/\s+/g,' ');
+        if (!h) return;
+        for (const k in XR_COLS) if (!(k in map) && XR_COLS[k].test(h)) { map[k] = i; hits++; break; }
+      });
+      return (('name' in map) && hits >= 2) ? map : null;
+    }
+    function xrParse(rows){
+      let hdrIdx = -1, map = null;
+      for (let i = 0; i < Math.min(rows.length, 60); i++) {
+        const m = xrMapHeader(rows[i] || []);
+        if (m) { hdrIdx = i; map = m; break; }
+      }
+      if (!map) return {error:'We could not find a table of holdings in this file. Please upload the Holdings export (it should have columns like Instrument, Qty and Cur. val).'};
+      const out = [];
+      for (let i = hdrIdx + 1; i < rows.length; i++) {
+        const r = rows[i] || [];
+        const name = String(r[map.name] == null ? '' : r[map.name]).trim();
+        if (!name || /^(total|grand total|sub ?total|net)/i.test(name)) continue;
+        const qty = map.qty != null ? xrNum(r[map.qty]) : NaN;
+        const avg = map.avg != null ? xrNum(r[map.avg]) : NaN;
+        const ltp = map.ltp != null ? xrNum(r[map.ltp]) : NaN;
+        let inv = map.inv != null ? xrNum(r[map.inv]) : NaN;
+        let cur = map.cur != null ? xrNum(r[map.cur]) : NaN;
+        if (isNaN(inv) && !isNaN(qty) && !isNaN(avg)) inv = qty * avg;
+        if (isNaN(cur) && !isNaN(qty) && !isNaN(ltp)) cur = qty * ltp;
+        if (isNaN(cur) && !isNaN(inv)) cur = inv;
+        if (isNaN(inv) && !isNaN(cur)) inv = cur;
+        if (isNaN(cur) && map.w != null) { const w = xrNum(r[map.w]); if (!isNaN(w)) cur = w * 1000; if (isNaN(inv)) inv = cur; }
+        if (isNaN(cur) || cur <= 0) continue;
+        out.push({name, invested: inv, value: cur});
+      }
+      if (!out.length) return {error:'We found the columns but no holdings with a value. Please check the file has current values or quantity and price.'};
+      return {holdings: out};
+    }
+
+    function xrBuild(parsed){
+      const total = parsed.reduce((a,h)=>a+h.value,0);
+      const totalInv = parsed.reduce((a,h)=>a+(isNaN(h.invested)?h.value:h.invested),0);
+      const holdings = parsed.map(h => {
+        const ty = xrType(h.name);
+        let sector = null;
+        if (ty.t === 'Stock') sector = xrSector(h.name) || 'Unclassified';
+        else if (ty.s) sector = ty.s;
+        else sector = 'Diversified fund';
+        return {name:h.name, type:ty.t, sector, invested:isNaN(h.invested)?h.value:h.invested, value:h.value, w: h.value/total*100};
+      }).sort((a,b)=>b.value-a.value);
+
+      // Sector exposure (look-through for funds, estimated from fund category)
+      const sec = {};
+      holdings.forEach(h => {
+        if (h.type === 'Mutual Fund' || h.type === 'Index / ETF') {
+          const base = deriveHoldings(h.name, null);
+          const sw = base.reduce((a,x)=>a+x.weight,0) || 1;
+          let rest = 1;
+          const buckets = {};
+          base.forEach(x => {
+            let s = XR_SECTOR_ALIAS[x.sector] || x.sector;
+            buckets[s] = (buckets[s]||0) + x.weight/sw;
+          });
+          for (const s in buckets) sec[s] = (sec[s]||0) + h.w * buckets[s];
+        } else {
+          sec[h.sector] = (sec[h.sector]||0) + h.w;
+        }
+      });
+
+      // Pillars
+      const eff = 1 / holdings.reduce((a,h)=>a+Math.pow(h.w/100,2),0);
+      const top1 = holdings[0].w;
+      const top5 = holdings.slice(0,5).reduce((a,h)=>a+h.w,0);
+      const secNames = Object.keys(sec).filter(k => k !== 'Unclassified' && k !== 'Diversified fund');
+      const secSpread = secNames.filter(k => sec[k] >= 3).length;
+      const largestSec = Object.entries(sec).filter(([k])=>k!=='Unclassified').sort((a,b)=>b[1]-a[1])[0] || ['-',0];
+      const covered = MACRO_TAILWIND_SECTORS.filter(t => (sec[t.name]||0) >= 3);
+      const missing = MACRO_TAILWIND_SECTORS.filter(t => (sec[t.name]||0) < 3).map(t => ({name:t.name, reason:t.reason, have:+(sec[t.name]||0).toFixed(1)}));
+      const types = {}; holdings.forEach(h => types[h.type] = (types[h.type]||0)+h.w);
+      const typeCount = Object.keys(types).filter(k => types[k] >= 5).length;
+
+      const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+      const pillars = [
+        {k:'Number of real positions', s: clamp(eff/12,0,1)*20, d: `You effectively hold about ${eff.toFixed(1)} equal-sized positions. 12 or more is a healthy spread.`},
+        {k:'Concentration', s: clamp(1 - Math.max(0, top1-10)/20, 0, 1)*10 + clamp(1 - Math.max(0, top5-40)/40, 0, 1)*10, d: `Your largest holding is ${top1.toFixed(1)}% and your top 5 are ${top5.toFixed(1)}% of the portfolio. Below 10% and 40% is comfortable.`},
+        {k:'Sector spread', s: clamp(secSpread/6,0,1)*12 + clamp(1 - Math.max(0, largestSec[1]-30)/30, 0, 1)*8, d: `Your money sits across ${secSpread} sectors with at least 3% each. Your biggest sector, ${largestSec[0]}, is ${largestSec[1].toFixed(1)}%.`},
+        {k:'Growth theme coverage', s: covered.length/MACRO_TAILWIND_SECTORS.length*20, d: `${covered.length} of ${MACRO_TAILWIND_SECTORS.length} major Indian growth themes are present in your portfolio.`},
+        {k:'Mix of asset types', s: clamp(typeCount/3,0,1)*20, d: `You hold ${typeCount} type${typeCount===1?'':'s'} of asset with at least 5% each (stocks, funds, gold, debt and so on).`}
+      ];
+      const score = Math.round(pillars.reduce((a,p)=>a+p.s,0));
+      return {holdings, total, totalInv, sec, eff, top1, top5, secSpread, largestSec, covered, missing, types, pillars, score};
+    }
+
+    function xrBandOf(s){
+      if (s >= 80) return {n:'Well-built', c:'text-emerald-300 border-emerald-400/50 bg-emerald-400/10'};
+      if (s >= 60) return {n:'Solid', c:'text-emerald-400 border-emerald-500/40 bg-emerald-500/10'};
+      if (s >= 40) return {n:'Developing', c:'text-amber-300 border-amber-400/40 bg-amber-400/10'};
+      return {n:'Needs attention', c:'text-rose-300 border-rose-400/40 bg-rose-400/10'};
+    }
+    const xrInr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+    const xrEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let xrChart = null;
+
+    function renderXray(x, isSample){
+      window.__xray = x;
+      window.__xraySample = !!isSample;
+      const band = xrBandOf(x.score);
+      document.getElementById('xr-sample-tag').classList.toggle('hidden', !isSample);
+      document.getElementById('xr-score').textContent = x.score;
+      const be = document.getElementById('xr-band'); be.textContent = band.n; be.className = 'inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full border ' + band.c;
+      document.getElementById('xr-marker').style.left = Math.min(98.5, x.score) + '%';
+
+      const verdicts = {
+        'Well-built': 'Your portfolio is spread well across holdings, sectors and growth themes. The job now is to keep it that way as it grows.',
+        'Solid': 'Your portfolio has a good base. A few small tweaks to spread risk or add a missing theme would make it stronger.',
+        'Developing': 'Your portfolio has the right start but leans heavily on a few names or sectors. Better balance would lower the risk of one bad turn hurting you a lot.',
+        'Needs attention': 'Your portfolio is concentrated in a few places. That can work in good times, but one bad stock or sector can hurt your wealth badly.'
+      };
+      document.getElementById('xr-verdict').textContent = verdicts[band.n];
+
+      const pl = x.total - x.totalInv, plp = x.totalInv ? pl / x.totalInv * 100 : 0;
+      const stats = [
+        ['Total value', xrInr(x.total), (pl>=0?'+':'-') + xrInr(Math.abs(pl)) + ' (' + plp.toFixed(1) + '%) vs invested'],
+        ['Holdings', x.holdings.length, 'about ' + x.eff.toFixed(1) + ' effective positions'],
+        ['Top 5 holdings', x.top5.toFixed(0) + '%', 'of your portfolio'],
+        ['Biggest sector', x.largestSec[0], x.largestSec[1].toFixed(0) + '% of your money']
+      ];
+      document.getElementById('xr-stats').innerHTML = stats.map(s => `<div class="finmet-card rounded-xl p-4"><div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">${s[0]}</div><div class="text-lg font-black text-white mt-1 break-words">${xrEsc(s[1])}</div><div class="text-[11px] text-slate-400 mt-0.5">${xrEsc(s[2])}</div></div>`).join('');
+
+      const rows = x.holdings.slice(0, 25);
+      document.getElementById('xr-rank').innerHTML = rows.map((h,i) => {
+        const gain = h.invested ? (h.value-h.invested)/h.invested*100 : 0;
+        return `<tr class="hover:bg-slate-900/50"><td class="py-2.5 px-3 text-slate-500">${i+1}</td>
+        <td class="py-2.5 px-3 text-white font-medium min-w-[140px]">${xrEsc(h.name)}<div class="text-[10px] text-slate-500 font-normal">${h.type}</div></td>
+        <td class="py-2.5 px-3 text-slate-400">${xrEsc(h.type==='Stock'||h.type==='Commodity'||h.type==='Debt / Cash'?h.sector:'Spread across sectors')}</td>
+        <td class="py-2.5 px-3 text-right whitespace-nowrap">${xrInr(h.invested)}</td>
+        <td class="py-2.5 px-3 text-right whitespace-nowrap">${xrInr(h.value)}<div class="text-[10px] ${gain>=0?'text-emerald-400':'text-rose-400'}">${gain>=0?'+':''}${gain.toFixed(1)}%</div></td>
+        <td class="py-2.5 px-3 text-right min-w-[90px]"><div class="font-bold text-white">${h.w.toFixed(1)}%</div><div class="h-1.5 rounded bg-slate-800 mt-1"><div class="h-1.5 rounded bg-emerald-500" style="width:${Math.min(100,h.w*2.5)}%"></div></div></td></tr>`;
+      }).join('');
+      document.getElementById('xr-rank-note').textContent = x.holdings.length > 25 ? `Showing your top 25 of ${x.holdings.length} holdings.` : '';
+
+      // Sector chart
+      const keys = Array.from(new Set([...Object.keys(x.sec), ...Object.keys(XR_REF_MIX)])).filter(k => k !== 'Unclassified' && (x.sec[k]||0) + (XR_REF_MIX[k]||0) > 1.5).sort((a,b)=>(x.sec[b]||0)-(x.sec[a]||0)).slice(0,12);
+      if (xrChart) xrChart.destroy();
+      xrChart = new Chart(document.getElementById('xrSectorChart'), {
+        type:'bar',
+        data:{labels:keys, datasets:[
+          {label:'Your portfolio %', data:keys.map(k=>+(x.sec[k]||0).toFixed(1)), backgroundColor:'#10b981'},
+          {label:'Typical broad market %', data:keys.map(k=>XR_REF_MIX[k]||0), backgroundColor:'#475569'}]},
+        options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{labels:{color:'#94a3b8', font:{size:11}}}}, scales:{x:{ticks:{color:'#94a3b8'}, grid:{color:'rgba(148,163,184,.12)'}}, y:{ticks:{color:'#cbd5e1', font:{size:10}}, grid:{display:false}}}}
+      });
+      const un = x.sec['Unclassified'] || 0;
+      const ue = document.getElementById('xr-unclass');
+      ue.classList.toggle('hidden', un < 1);
+      ue.textContent = `${un.toFixed(0)}% of your money is in stocks we could not place in a sector, so it is left out of the chart. Funds are split by sector using their category, which is an estimate.`;
+
+      document.getElementById('xr-tail').innerHTML = x.missing.length ? x.missing.map(m => `<div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3"><div class="flex justify-between text-xs font-bold text-white"><span>${xrEsc(m.name)}</span><span class="text-amber-300">${m.have}% in yours</span></div><div class="text-[11.5px] text-slate-400 mt-1">${xrEsc(m.reason)}</div></div>`).join('') : '<div class="text-xs text-emerald-400">Good news: all six major growth themes are present in your portfolio.</div>';
+
+      document.getElementById('xr-pillars').innerHTML = x.pillars.map(p => { const mx = 20; return `<div class="rounded-xl border border-slate-800 bg-slate-950/40 p-3"><div class="flex justify-between text-xs"><span class="font-bold text-white">${p.k}</span><span class="text-emerald-400 font-black">${Math.round(p.s)}/20</span></div><div class="h-1.5 rounded bg-slate-800 mt-2"><div class="h-1.5 rounded bg-emerald-500" style="width:${p.s/mx*100}%"></div></div><div class="text-[11.5px] text-slate-400 mt-2">${p.d}</div></div>`; }).join('');
+
+      const acts = [];
+      if (x.top1 > 15) acts.push(`<b>${xrEsc(x.holdings[0].name)}</b> is ${x.top1.toFixed(0)}% of your money. If it falls sharply, your whole portfolio feels it. Many investors keep any single stock below about 10%.`);
+      if (x.largestSec[1] > 35) acts.push(`<b>${xrEsc(x.largestSec[0])}</b> makes up ${x.largestSec[1].toFixed(0)}% of your portfolio. A bad year for that sector would hit you hard, so spreading new money elsewhere helps.`);
+      if (x.missing.length) acts.push(`You have little or no exposure to <b>${x.missing.slice(0,3).map(m=>xrEsc(m.name)).join(', ')}</b>, which are major themes for India's growth. Consider whether a diversified fund could fill the gap.`);
+      if (x.holdings.length < 10) acts.push(`You hold ${x.holdings.length} positions. A few more, in different sectors, would reduce the risk of one holding driving your results.`);
+      if (!x.types['Debt / Cash'] && !x.types['Commodity']) acts.push('Your portfolio is all equity. Many investors keep some gold or debt to cushion falls. How much depends on your goals and age.');
+      if (x.score >= 70 && acts.length < 2) acts.push('Your structure looks healthy. Check it once or twice a year and rebalance if any holding or sector drifts well above its share.');
+      if (!acts.length) acts.push('No major red flags in how your portfolio is built. Review it every six months.');
+      document.getElementById('xr-actions').innerHTML = acts.slice(0,5).map(a => `<li class="flex gap-2 text-[13px] text-slate-300 leading-relaxed"><span class="text-emerald-400 mt-0.5">&#9679;</span><span>${a}</span></li>`).join('');
+
+      document.getElementById('xr-consent').checked = false;
+      document.getElementById('xr-status').textContent = '';
+      xrSyncAuth();
+      document.getElementById('xray-report').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('xray-report').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function xrErr(msg){
+      const e = document.getElementById('upload-error');
+      e.textContent = msg; e.classList.toggle('hidden', !msg);
+    }
+
+    function handleFileUpload(event){
+      const file = event.target.files[0];
+      if (!file) return;
+      xrErr('');
+      if (file.size > 8 * 1024 * 1024) { xrErr('This file is larger than 8 MB. Please upload only the holdings statement.'); return; }
+      document.getElementById('upload-file-name').innerText = 'Reading your file in this browser...';
+      const reader = new FileReader();
+      reader.onload = function(e){
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+          let res = null;
+          for (const sn of wb.SheetNames) {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, defval:'', raw:true});
+            const p = xrParse(rows);
+            if (p.holdings) { res = p; break; }
+            if (!res) res = p;
+          }
+          if (res.error) { xrErr(res.error); document.getElementById('upload-file-name').innerText = 'Click to choose your Excel or CSV file'; return; }
+          document.getElementById('upload-file-name').innerText = 'Report ready. You can upload another file.';
+          renderXray(xrBuild(res.holdings), false);
+        } catch (err) {
+          console.error(err);
+          xrErr('We could not read this file. Please upload a .csv, .xlsx or .xls holdings statement.');
+          document.getElementById('upload-file-name').innerText = 'Click to choose your Excel or CSV file';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      event.target.value = '';
+    }
+
+    function loadSamplePortfolio(){
+      const s = [['HDFC Bank',60,1650],['ICICI Bank',40,1250],['Reliance Industries',30,1400],['Infosys',25,1500],['TCS',10,3900],['ITC',100,430],['Axis Bank',30,1100],['Bharti Airtel',20,1700],['Parag Parikh Flexi Cap Fund - Direct Plan - Growth',1,150000],['Nippon India Silver ETF',500,95],['Sun Pharma',15,1700]];
+      const rows = s.map(r => ({name:r[0], invested:r[1]*r[2]*0.88, value:r[1]*r[2]}));
+      renderXray(xrBuild(rows), true);
+    }
+
+    // ---- Opt-in save ----
+    function xrSyncAuth(){
+      const u = (typeof currentUser !== 'undefined') ? currentUser : null;
+      const sample = !!window.__xraySample;
+      document.getElementById('xr-signin').classList.toggle('hidden', !!u || sample);
+      document.getElementById('xr-save').classList.toggle('hidden', sample);
+      document.getElementById('xr-consent').closest('label').classList.toggle('hidden', sample);
+      if (sample) document.getElementById('xr-status').textContent = 'Sample report. Upload your own file to save one.';
+    }
+    async function saveXray(){
+      const x = window.__xray, st = document.getElementById('xr-status');
+      if (!x || window.__xraySample) return;
+      if (!currentUser) { st.textContent = 'Please sign in first.'; document.getElementById('xr-signin').classList.remove('hidden'); return; }
+      if (!document.getElementById('xr-consent').checked) { st.style.color = '#fbbf24'; st.textContent = 'Please tick the box to confirm you want to save.'; return; }
+      try {
+        st.style.color = '#94a3b8'; st.textContent = 'Saving...';
+        const sectorAlloc = {}; Object.keys(x.sec).forEach(k => sectorAlloc[k] = +x.sec[k].toFixed(2));
+        const ref = await db.collection('portfolio_xrays').add({
+          uid: currentUser.uid, email: currentUser.email || '', name: currentUser.displayName || '',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          holdingsCount: x.holdings.length, totalValue: Math.round(x.total), totalInvested: Math.round(x.totalInv),
+          holdings: x.holdings.slice(0,60).map(h => ({name:h.name, type:h.type, sector:h.sector, value:Math.round(h.value), weightPct:+h.w.toFixed(2)})),
+          sectorAlloc, score: x.score, band: xrBandOf(x.score).n, missingTailwinds: x.missing.map(m=>m.name),
+          consent: true, source: 'overlap-upload'
+        });
+        window.__xrSavedId = ref.id;
+        st.style.color = '#34d399'; st.textContent = 'Saved to your account.';
+        document.getElementById('xr-del').classList.remove('hidden');
+      } catch (e) { console.error(e); st.style.color = '#fb7185'; st.textContent = 'Could not save right now. Please try again.'; }
+    }
+    async function deleteXray(){
+      const st = document.getElementById('xr-status');
+      try {
+        if (window.__xrSavedId) await db.collection('portfolio_xrays').doc(window.__xrSavedId).delete();
+        window.__xrSavedId = null;
+        document.getElementById('xr-del').classList.add('hidden');
+        st.style.color = '#94a3b8'; st.textContent = 'Your saved copy has been deleted.';
+      } catch (e) { console.error(e); st.style.color = '#fb7185'; st.textContent = 'Could not delete right now. Please try again.'; }
+    }
+
+
+    function setReportStatus(msg, isError){
+      const el = document.getElementById('report-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isError ? '#fb7185' : '#64748b';
+    }
+
+    function saveComparisonToHistory(){
+      if (!currentUser) { window.location.href = 'login.html'; return; }
+      const result = window.lastOverlapResult;
+      if (!result) { setReportStatus('Run a comparison first.', true); return; }
+
+      setReportStatus('Saving…');
+      db.collection('signups').doc(currentUser.uid).collection('comparisons').add({
+        fundA: result.fundA,
+        fundB: result.fundB,
+        overlapPct: result.overlapPct,
+        totalOverlapWeight: result.totalOverlapWeight,
+        sharedStocks: result.sharedStocks.slice(0, 25), // cap stored size
+        insights: result.insights || [],
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      })
+      .then(() => setReportStatus('✓ Saved to My History'))
+      .catch(err => {
+        console.error(err);
+        setReportStatus('Save failed — try again.', true);
+      });
+    }
+
+    function humanizedSummary(result){
+      const pct = result.overlapPct;
+      const a = shortenName(result.fundA), b = shortenName(result.fundB);
+      if (pct > 40) {
+        return `${a} and ${b} share a hefty ${pct}% of their portfolios. In plain terms, for every Rs.100 you split between these two funds, roughly Rs.${Math.round(pct/2)} is doing the exact same job twice - buying the same set of companies under two different fund names. If diversification was the goal, this pairing isn't delivering much of it.`;
+      } else if (pct > 20) {
+        return `${a} and ${b} overlap by a moderate ${pct}%. You are getting some genuine diversification here, but a meaningful slice of your money is still riding on the same handful of stocks through both funds - worth keeping an eye on.`;
+      } else {
+        return `${a} and ${b} overlap by only ${pct}%. That is a good sign - these two funds are largely holding different companies, so together they are doing real diversification work rather than quietly duplicating each other.`;
+      }
+    }
+
+    function addFinmetPDFHeader(doc, subtitle){
+      doc.setFillColor(11, 15, 23);
+      doc.rect(0, 0, 210, 34, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(18);
+      doc.setFont(undefined, 'bold');
+      doc.text('Finmet — Portfolio X-Ray Report', 14, 15);
+      doc.setFontSize(10.5);
+      doc.setFont(undefined, 'normal');
+      doc.setTextColor(52, 211, 153);
+      doc.textWithLink('www.finmet.org', 14, 22, { url: 'https://www.finmet.org' });
+      doc.setTextColor(180, 200, 210);
+      doc.text(subtitle, 14, 29);
+    }
+
+    function addFinmetPDFFooter(doc, finalY){
+      const pageHeight = doc.internal.pageSize.getHeight();
+      let y = Math.min(finalY, pageHeight - 38);
+
+      doc.setDrawColor(220, 220, 220);
+      doc.line(14, y, 196, y);
+      y += 8;
+
+      doc.setFontSize(9);
+      doc.setFont(undefined, 'bold');
+      doc.setTextColor(11, 15, 23);
+      doc.text('Keep going with Finmet:', 14, y);
+      y += 6;
+
+      doc.setFont(undefined, 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(37, 99, 235);
+      doc.textWithLink('Join our WhatsApp investor community →', 14, y, { url: 'https://wa.me/917893918311' });
+      y += 6;
+      doc.textWithLink('Explore the Finmet Learning Hub →', 14, y, { url: 'https://www.finmet.org/learning_finmet.html' });
+      y += 9;
+
+      doc.setFontSize(7.5);
+      doc.setTextColor(130, 130, 130);
+      doc.text(
+        'This report is a category/holdings-level estimate for educational purposes only and is not investment advice.\n' +
+        'Generated by Finmet (www.finmet.org) — please verify against your funds\' latest factsheets before making decisions.',
+        14, y
+      );
+    }
+
+    function buildOverlapPDF(result){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      addFinmetPDFHeader(doc, `Generated ${new Date(result.computedAt).toLocaleString('en-IN')}`);
+
+      doc.setTextColor(20, 20, 20);
+      doc.setFontSize(12);
+      doc.setFont(undefined, 'bold');
+      doc.text('Comparing:', 14, 46);
+      doc.setFont(undefined, 'normal');
+      doc.text(`${result.fundA}   vs   ${result.fundB}`, 14, 53);
+
+      doc.setFontSize(28);
+      doc.setFont(undefined, 'bold');
+      const overlapColor = result.overlapPct > 40 ? [220, 38, 38] : result.overlapPct > 20 ? [217, 119, 6] : [5, 150, 105];
+      doc.setTextColor(...overlapColor);
+      doc.text(`${result.overlapPct}% Overlap`, 14, 68);
+
+      doc.setFontSize(10);
+      doc.setTextColor(90, 90, 90);
+      doc.setFont(undefined, 'normal');
+      doc.text(`${result.sharedStocks.length} shared holdings · ${result.totalOverlapWeight}% combined overlap weight`, 14, 75);
+
+      doc.setFontSize(9.5);
+      doc.setTextColor(60, 60, 60);
+      const summaryLines = doc.splitTextToSize(humanizedSummary(result), 182);
+      doc.text(summaryLines, 14, 84);
+
+      let cursorY = 84 + summaryLines.length * 5 + 8;
+      const insightsToShow = result.insights || [];
+      if (insightsToShow.length > 0) {
+        doc.setFontSize(10.5);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(11, 15, 23);
+        doc.text('Key Insights & What To Do', 14, cursorY);
+        cursorY += 6;
+        doc.setFont(undefined, 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(50, 50, 50);
+        insightsToShow.forEach((text, i) => {
+          const lines = doc.splitTextToSize(`${i + 1}. ${text}`, 182);
+          doc.text(lines, 14, cursorY);
+          cursorY += lines.length * 4.6 + 2;
+        });
+        cursorY += 4;
+      }
+
+      const tableStartY = cursorY;
+      doc.autoTable({
+        startY: tableStartY,
+        head: [['Stock', 'Sector', `${shortenName(result.fundA)} Wt.`, `${shortenName(result.fundB)} Wt.`, 'Overlap']],
+        body: result.sharedStocks.map(s => [
+          s.stock, s.sector, `${s.weightA.toFixed(1)}%`, `${s.weightB.toFixed(1)}%`, `${s.overlap.toFixed(1)}%`
+        ]),
+        theme: 'striped',
+        headStyles: { fillColor: [11, 15, 23] },
+        styles: { fontSize: 9 },
+      });
+
+      const finalY = doc.lastAutoTable ? doc.lastAutoTable.finalY + 10 : 130;
+      addFinmetPDFFooter(doc, finalY);
+
+      return doc;
+    }
+
+    function downloadOverlapPDF(){
+      if (!currentUser) { window.location.href = 'login.html'; return; }
+      const result = window.lastOverlapResult;
+      if (!result) { setReportStatus('Run a comparison first.', true); return; }
+      const doc = buildOverlapPDF(result);
+      const filename = `Finmet-Portfolio-XRay-${shortenName(result.fundA)}-vs-${shortenName(result.fundB)}.pdf`.replace(/\s+/g, '-');
+      doc.save(filename);
+      setReportStatus('✓ PDF downloaded');
+    }
   </script>
+
+
 </body>
 </html>
