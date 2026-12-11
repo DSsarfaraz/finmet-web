@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-11T02:01:31.843Z",
+  "updated_at": "2026-12-11T03:34:58.573Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
       "value": 25719.45,
-      "change_pct": -0.83
+      "change_pct": -0.94
     },
     "sensex": {
       "label": "SENSEX",
       "value": 83968.29,
-      "change_pct": -0.52
+      "change_pct": -0.64
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.81,
-      "change_pct": -1.46,
+      "value": 80.2,
+      "change_pct": -2.09,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109552,
-      "change_pct": -3.27,
+      "value": 109421,
+      "change_pct": -2.02,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3677.5,
-      "change_pct": -3.27,
+      "value": 3670,
+      "change_pct": -2.02,
       "unit": "USD/oz"
     }
   },
@@ -34,7 +34,7 @@
     {
       "symbol": "NIFTY MIDCAP 150",
       "price": 22787.6,
-      "change_pct": -0.84
+      "change_pct": -0.77
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
@@ -46,39 +46,39 @@
     {
       "symbol": "NIFTY BANK",
       "price": 63869.55,
-      "change_pct": -0.45
+      "change_pct": -0.66
     },
     {
       "symbol": "NIFTY IT",
       "price": 34495.1,
-      "change_pct": -0.46
+      "change_pct": -1.85
     },
     {
       "symbol": "NIFTY AUTO",
       "price": 28235.9,
-      "change_pct": -0.59
+      "change_pct": -0.08
     },
     {
       "symbol": "NIFTY FMCG",
       "price": 49034.35,
-      "change_pct": -1.29
+      "change_pct": -0.46
     },
     {
       "symbol": "NIFTY METAL",
       "price": 11744.85,
-      "change_pct": -2.12
+      "change_pct": -1.62
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 47160.64,
-      "change_pct": -6.46
+      "price": 46695.89,
+      "change_pct": -7.39
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1455.8,
-      "change_pct": -3.56
+      "price": 1452.58,
+      "change_pct": -3.78
     }
   ],
   "news": {
