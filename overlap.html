@@ -31,6 +31,32 @@
       box-shadow: 0 0 30px rgba(16, 185, 129, 0.12);
     }
 
+
+    /* ---- Comfort reading: bigger type, softer colours (scalable with A- / A+) ---- */
+    :root{--xs:1}
+    body{background-color:#0c121b;color:#dbe3ee;line-height:1.6;-webkit-font-smoothing:antialiased}
+    .finmet-card{background:linear-gradient(145deg,#151e2b 0%,#111925 100%);border:1px solid #26334a}
+    .glow-accent{box-shadow:0 0 28px rgba(52,211,153,.08)}
+    main .text-\[9px\],main .text-\[10px\]{font-size:calc(12.5px*var(--xs))!important}
+    main .text-\[10\.5px\]{font-size:calc(13px*var(--xs))!important}
+    main .text-\[11px\]{font-size:calc(13.5px*var(--xs))!important}
+    main .text-\[11\.5px\]{font-size:calc(14.5px*var(--xs))!important}
+    main .text-\[12px\],main .text-xs{font-size:calc(15px*var(--xs))!important;line-height:1.6!important}
+    main .text-\[12\.5px\]{font-size:calc(15.5px*var(--xs))!important}
+    main .text-\[13px\]{font-size:calc(16px*var(--xs))!important}
+    main .text-sm{font-size:calc(17px*var(--xs))!important;line-height:1.55!important}
+    main .text-lg{font-size:calc(20px*var(--xs))!important}
+    main .text-xl{font-size:calc(22px*var(--xs))!important}
+    main .text-slate-300{color:#d5deea!important}
+    main .text-slate-400{color:#b0bccd!important}
+    main .text-slate-500{color:#98a6ba!important}
+    main .text-white{color:#f3f6fa!important}
+    main .border-slate-800,main .border-slate-800\/80{border-color:#2a3850!important}
+    main table td,main table th{padding-top:.8rem!important;padding-bottom:.8rem!important}
+    main p,main li{letter-spacing:.003em}
+    #xr-tabs button,.xr-tab{font-size:calc(14px*var(--xs))!important}
+    button,select,input{font-family:inherit}
+
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
     }
@@ -48,6 +74,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
   <!-- PDF generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="pptxgen.bundle.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between custom-scrollbar">
@@ -244,6 +271,9 @@
     
     <!-- ============ PORTFOLIO X-RAY REPORT (upload mode) ============ -->
     <div id="xray-report" class="hidden space-y-6 mb-8">
+      <div class="flex justify-end items-center gap-2 text-slate-400 text-xs"><span>Text size</span>
+        <button type="button" onclick="xrFont(-1)" class="w-9 h-9 rounded-lg border border-slate-700 hover:border-emerald-500 text-white font-bold" aria-label="Smaller text">A-</button>
+        <button type="button" onclick="xrFont(1)" class="w-9 h-9 rounded-lg border border-slate-700 hover:border-emerald-500 text-white font-bold text-lg" aria-label="Bigger text">A+</button></div>
       <div id="xr-sample-tag" class="hidden text-center text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2">This is a sample portfolio, not your data.</div>
 
       <div class="finmet-card rounded-2xl p-6 sm:p-8 glow-accent">
@@ -268,8 +298,8 @@
 
       <div id="xr-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
       <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 px-5 py-4">
-        <div class="flex-1 min-w-[220px]"><div class="text-sm font-bold text-white">Take your report with you</div><div class="text-xs text-slate-400">A slide deck of your portfolio status and the fixes, built on your device. Nothing is uploaded.</div></div>
-        <button id="xr-ppt" onclick="downloadXrayPPT()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">Download PPT</button>
+        <div class="flex-1 min-w-[220px]"><div class="text-sm font-bold text-white">Take your report with you</div><div class="text-xs text-slate-400">A slide deck of your portfolio status and the fixes, built on your device. A free Google sign-in is needed to download it. Your file is still not uploaded.</div></div>
+        <button id="xr-ppt" onclick="downloadXrayPPT()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">Sign in &amp; download PPT</button>
         <span id="xr-ppt-st" class="text-xs text-slate-400"></span>
       </div>
 
@@ -349,7 +379,7 @@
         <div class="flex flex-wrap items-center gap-3">
           <button id="xr-save" onclick="saveXray()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-black transition">Save to my account</button>
           <button id="xr-del" onclick="deleteXray()" class="hidden px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-300 hover:bg-rose-500/10 text-sm font-bold transition">Delete my saved copy</button>
-          <a href="login.html" id="xr-signin" class="hidden text-xs text-emerald-400 underline">Sign in to save</a>
+          <button type="button" onclick="xrSignInOnly()" id="xr-signin" class="hidden text-xs text-emerald-400 underline">Sign in with Google to save</button>
           <span id="xr-status" class="text-xs text-slate-400"></span>
         </div>
       </div>
@@ -1111,7 +1141,7 @@
 
     auth.onAuthStateChanged(user => {
       currentUser = user;
-      try{ xrSyncAuth(); }catch(e){}
+      try{ xrSyncAuth(); const pb=document.getElementById('xr-ppt'); if(pb) pb.textContent=user?'Download PPT':'Sign in & download PPT'; }catch(e){}
       const signinCta = document.getElementById('report-signin-cta');
       const actions = document.getElementById('report-actions');
       if (!signinCta || !actions) return;
@@ -1419,7 +1449,14 @@
         window.__xrSavedId = ref.id;
         st.style.color = '#34d399'; st.textContent = 'Saved to your account.';
         document.getElementById('xr-del').classList.remove('hidden');
-      } catch (e) { console.error(e); st.style.color = '#fb7185'; st.textContent = 'Could not save right now. Please try again.'; }
+      } catch (e) {
+        console.error('X-Ray save failed', e && e.code, e);
+        st.style.color = '#fb7185';
+        const code = (e && e.code) ? String(e.code) : 'unknown';
+        st.textContent = code === 'permission-denied'
+          ? 'Saving is not switched on yet on our side (code: permission-denied). Your report is still on your screen, and the PPT download works. Please try again later.'
+          : 'Could not save right now (code: ' + code + '). Please check your connection and try again.';
+      }
     }
     async function deleteXray(){
       const st = document.getElementById('xr-status');
@@ -1541,9 +1578,15 @@
     async function downloadXrayPPT(){
       const x=window.__xray, st=document.getElementById('xr-ppt-st');
       if(!x) return;
+      if(typeof currentUser==='undefined'||!currentUser){
+        st.style.color='#94a3b8'; st.textContent='Opening Google sign-in...';
+        const u=await xrSignInOnly();
+        if(!u){ st.style.color='#fb7185'; st.textContent='Sign-in was not completed. Allow pop-ups for finmet.org, then click again.'; return; }
+        if(typeof currentUser==='undefined'||!currentUser) currentUser=u;
+      }
       if(typeof PptxGenJS==='undefined'){
         st.style.color='#94a3b8'; st.textContent='Loading the slide maker...';
-        const urls=['https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js'];
+        const urls=['pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js'];
         for(const u of urls){
           if(typeof PptxGenJS!=='undefined') break;
           await new Promise(res=>{const e=document.createElement('script');e.src=u;e.onload=res;e.onerror=res;document.head.appendChild(e);});
@@ -1571,12 +1614,12 @@
         [['Total value',xrInr(x.total)],['Holdings',String(x.holdings.length)],['Top 5 holdings',x.top5.toFixed(0)+'% of portfolio'],['Biggest sector',x.largestSec[0]+' ('+x.largestSec[1].toFixed(0)+'%)'],['Gain vs invested',(pl>=0?'+':'-')+xrInr(Math.abs(pl))]].forEach((r,i)=>{
           s.addText(r[0],{x:5,y:1.8+i*0.9,w:3.2,h:0.5,fontFace:F,fontSize:14,color:MUT});
           s.addText(r[1],{x:8.2,y:1.8+i*0.9,w:4.6,h:0.5,fontFace:F,fontSize:18,bold:true,color:'FFFFFF'});});
-        s.addText(({'Well-built':'Well spread across holdings, sectors and themes.','Solid':'A good base. A few tweaks would make it stronger.','Developing':'Right start, but it leans on a few names or sectors.','Needs attention':'Concentrated in a few places, so one bad turn can hurt a lot.'})[band],{x:0.7,y:5.4,w:12,h:0.6,fontFace:F,fontSize:16,color:FG}); foot(s);
+        s.addText(({'Well-built':'Well spread across holdings, sectors and themes.','Solid':'A good base. A few tweaks would make it stronger.','Developing':'Right start, but it leans on a few names or sectors.','Needs attention':'Concentrated in a few places, so one bad turn can hurt a lot.'})[band],{x:0.7,y:6.2,w:12,h:0.6,fontFace:F,fontSize:18,color:FG}); foot(s);
         // 3 holdings
         s=mk(); ttl(s,'Where your money is, ranked');
         const hdr=['#','Holding','Sector','Current value','Share'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:'1E293B'}}}));
         const body=x.holdings.slice(0,10).map((h,i)=>[String(i+1),h.name,['Stock','Commodity','Debt / Cash'].includes(h.type)?h.sector:'Fund (spread)',xrInr(h.value),h.w.toFixed(1)+'%'].map(t=>({text:t,options:{color:FG}})));
-        s.addTable([hdr,...body],{x:0.5,y:1.6,w:12.3,colW:[0.6,5,2.8,2.4,1.5],fontFace:F,fontSize:12,border:{type:'solid',color:'334155',pt:0.5},fill:{color:'111827'}});
+        s.addTable([hdr,...body],{x:0.5,y:1.6,w:12.3,colW:[0.6,5,2.8,2.4,1.5],fontFace:F,fontSize:15,border:{type:'solid',color:'334155',pt:0.5},fill:{color:'111827'}});
         if(x.holdings.length>10) s.addText('Showing top 10 of '+x.holdings.length+' holdings.',{x:0.5,y:6.6,w:8,h:0.3,fontFace:F,fontSize:11,color:MUT}); foot(s);
         // 4 sector chart
         s=mk(); ttl(s,'Sector allocation vs a typical broad market');
@@ -1585,25 +1628,36 @@
         s.addText('Fund holdings are split by sector using their category, so this is an estimate.',{x:0.5,y:6.7,w:12,h:0.3,fontFace:F,fontSize:10,color:MUT}); foot(s);
         // 5 themes
         s=mk(); ttl(s,'Growth themes to look at');
-        if(x.missing.length){x.missing.slice(0,6).forEach((m,i)=>{s.addText(m.name+'  ('+m.have+'% in your portfolio)',{x:0.7,y:1.6+i*0.85,w:12,h:0.35,fontFace:F,fontSize:16,bold:true,color:'FBBF24'});s.addText(m.reason,{x:0.7,y:1.95+i*0.85,w:12,h:0.4,fontFace:F,fontSize:12,color:MUT});});}
+        if(x.missing.length){x.missing.slice(0,6).forEach((m,i)=>{s.addText(m.name+'  ('+m.have+'% in your portfolio)',{x:0.7,y:1.6+i*0.85,w:12,h:0.35,fontFace:F,fontSize:18,bold:true,color:'FBBF24'});s.addText(m.reason,{x:0.7,y:1.95+i*0.85,w:12,h:0.4,fontFace:F,fontSize:14,color:MUT});});}
         else s.addText('All six major growth themes are present in your portfolio.',{x:0.7,y:2,w:12,h:0.6,fontFace:F,fontSize:18,color:EM}); foot(s);
         // 6+ fixes
         const fx=x.fixes||xrFixes(x);
         for(let i=0;i<fx.length;i+=3){
           s=mk(); ttl(s,'Fixes to make it more robust'+(fx.length>3?' ('+(i/3+1)+')':''));
-          fx.slice(i,i+3).forEach((f,j)=>{const y=1.5+j*1.75;
-            s.addText(SEV[f.sev][0].toUpperCase()+': '+f.h,{x:0.6,y:y,w:12.2,h:0.4,fontFace:F,fontSize:16,bold:true,color:'FFFFFF'});
-            s.addText('What to do: '+f.fix,{x:0.6,y:y+0.4,w:12.2,h:0.5,fontFace:F,fontSize:12.5,color:EM});
-            s.addText('Research: '+XR_STUDIES[f.st].s,{x:0.6,y:y+0.9,w:12.2,h:0.75,fontFace:F,fontSize:10.5,color:MUT,valign:'top'});});
+          fx.slice(i,i+3).forEach((f,j)=>{const y=1.5+j*1.8;
+            s.addText(SEV[f.sev][0].toUpperCase()+': '+f.h,{x:0.6,y:y,w:12.2,h:0.4,fontFace:F,fontSize:18,bold:true,color:'FFFFFF'});
+            s.addText('What to do: '+f.fix,{x:0.6,y:y+0.42,w:12.2,h:0.5,fontFace:F,fontSize:14,color:EM});
+            s.addText('Research: '+XR_STUDIES[f.st].s,{x:0.6,y:y+0.95,w:12.2,h:0.75,fontFace:F,fontSize:12,color:MUT,valign:'top'});});
           foot(s);}
         // last
         s=mk(); ttl(s,'Read this first');
-        s.addText(['This report describes how your portfolio is built. It does not predict whether any holding will rise or fall.','The research notes are short, simplified summaries of well-known finance ideas. Read the original papers before relying on them.','Sector splits for funds are estimates from the fund category.','Finmet is an education platform and does not give investment advice. Speak to a SEBI-registered adviser for personal advice.','Your file was read on your device. Nothing was uploaded to create this deck.'].map(t=>({text:t,options:{bullet:true,breakLine:true}})),{x:0.7,y:1.7,w:12,h:4,fontFace:F,fontSize:15,color:FG,paraSpaceAfter:10,valign:'top'});
+        s.addText(['This report describes how your portfolio is built. It does not predict whether any holding will rise or fall.','The research notes are short, simplified summaries of well-known finance ideas. Read the original papers before relying on them.','Sector splits for funds are estimates from the fund category.','Finmet is an education platform and does not give investment advice. Speak to a SEBI-registered adviser for personal advice.','Your file was read on your device. Nothing was uploaded to create this deck.'].map(t=>({text:t,options:{bullet:true,breakLine:true}})),{x:0.7,y:1.7,w:12,h:4,fontFace:F,fontSize:18,color:FG,paraSpaceAfter:12,valign:'top'});
         await P.writeFile({fileName:'Finmet_Portfolio_XRay_'+new Date().toISOString().slice(0,10)+'.pptx'});
         st.style.color='#34d399'; st.textContent='Downloaded.';
       }catch(e){console.error(e);st.style.color='#fb7185';st.textContent='Could not build the slides. Please try again.';}
     }
 
+
+    // ---- Google sign-in on this page (used for PPT and save) ----
+    function xrFont(d){ let v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--xs'))||1; v=Math.max(1,Math.min(1.4,+(v+d*0.1).toFixed(2))); document.documentElement.style.setProperty('--xs',v); try{localStorage.setItem('xrFont',v);}catch(e){} }
+    try{ const f=parseFloat(localStorage.getItem('xrFont')); if(f>=1&&f<=1.4) document.documentElement.style.setProperty('--xs',f);}catch(e){}
+    async function xrSignInOnly(){
+      try{
+        const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        try{ const ref=db.collection('signups').doc(r.user.uid); const d=await ref.get(); if(!d.exists) await ref.set({uid:r.user.uid,email:r.user.email||'',name:r.user.displayName||'',source:'xray',createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }catch(e){}
+        return r.user;
+      }catch(e){ console.error(e); return null; }
+    }
     function setReportStatus(msg, isError){
       const el = document.getElementById('report-status');
       if (!el) return;
