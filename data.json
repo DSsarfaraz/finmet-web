@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-11T03:34:58.573Z",
+  "updated_at": "2026-12-11T20:18:08.423Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25719.45,
-      "change_pct": -0.94
+      "value": 25921.8,
+      "change_pct": -0.16
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83968.29,
-      "change_pct": -0.64
+      "value": 84623.56,
+      "change_pct": 0.13
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.2,
-      "change_pct": -2.09,
+      "value": 76.98,
+      "change_pct": -6.02,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109421,
-      "change_pct": -2.02,
+      "value": 111021,
+      "change_pct": -0.14,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3670,
-      "change_pct": -2.02,
+      "value": 3740.5,
+      "change_pct": -0.14,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22787.6,
-      "change_pct": -0.77
+      "price": 22816.8,
+      "change_pct": -0.65
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19923.7,
-      "change_pct": -0.88
+      "price": 19844.25,
+      "change_pct": -0.4
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63869.55,
-      "change_pct": -0.66
+      "price": 64552.9,
+      "change_pct": 0.4
     },
     {
       "symbol": "NIFTY IT",
-      "price": 34495.1,
-      "change_pct": -1.85
+      "price": 34191.6,
+      "change_pct": -2.71
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28235.9,
-      "change_pct": -0.08
+      "price": 28700.35,
+      "change_pct": 1.56
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 49034.35,
-      "change_pct": -0.46
+      "price": 49150.25,
+      "change_pct": -0.23
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11744.85,
-      "change_pct": -1.62
+      "price": 11642.25,
+      "change_pct": -2.48
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 46695.89,
-      "change_pct": -7.39
+      "price": 46472.28,
+      "change_pct": -0.86
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1452.58,
-      "change_pct": -3.78
+      "price": 1435.91,
+      "change_pct": -0.84
     }
   ],
   "news": {
@@ -97,12 +97,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-08/india-s-blue-chip-comeback-may-gather-pace-after-rbi-rate-hike",
             "published_at": "2026-12-08T03:52:35Z"
-          },
-          {
-            "title": "Wall Street’s new 23-hour trading day gets underway in Asia",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-06/wall-street-s-new-trading-day-begins-monday-morning-in-asia",
-            "published_at": "2026-12-07T05:49:15Z"
           }
         ]
       },
@@ -124,22 +118,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Market radar - October 20, 2026 to November 20, 2026",
+            "title": "Cash-strapped SpiceJet moves SAT against share trading suspension",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/blueprint-defence-magazine/data/market-radar-october-20-2026-to-november-20-2026-126120700686_1.html",
-            "published_at": "2026-12-09T18:58:21Z"
+            "url": "https://www.business-standard.com/industry/aviation/cash-strapped-spicejet-moves-sat-against-share-trading-suspension-126121001583_1.html",
+            "published_at": "2026-12-10T18:01:47Z"
           },
           {
-            "title": "Repo hike may weigh on loans for consumption, not biz: SBI Chairman Setty",
+            "title": "Rebalance to keep portfolio risk in check, but be mindful of costs",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/repo-hike-may-weigh-on-loans-for-consumption-not-biz-sbi-chairman-setty-126120901427_1.html",
-            "published_at": "2026-12-09T17:32:29Z"
+            "url": "https://www.business-standard.com/finance/personal-finance/rebalance-to-keep-portfolio-risk-in-check-but-be-mindful-of-costs-126121001536_1.html",
+            "published_at": "2026-12-10T17:09:33Z"
           },
           {
-            "title": "'Mkt value addition by top 100 wealth creators dipped in 5 yrs to FY26'",
+            "title": "Five surprises of 2026 expose the limits of expert economic forecasts",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/mkt-value-addition-by-top-100-wealth-creators-dipped-in-5-yrs-to-fy26-126120901394_1.html",
-            "published_at": "2026-12-09T17:10:28Z"
+            "url": "https://www.business-standard.com/opinion/columns/five-surprises-of-2026-expose-the-limits-of-expert-economic-forecasts-126121001223_1.html",
+            "published_at": "2026-12-10T16:29:43Z"
           }
         ]
       },
@@ -147,56 +141,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Zero returns after ₹28.65 crore investment: NRI investors demand cancellation of Jatayu Earth’s Center deal",
+            "title": "NFO alert: Tata Mutual Fund launches 2 new sectoral index funds – Check minimum Investment, closing date, fund category",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/zero-returns-after-28-65-crore-investment-nri-investors-demand-cancellation-of-jatayu-earth-s-center-deal-11796836461950.html",
-            "published_at": "2026-12-09T18:08:50Z"
+            "url": "https://www.livemint.com/money/personal-finance/nfo-alert-tata-mutual-fund-launches-2-new-sectoral-index-funds-check-minimum-investment-closing-date-fund-category-11796920585830.html",
+            "published_at": "2026-12-10T18:12:36Z"
           },
           {
-            "title": "Where to invest ₹10 lakh in 2027: Equity, gold or silver? Here's how experts split your portfolio",
+            "title": "Tata Sons sends RBI its listing plan, admits pathway hazy",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/where-to-invest-10-lakh-in-2027-equity-gold-or-silver-heres-how-experts-split-your-portfolio-11796834188304.html",
-            "published_at": "2026-12-09T17:26:56Z"
+            "url": "https://www.livemint.com/companies/tata-sons-ipo-roadmap-rbi-listing-mandate-tata-trusts-bombay-high-court-dispute-11796915818663.html",
+            "published_at": "2026-12-10T16:50:44Z"
           },
           {
-            "title": "Gold-silver ratio hits 82: Why silver looks undervalued now and how equities stack up against the yellow metal",
+            "title": "Tata Sons IPO: Company tells RBI it will list within 180 days of shareholder approval amid Tata Trusts opposition",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/goldsilver-ratio-hits-82-why-silver-looks-undervalued-now-and-how-equities-stack-up-against-the-yellow-metal-11796828504573.html",
-            "published_at": "2026-12-09T16:30:15Z"
+            "url": "https://www.livemint.com/companies/news/tata-sons-ipo-company-tells-rbi-it-will-list-within-180-days-of-shareholder-approval-amid-tata-trusts-opposition-11796918332516.html",
+            "published_at": "2026-12-10T16:07:55Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NEWS",
+        "symbol": "SAT",
         "cap": "Large/Mid Cap",
-        "title": "Hyderabad scientist alleges Rs 15-crore patent fraud, police book bizman",
-        "url": "https://timesofindia.indiatimes.com/city/hyderabad/hyderabad-scientist-alleges-rs-15-crore-patent-fraud-police-book-bizman/articleshow/136603466.cms"
+        "title": "Cash-strapped SpiceJet moves SAT against share trading suspension",
+        "url": "https://www.business-standard.com/industry/aviation/cash-strapped-spicejet-moves-sat-against-share-trading-suspension-126121001583_1.html"
+      },
+      {
+        "symbol": "QIP",
+        "cap": "Large/Mid Cap",
+        "title": "AU Small Finance Bk raises Rs 6,000 cr via QIP",
+        "url": "https://m.economictimes.com/markets/stocks/news/au-small-finance-bk-raises-rs-6000-cr-via-qip/articleshow/136633031.cms"
+      },
+      {
+        "symbol": "IPO",
+        "cap": "Large/Mid Cap",
+        "title": "Atomberg raises ₹596.41 crore from 38 anchor investors ahead of its IPO",
+        "url": "https://www.business-standard.com/markets/ipo/atomberg-raises-596-41-crore-from-38-anchor-investors-ahead-of-its-ipo-126121001539_1.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Blackstone eyes ₹4,159 crore Mphasis stake sale through block deal",
-        "url": "https://www.business-standard.com/markets/news/blackstone-eyes-4-159-crore-mphasis-stake-sale-through-block-deal-126120901169_1.html"
+        "title": "AU Small Finance Bank finalises issue price for qualified institutions placement at Rs. 960 per share",
+        "url": "https://businessupturn.com/business/au-small-finance-bank-finalises-issue-price-for-qualified-institutions-placement-at-rs-960-per-share/"
       },
       {
-        "symbol": "NEWS",
+        "symbol": "BSE",
         "cap": "Large/Mid Cap",
-        "title": "Gold-silver ratio hits 82: Why silver looks undervalued now and how equities stack up against the yellow metal",
-        "url": "https://www.livemint.com/money/personal-finance/goldsilver-ratio-hits-82-why-silver-looks-undervalued-now-and-how-equities-stack-up-against-the-yellow-metal-11796828504573.html"
-      },
-      {
-        "symbol": "SAIF",
-        "cap": "Large/Mid Cap",
-        "title": "Rs 2,000 crore Paytm block deal: SAIF Partners, Elevation Capital sell shares; Morgan Stanley among top buyers",
-        "url": "https://m.economictimes.com/markets/stocks/news/rs-2000-crore-paytm-block-deal-saif-partners-elevation-capital-sell-shares-morgan-stanley-among-top-buyers/articleshow/136598821.cms"
-      },
-      {
-        "symbol": "NSE",
-        "cap": "Large/Mid Cap",
-        "title": "NSE adds 7 stocks to F&O segment from December 30. One stock rallied 300%",
-        "url": "https://m.economictimes.com/markets/stocks/news/nse-adds-7-stocks-to-fo-segment-from-december-30-one-stock-rallied-300/articleshow/136598713.cms"
+        "title": "SpiceJet’s troubles deepen as BSE suspends share trading, flight restart remains uncertain",
+        "url": "https://www.thehindubusinessline.com/economy/logistics/spicejets-troubles-deepen-as-bse-suspends-share-trading-flight-restart-remains-uncertain/article71800444.ece"
       }
     ]
   }
