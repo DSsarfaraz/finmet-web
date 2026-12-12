@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-12T01:56:18.785Z",
+  "updated_at": "2026-12-12T03:27:03.872Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
       "value": 25921.8,
-      "change_pct": -0.16
+      "change_pct": 0.79
     },
     "sensex": {
       "label": "SENSEX",
       "value": 84623.56,
-      "change_pct": 0.13
+      "change_pct": 0.93
     },
     "crude": {
       "label": "CRUDE (WTI)",
@@ -34,7 +34,7 @@
     {
       "symbol": "NIFTY MIDCAP 150",
       "price": 22816.8,
-      "change_pct": -0.65
+      "change_pct": 0.13
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
@@ -46,38 +46,38 @@
     {
       "symbol": "NIFTY BANK",
       "price": 64552.9,
-      "change_pct": 0.4
+      "change_pct": 1.07
     },
     {
       "symbol": "NIFTY IT",
       "price": 34191.6,
-      "change_pct": -2.71
+      "change_pct": -0.88
     },
     {
       "symbol": "NIFTY AUTO",
       "price": 28700.35,
-      "change_pct": 1.56
+      "change_pct": 1.64
     },
     {
       "symbol": "NIFTY FMCG",
       "price": 49150.25,
-      "change_pct": -0.23
+      "change_pct": 0.24
     },
     {
       "symbol": "NIFTY METAL",
       "price": 11642.25,
-      "change_pct": -2.48
+      "change_pct": -0.87
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 47351.58,
-      "change_pct": 1.01
+      "price": 47403.05,
+      "change_pct": 1.12
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1455.18,
+      "price": 1455.09,
       "change_pct": 0.49
     }
   ],
