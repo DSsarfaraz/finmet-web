@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T20:18:08.423Z",
+  "updated_at": "2026-12-12T01:56:18.785Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
@@ -13,20 +13,20 @@
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 76.98,
-      "change_pct": -6.02,
+      "value": 76.95,
+      "change_pct": -6.06,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 111021,
-      "change_pct": -0.14,
+      "value": 111404,
+      "change_pct": 0.2,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3740.5,
-      "change_pct": -0.14,
+      "value": 3753.4,
+      "change_pct": 0.2,
       "unit": "USD/oz"
     }
   },
@@ -72,13 +72,13 @@
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 46472.28,
-      "change_pct": -0.86
+      "price": 47351.58,
+      "change_pct": 1.01
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1435.91,
-      "change_pct": -0.84
+      "price": 1455.18,
+      "change_pct": 0.49
     }
   ],
   "news": {
