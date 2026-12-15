@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-15T07:44:01.629Z",
+  "updated_at": "2026-12-15T23:56:50.354Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25969.2,
-      "change_pct": 0.15
+      "value": 25900.6,
+      "change_pct": -0.08
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 84552.61,
-      "change_pct": -0.06
+      "value": 84489.31,
+      "change_pct": -0.14
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 77.78,
-      "change_pct": 0.34,
+      "value": 75.89,
+      "change_pct": -2.1,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 110308,
-      "change_pct": 0.98,
+      "value": 109941,
+      "change_pct": 0.76,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3725.6,
-      "change_pct": 0.98,
+      "value": 3717.7,
+      "change_pct": 0.76,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22827.75,
-      "change_pct": 0.01
+      "price": 22826.25,
+      "change_pct": 0.04
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19835.05,
-      "change_pct": 0
+      "price": 19825.35,
+      "change_pct": -0.05
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 64229.1,
-      "change_pct": -0.25
+      "price": 64081.75,
+      "change_pct": -0.73
     },
     {
       "symbol": "NIFTY IT",
-      "price": 34197.75,
-      "change_pct": 0.77
+      "price": 33867.05,
+      "change_pct": -0.95
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 29004.9,
-      "change_pct": 1.15
+      "price": 28906.65,
+      "change_pct": 0.72
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48629.05,
-      "change_pct": -0.35
+      "price": 48576.3,
+      "change_pct": -1.17
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11705.25,
-      "change_pct": 0.25
+      "price": 11640.1,
+      "change_pct": -0.02
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 44319.14,
-      "change_pct": -3.01
+      "price": 44313.8,
+      "change_pct": -3.03
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1369.38,
-      "change_pct": -1.02
+      "price": 1381.68,
+      "change_pct": -0.13
     }
   ],
   "news": {
@@ -87,16 +87,22 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
+            "title": "India’s rate swaps signal traders see end to RBI’s hiking cycle",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-rate-swaps-signal-traders-see-end-to-rbi-s-hiking-cycle",
+            "published_at": "2026-12-14T02:46:51Z"
+          },
+          {
+            "title": "From ‘Sell America’ fears to a dollar rally: What has changed?",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar",
+            "published_at": "2026-12-14T00:50:01Z"
+          },
+          {
             "title": "Wall Street’s great money machine cracks as Fed turns the screws",
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-11/wall-street-s-great-money-machine-cracks-as-fed-turns-the-screws",
             "published_at": "2026-12-12T14:24:23Z"
-          },
-          {
-            "title": "RBI seeks tighter scrutiny of shadow lenders’ owners, trusts",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-10/india-seeks-tighter-scrutiny-of-shadow-lenders-owners-trusts",
-            "published_at": "2026-12-11T04:13:51Z"
           }
         ]
       },
@@ -118,22 +124,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "India's stock returns tell little about how its economy compares with China",
+            "title": "New forex rules may push dollar demand to spot mkt, add pressure on rupee",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/opinion/columns/india-s-stock-returns-tell-little-about-how-its-economy-compares-with-china-126121300897_1.html",
-            "published_at": "2026-12-13T17:04:51Z"
+            "url": "https://www.business-standard.com/finance/news/new-forex-rules-may-push-dollar-demand-to-spot-mkt-add-pressure-on-rupee-126121401534_1.html",
+            "published_at": "2026-12-14T17:27:24Z"
           },
           {
-            "title": "RBI should weigh cooperative principles before licensing more urban banks",
+            "title": "Rising retail credit and weak wages pose risks to India's economic rebound",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/opinion/columns/rbi-should-weigh-cooperative-principles-before-licensing-more-urban-banks-126121300894_1.html",
-            "published_at": "2026-12-13T16:59:20Z"
+            "url": "https://www.business-standard.com/opinion/columns/rising-retail-credit-and-weak-wages-pose-risks-to-india-s-economic-rebound-126121401454_1.html",
+            "published_at": "2026-12-14T16:35:25Z"
           },
           {
-            "title": "RBI's rupee measures dominate Sanjay Malhotra's 2-year governorship",
+            "title": "RBI's AI guidance puts banks' oversight and customer protection in focus",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/rbi-s-rupee-measures-dominate-sanjay-malhotra-s-2-year-governorship-126121300490_1.html",
-            "published_at": "2026-12-13T10:46:30Z"
+            "url": "https://www.business-standard.com/opinion/editorial/rbi-s-ai-guidance-puts-banks-oversight-and-customer-protection-in-focus-126121401420_1.html",
+            "published_at": "2026-12-14T16:15:29Z"
           }
         ]
       },
@@ -141,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Can your ‘safe’ debt mutual funds lose money? 5 risks investors must know before investing their hard-earned savings",
+            "title": "Sebi to not challenge SAT relief to Jane Street in market manipulation case",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/can-your-safe-debt-mutual-funds-lose-money-5-risks-investors-must-know-before-investing-their-hard-earned-savings-11797184037020.html",
-            "published_at": "2026-12-13T18:00:42Z"
+            "url": "https://www.livemint.com/companies/news/sebi-to-not-challenge-sat-relief-to-jane-street-in-market-manipulation-case-11797249029959.html",
+            "published_at": "2026-12-14T12:53:02Z"
           },
           {
-            "title": "Gold price prediction: 24K gold in India may average ₹1.38 lakh in 2027 and rise to ₹1.74 lakh by 2030",
+            "title": "Warren Buffett’s sister Doris lost her $12M fortune in 1987 crash. Why Oracle of Omaha refused to pay her $2M debt",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-prediction-24k-gold-in-india-may-average-1-38-lakh-in-2027-and-rise-to-1-74-lakh-by-2030-11797174657918.html",
-            "published_at": "2026-12-13T16:02:16Z"
+            "url": "https://www.livemint.com/companies/people/warren-buffett-s-sister-doris-lost-her-12m-fortune-in-1987-crash-why-oracle-of-omaha-refused-to-pay-her-2m-debt-11797248081536.html",
+            "published_at": "2026-12-14T12:11:12Z"
           },
           {
-            "title": "Pledged your gold for a loan? Falling prices and rising defaults put thousands of borrowers' family jewellery at risk",
+            "title": "NBFCs hike FD rates after RBI repo rate increase: Bajaj Finance, Shriram Finance offer up to 8.95%- Check latest offers",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/pledged-your-gold-for-a-loan-falling-prices-and-rising-defaults-put-thousands-of-borrowers-family-jewellery-at-risk-11797171324415.html",
-            "published_at": "2026-12-13T14:52:43Z"
+            "url": "https://www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
+            "published_at": "2026-12-14T11:20:47Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "FII",
+        "symbol": "PSB",
         "cap": "Large/Mid Cap",
-        "title": "Stock market outlook: Inflation data, crude oil and FII flows to guide markets this week",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/stock-market-outlook-inflation-data-crude-oil-and-fii-flows-to-guide-markets-this-week/articleshow/136700972.cms"
+        "title": "PSB, some private bank stocks feel the heat of SC judgment on pension updation",
+        "url": "https://www.thehindubusinessline.com/markets/psb-some-private-bankstocks-feel-the-heat-of-sc-judgment-on-pension-updation/article71814544.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Stock markets to track inflation data, oil prices, trading activity of foreign investors: Analysts",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets-to-track-inflation-data-oil-prices-trading-activity-of-foreign-investors-analysts/article71810451.ece"
+        "title": "Dangote Refinery lists on Botswana exchange, draws P151.75m subscriptions",
+        "url": "https://punchng.com/dangote-refinery-lists-on-botswana-exchange-draws-p151-75m-subscriptions/"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "8 IPOs to hit primary market next week; Carlsberg India, SvatantraMicrofin among key issues",
-        "url": "https://www.thehindubusinessline.com/markets/8-ipos-to-hit-primary-market-next-week-carlsberg-india-svatantramicrofin-among-key-issues/article71810397.ece"
+        "title": "‘Our country needs airlines’: Government wants SpiceJet to revive, will offer support, says aviation minister",
+        "url": "https://timesofindia.indiatimes.com/business/india-business/our-country-needs-airlines-government-wants-spicejet-to-revive-will-offer-support-says-aviation-minister/articleshow/136729140.cms"
+      },
+      {
+        "symbol": "SAT",
+        "cap": "Large/Mid Cap",
+        "title": "Sebi to not challenge SAT relief to Jane Street in market manipulation case",
+        "url": "https://www.livemint.com/companies/news/sebi-to-not-challenge-sat-relief-to-jane-street-in-market-manipulation-case-11797249029959.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Eight IPOs, including Carlsberg, Svatantra Microfin, to open next week",
-        "url": "https://www.business-standard.com/markets/ipo/eight-ipos-including-carlsberg-svatantra-microfin-to-open-next-week-126121300415_1.html"
-      },
-      {
-        "symbol": "CPI",
-        "cap": "Large/Mid Cap",
-        "title": "CPI, WPI inflation, crude oil prices, FII flows to guide markets this week",
-        "url": "https://www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html"
+        "title": "PI Industries among 13 stocks that hit 52-week low and slipped up to 22% in a month",
+        "url": "https://m.economictimes.com/markets/stocks/news/pi-industries-among-13-stocks-that-hit-52-week-low-and-slipped-up-to-22-in-a-month/fresh-lows/slideshow/136728836.cms"
       }
     ]
   }
