@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-15T23:56:50.354Z",
+  "updated_at": "2026-12-16T03:57:35.837Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25900.6,
-      "change_pct": -0.08
+      "value": 25835.7,
+      "change_pct": -0.37
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 84489.31,
-      "change_pct": -0.14
+      "value": 84124.57,
+      "change_pct": -0.57
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 75.89,
-      "change_pct": -2.1,
+      "value": 76.64,
+      "change_pct": 0.74,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109941,
-      "change_pct": 0.76,
+      "value": 109669,
+      "change_pct": -0.89,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3717.7,
-      "change_pct": 0.76,
+      "value": 3704.7,
+      "change_pct": -0.89,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22826.25,
-      "change_pct": 0.04
+      "price": 22803.15,
+      "change_pct": -0.1
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19825.35,
+      "price": 19815.9,
       "change_pct": -0.05
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 64081.75,
-      "change_pct": -0.73
+      "price": 63774.25,
+      "change_pct": -0.96
     },
     {
       "symbol": "NIFTY IT",
-      "price": 33867.05,
-      "change_pct": -0.95
+      "price": 33403.55,
+      "change_pct": -1.57
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28906.65,
-      "change_pct": 0.72
+      "price": 28763.35,
+      "change_pct": 0.31
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48576.3,
-      "change_pct": -1.17
+      "price": 48595.45,
+      "change_pct": -0.42
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11640.1,
-      "change_pct": -0.02
+      "price": 11751.45,
+      "change_pct": 0.64
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 44313.8,
-      "change_pct": -3.03
+      "price": 44770.5,
+      "change_pct": -2.03
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1381.68,
-      "change_pct": -0.13
+      "price": 1400.85,
+      "change_pct": 1.26
     }
   ],
   "news": {
