@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-16T04:46:21.469Z",
+  "updated_at": "2026-12-16T14:58:34.707Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25756.4,
-      "change_pct": -0.68
+      "value": 25666.7,
+      "change_pct": -0.9
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83879.3,
-      "change_pct": -0.85
+      "value": 83528.36,
+      "change_pct": -1.1
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 76.61,
-      "change_pct": 0.7,
+      "value": 77.9,
+      "change_pct": 2.39,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109844,
-      "change_pct": -0.79,
+      "value": 108447,
+      "change_pct": -2,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3708.6,
-      "change_pct": -0.79,
+      "value": 3663.2,
+      "change_pct": -2,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22695.5,
-      "change_pct": -0.57
+      "price": 22660.15,
+      "change_pct": -0.73
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19718.9,
-      "change_pct": -0.54
+      "price": 19659.15,
+      "change_pct": -0.84
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63394.75,
-      "change_pct": -1.55
+      "price": 63250.95,
+      "change_pct": -1.3
     },
     {
       "symbol": "NIFTY IT",
-      "price": 33083.3,
-      "change_pct": -2.52
+      "price": 32949.8,
+      "change_pct": -2.71
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28639.45,
-      "change_pct": -0.13
+      "price": 28539.8,
+      "change_pct": -1.27
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48524.55,
-      "change_pct": -0.57
+      "price": 48712.3,
+      "change_pct": 0.28
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11730,
-      "change_pct": 0.46
+      "price": 11647,
+      "change_pct": 0.06
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 44895.95,
-      "change_pct": -1.75
+      "price": 43342.86,
+      "change_pct": -2.02
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1403.87,
-      "change_pct": 1.48
+      "price": 1337,
+      "change_pct": -3.09
     }
   ],
   "news": {
@@ -86,6 +86,12 @@
       {
         "outlet": "bloomberg.com",
         "articles": [
+          {
+            "title": "OpenAI taps Chinese ad firms to boost revenue ahead of IPO",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-15/openai-taps-chinese-ad-firms-to-boost-revenue-ahead-of-ipo",
+            "published_at": "2026-12-15T10:14:08Z"
+          },
           {
             "title": "India’s rate swaps signal traders see end to RBI’s hiking cycle",
             "source": "Bloomberg",
@@ -97,12 +103,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar",
             "published_at": "2026-12-14T00:50:01Z"
-          },
-          {
-            "title": "Wall Street’s great money machine cracks as Fed turns the screws",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-11/wall-street-s-great-money-machine-cracks-as-fed-turns-the-screws",
-            "published_at": "2026-12-12T14:24:23Z"
           }
         ]
       },
@@ -124,22 +124,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "New forex rules may push dollar demand to spot mkt, add pressure on rupee",
+            "title": "Corporate bond issuances set to surge in Q4 as firms seek cheaper funds",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/new-forex-rules-may-push-dollar-demand-to-spot-mkt-add-pressure-on-rupee-126121401534_1.html",
-            "published_at": "2026-12-14T17:27:24Z"
+            "url": "https://www.business-standard.com/finance/news/corporate-bond-issuances-set-to-surge-in-q4-as-firms-seek-cheaper-funds-126121501250_1.html",
+            "published_at": "2026-12-15T13:44:08Z"
           },
           {
-            "title": "Rising retail credit and weak wages pose risks to India's economic rebound",
+            "title": "Rupee settles at 92/$, highest since March 10, on India-US interim deal",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/opinion/columns/rising-retail-credit-and-weak-wages-pose-risks-to-india-s-economic-rebound-126121401454_1.html",
-            "published_at": "2026-12-14T16:35:25Z"
+            "url": "https://www.business-standard.com/finance/news/rupee-settles-at-92-highest-since-march-10-on-india-us-interim-deal-126121501142_1.html",
+            "published_at": "2026-12-15T13:04:41Z"
           },
           {
-            "title": "RBI's AI guidance puts banks' oversight and customer protection in focus",
+            "title": "Nifty seen at 28,980 by December 2027, gold at $4,450 an ounce: Kotak Neo",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/opinion/editorial/rbi-s-ai-guidance-puts-banks-oversight-and-customer-protection-in-focus-126121401420_1.html",
-            "published_at": "2026-12-14T16:15:29Z"
+            "url": "https://www.business-standard.com/markets/news/nifty-seen-at-28-980-by-december-2027-gold-at-4-450-an-ounce-kotak-neo-126121500967_1.html",
+            "published_at": "2026-12-15T11:49:28Z"
           }
         ]
       },
@@ -147,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Sebi to not challenge SAT relief to Jane Street in market manipulation case",
+            "title": "How the gold loan boom turned into auction notices. What borrowers can do about it",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/sebi-to-not-challenge-sat-relief-to-jane-street-in-market-manipulation-case-11797249029959.html",
-            "published_at": "2026-12-14T12:53:02Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-loan-boom-auction-notices-borrowers-11797318039671.html",
+            "published_at": "2026-12-15T10:52:56Z"
           },
           {
-            "title": "Warren Buffett’s sister Doris lost her $12M fortune in 1987 crash. Why Oracle of Omaha refused to pay her $2M debt",
+            "title": "Mutual funds reshuffle portfolios: Which large-, mid-, small-cap stocks did fund managers buy and sell in November 2026?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/people/warren-buffett-s-sister-doris-lost-her-12m-fortune-in-1987-crash-why-oracle-of-omaha-refused-to-pay-her-2m-debt-11797248081536.html",
-            "published_at": "2026-12-14T12:11:12Z"
+            "url": "https://www.livemint.com/money/personal-finance/mutual-funds-reshuffle-portfolios-which-large-mid-small-cap-stocks-did-fund-managers-buy-and-sell-in-november-2026-11797327839622.html",
+            "published_at": "2026-12-15T10:21:10Z"
           },
           {
-            "title": "NBFCs hike FD rates after RBI repo rate increase: Bajaj Finance, Shriram Finance offer up to 8.95%- Check latest offers",
+            "title": "How dividend-yield funds can help steady your equity portfolio",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/nbfcs-hike-fd-rates-after-rbi-repo-rate-increase-bajaj-finance-shriram-finance-offer-up-to-8-95-check-latest-offers-11797243825293.html",
-            "published_at": "2026-12-14T11:20:47Z"
+            "url": "https://www.livemint.com/money/personal-finance/how-dividend-yield-funds-can-help-steady-your-equity-portfolio-11797318320922.html",
+            "published_at": "2026-12-15T09:52:29Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "PSB",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "PSB, some private bank stocks feel the heat of SC judgment on pension updation",
-        "url": "https://www.thehindubusinessline.com/markets/psb-some-private-bankstocks-feel-the-heat-of-sc-judgment-on-pension-updation/article71814544.ece"
+        "title": "SpiceJet extends suspension of scheduled flights until December 31",
+        "url": "https://www.business-standard.com/industry/aviation/spicejet-extends-suspension-of-scheduled-flights-until-december-31-126121501259_1.html"
+      },
+      {
+        "symbol": "NDR",
+        "cap": "Large/Mid Cap",
+        "title": "NDR InvIT Trust fixes IPO price band at Rs 144-145 per unit; Rs 750 crore issue to open on Dec 18",
+        "url": "https://m.economictimes.com/markets/stocks/news/ndr-invit-trust-fixes-ipo-price-band-at-rs-144-145-per-unit-rs-750-crore-issue-to-open-on-dec-18/articleshow/136759921.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Dangote Refinery lists on Botswana exchange, draws P151.75m subscriptions",
-        "url": "https://punchng.com/dangote-refinery-lists-on-botswana-exchange-draws-p151-75m-subscriptions/"
+        "title": "Securities Appellate Tribunal rejects SpiceJet’s plea to lift stock trading suspension",
+        "url": "https://www.thehindubusinessline.com/economy/logistics/securities-appellate-tribunal-rejects-spicejets-plea-to-lift-stock-trading-suspension/article71818194.ece"
       },
       {
-        "symbol": "NEWS",
+        "symbol": "ABC",
         "cap": "Large/Mid Cap",
-        "title": "‘Our country needs airlines’: Government wants SpiceJet to revive, will offer support, says aviation minister",
-        "url": "https://timesofindia.indiatimes.com/business/india-business/our-country-needs-airlines-government-wants-spicejet-to-revive-will-offer-support-says-aviation-minister/articleshow/136729140.cms"
+        "title": "ABC Bank receivership spares Uganda subsidiary and NSE stockbroking business | The Eastleigh Voice",
+        "url": "https://eastleighvoice.co.ke/business/435204/abc-bank-receivership-spares-uganda-subsidiary-and-nse-stockbroking-business"
       },
       {
-        "symbol": "SAT",
+        "symbol": "IPO",
         "cap": "Large/Mid Cap",
-        "title": "Sebi to not challenge SAT relief to Jane Street in market manipulation case",
-        "url": "https://www.livemint.com/companies/news/sebi-to-not-challenge-sat-relief-to-jane-street-in-market-manipulation-case-11797249029959.html"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "PI Industries among 13 stocks that hit 52-week low and slipped up to 22% in a month",
-        "url": "https://m.economictimes.com/markets/stocks/news/pi-industries-among-13-stocks-that-hit-52-week-low-and-slipped-up-to-22-in-a-month/fresh-lows/slideshow/136728836.cms"
+        "title": "Svatantra Microfin's Rs 2,115 crore IPO opens on December 16. 7 key things to know",
+        "url": "https://m.economictimes.com/markets/stocks/news/svatantra-microfins-rs-2115-crore-ipo-opens-on-december-16-7-key-things-to-know/ipo-overview/slideshow/136758019.cms"
       }
     ]
   }
