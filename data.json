@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-17T16:39:53.226Z",
+  "updated_at": "2026-12-18T10:11:41.005Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25660.25,
-      "change_pct": -0.03
+      "value": 25728.55,
+      "change_pct": 0.27
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83527.41,
-      "change_pct": -0.01
+      "value": 83903.62,
+      "change_pct": 0.38
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.87,
-      "change_pct": 3.23,
+      "value": 80.42,
+      "change_pct": -1.34,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 109612,
-      "change_pct": 1.53,
+      "value": 108887,
+      "change_pct": -1.76,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3694.4,
-      "change_pct": 1.53,
+      "value": 3668.9,
+      "change_pct": -1.76,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22724,
-      "change_pct": 0.28
+      "price": 22859.25,
+      "change_pct": 0.6
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19839.15,
-      "change_pct": 0.92
+      "price": 20004.2,
+      "change_pct": 0.83
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63579.75,
+      "price": 63909.6,
       "change_pct": 0.52
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32258.3,
-      "change_pct": -2.1
+      "price": 32692.7,
+      "change_pct": 1.35
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28436.25,
-      "change_pct": -0.36
+      "price": 28396.55,
+      "change_pct": -0.14
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48883.05,
-      "change_pct": 0.35
+      "price": 49103.9,
+      "change_pct": 0.45
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11590.85,
-      "change_pct": -0.48
+      "price": 11638.2,
+      "change_pct": 0.41
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 45617.71,
-      "change_pct": 3.7
+      "price": 44184.84,
+      "change_pct": -1.31
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1465.51,
-      "change_pct": 7.85
+      "price": 1421.47,
+      "change_pct": -0.96
     }
   ],
   "news": {
@@ -97,12 +97,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-15/openai-taps-chinese-ad-firms-to-boost-revenue-ahead-of-ipo",
             "published_at": "2026-12-15T10:14:08Z"
-          },
-          {
-            "title": "India’s rate swaps signal traders see end to RBI’s hiking cycle",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-rate-swaps-signal-traders-see-end-to-rbi-s-hiking-cycle",
-            "published_at": "2026-12-14T02:46:51Z"
           }
         ]
       },
@@ -118,35 +112,28 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": [
-          {
-            "title": "PepsiCo, Coca-Cola, Cadbury & other global confectionery giants rally against govt's near-school food curbs",
-            "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/industry/cons-products/food/global-confectionery-cola-giants-rally-against-govts-near-school-food-curbs-pepsico-coca-cola-mentos-mondelez-snickers-maker-mars/articleshow/136786358.cms",
-            "published_at": "2026-12-16T10:28:19Z"
-          }
-        ]
+        "articles": []
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "India should not legalise crypto yet, says parliamentary panel chief",
+            "title": "Quick Heal zooms 115% in 2 weeks; Greaves Cotton soars 113% in 8 weeks",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/cryptocurrency/india-should-not-legalise-crypto-yet-says-parliamentary-panel-chief-126121600725_1.html",
-            "published_at": "2026-12-16T10:06:34Z"
+            "url": "https://www.business-standard.com/markets/news/buzzing-stocks-quick-heal-zooms-115-in-2-weeks-greaves-cotton-soars-113-in-8-weeks-126121700680_1.html",
+            "published_at": "2026-12-17T10:06:52Z"
           },
           {
-            "title": "Jai Balaji Inds jumps 21% on ₹10K-cr MoU with Maha govt for steel plant",
+            "title": "Poonawalla Fincorp jumps 3% to 52-week high after Jefferies raises target",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/jai-balaji-inds-jumps-21-on-10k-cr-mou-with-maha-govt-for-steel-plant-126121600688_1.html",
-            "published_at": "2026-12-16T09:36:22Z"
+            "url": "https://www.business-standard.com/markets/news/poonawalla-fincorp-share-price-jumps-3-to-52-week-high-after-jefferies-raises-target-126121700605_1.html",
+            "published_at": "2026-12-17T09:11:27Z"
           },
           {
-            "title": "25 BSE 500 stocks hit 52-week lows: Jio Platforms, ONGC, Kaynes, JSW Dulux",
+            "title": "Zydus Lifesciences surges 8% on huge volumes; here's why",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/ongc-jio-platforms-kaynes-jsw-dulux-25-bse-500-stocks-hit-52-week-lows-on-wednesday-126121600631_1.html",
-            "published_at": "2026-12-16T09:17:10Z"
+            "url": "https://www.business-standard.com/markets/news/zydus-lifesciences-surges-8-on-huge-volumes-here-s-why-126121700577_1.html",
+            "published_at": "2026-12-17T08:59:45Z"
           }
         ]
       },
@@ -154,22 +141,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Looking for best FD and RD rates? This fintech platform brings multiple bank and NBFC deposit options under one roof",
+            "title": "Shriram Finance vs Bajaj Finance FD: Interest rate hiked — Check money gains on ₹1 lakh, ₹3 lakh and ₹5 lakh deposits",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/looking-for-best-fd-and-rd-rates-this-fintech-platform-brings-multiple-bank-and-nbfc-deposit-options-under-one-roof-11797413186968.html",
-            "published_at": "2026-12-16T10:07:34Z"
+            "url": "https://www.livemint.com/money/shriram-vs-bajaj-finance-fd-interest-rates-hiked-check-calculate-money-gains-rs-1-lakh-3-lakh-and-5-lakh-fixed-deposits-11797494376181.html",
+            "published_at": "2026-12-17T09:56:25Z"
           },
           {
-            "title": "India-US trade deal: Which equity and sectoral mutual fund categories could deliver big money gains? Experts weigh in",
+            "title": "Investing in equity mutual funds – 5 vs 10 years: Which is the best long-term investment horizon for better returns?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/indiaus-trade-deal-which-equity-and-sectoral-mutual-fund-categories-could-deliver-big-money-gains-experts-weigh-in-11797409025614.html",
-            "published_at": "2026-12-16T09:21:04Z"
+            "url": "https://www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
+            "published_at": "2026-12-17T09:30:23Z"
           },
           {
-            "title": "AI-driven attacks push companies towards longer cybersecurity contracts",
+            "title": "A rising market isn't always good news for investors. Here's why",
             "source": "Livemint",
-            "url": "https://www.livemint.com/industry/india-cybersecurity-startups-long-term-contracts-11797405105656.html",
-            "published_at": "2026-12-16T09:10:03Z"
+            "url": "https://www.livemint.com/money/personal-finance/sip-investors-why-falling-markets-can-be-good-for-buyers-11796905630749.html",
+            "published_at": "2026-12-17T09:14:49Z"
           }
         ]
       }
@@ -178,32 +165,32 @@
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Jai Balaji Inds jumps 21% on ₹10K-cr MoU with Maha govt for steel plant",
-        "url": "https://www.business-standard.com/markets/news/jai-balaji-inds-jumps-21-on-10k-cr-mou-with-maha-govt-for-steel-plant-126121600688_1.html"
+        "title": "Quick Heal zooms 115% in 2 weeks; Greaves Cotton soars 113% in 8 weeks",
+        "url": "https://www.business-standard.com/markets/news/buzzing-stocks-quick-heal-zooms-115-in-2-weeks-greaves-cotton-soars-113-in-8-weeks-126121700680_1.html"
       },
       {
-        "symbol": "BSE",
+        "symbol": "USFDA",
         "cap": "Large/Mid Cap",
-        "title": "25 BSE 500 stocks hit 52-week lows: Jio Platforms, ONGC, Kaynes, JSW Dulux",
-        "url": "https://www.business-standard.com/markets/news/ongc-jio-platforms-kaynes-jsw-dulux-25-bse-500-stocks-hit-52-week-lows-on-wednesday-126121600631_1.html"
+        "title": "Glenmark arm receives USFDA 'Study May Proceed' notification for cancer drug ISB 2301",
+        "url": "https://www.thehindubusinessline.com/companies/glenmark-arm-receives-usfda-study-may-proceed-notification-for-cancer-drug-isb-2301/article71826452.ece"
       },
       {
-        "symbol": "NEWS",
+        "symbol": "USFDA",
         "cap": "Large/Mid Cap",
-        "title": "Bengaluru returns to municipal bond market after 29 years; ₹200-crore issue to list today",
-        "url": "https://www.thehindubusinessline.com/markets/bengaluru-returns-to-municipal-bond-market-after-29-years-200-crore-issue-to-list-today/article71821721.ece"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "Sensex tanks 880 pts intraday, Nifty below 25,700: Top factors behind fall",
-        "url": "https://www.business-standard.com/markets/news/sensex-tanks-880-pts-intraday-nifty-below-25-700-top-factors-behind-fall-126121600518_1.html"
+        "title": "Glenmark arm receives USFDA 'Study May Proceed' notification for cancer drug ISB 2301",
+        "url": "https://m.economictimes.com/industry/healthcare/biotech/pharmaceuticals/glenmark-arm-receives-usfda-study-may-proceed-notification-for-cancer-drug-isb-2301/articleshow/136816418.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "L&T exits Hyderabad Metro Rail as Telangana government acquires entire stake",
-        "url": "https://www.thehindubusinessline.com/economy/logistics/lt-exits-hyderabad-metro-rail-as-telangana-government-acquires-entire-stake/article71821462.ece"
+        "title": "Zydus Lifesciences shares rally over 8% to hit 52-week high on Health Canada nod for Keytruda biosimilar review",
+        "url": "https://m.economictimes.com/markets/stocks/news/zydus-lifesciences-shares-rally-over-8-to-hit-52-week-high-on-health-canada-nod-for-keytruda-biosimilar-review/articleshow/136815996.cms"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Poonawalla Fincorp jumps 3% to 52-week high after Jefferies raises target",
+        "url": "https://www.business-standard.com/markets/news/poonawalla-fincorp-share-price-jumps-3-to-52-week-high-after-jefferies-raises-target-126121700605_1.html"
       }
     ]
   }
