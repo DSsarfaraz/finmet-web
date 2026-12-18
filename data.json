@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:22:28.104Z",
+  "updated_at": "2026-12-18T16:20:34.405Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
@@ -13,28 +13,28 @@
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81.12,
-      "change_pct": -0.48,
+      "value": 81.26,
+      "change_pct": -0.31,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108460,
-      "change_pct": -2.13,
+      "value": 108540,
+      "change_pct": -2.06,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3655.1,
-      "change_pct": -2.13,
+      "value": 3657.8,
+      "change_pct": -2.06,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22859.25,
-      "change_pct": 0.6
+      "price": 22724,
+      "change_pct": 0.28
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
@@ -55,30 +55,30 @@
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28396.55,
-      "change_pct": -0.14
+      "price": 28436.2,
+      "change_pct": -0.36
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 49103.9,
-      "change_pct": 0.45
+      "price": 48883.1,
+      "change_pct": 0.35
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11638.2,
-      "change_pct": 0.41
+      "price": 11590.8,
+      "change_pct": -0.48
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 45109.33,
-      "change_pct": 0.75
+      "price": 45236.34,
+      "change_pct": 1.04
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1475.6,
-      "change_pct": 2.81
+      "price": 1489.78,
+      "change_pct": 3.8
     }
   ],
   "news": {
