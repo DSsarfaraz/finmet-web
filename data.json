@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-18T16:20:34.405Z",
+  "updated_at": "2026-12-21T11:22:39.390Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25728.55,
-      "change_pct": 0.27
+      "value": 25562.55,
+      "change_pct": -0.65
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 83912.12,
-      "change_pct": 0.39
+      "value": 83277.82,
+      "change_pct": -0.45
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81.26,
-      "change_pct": -0.31,
+      "value": 80.85,
+      "change_pct": -0.49,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108540,
-      "change_pct": -2.06,
+      "value": 108836,
+      "change_pct": -0.35,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3657.8,
-      "change_pct": -2.06,
+      "value": 3665.2,
+      "change_pct": -0.35,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22724,
-      "change_pct": 0.28
+      "price": 22563.3,
+      "change_pct": -1.29
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 20004.2,
-      "change_pct": 0.83
+      "price": 19822.5,
+      "change_pct": -0.91
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63909.6,
-      "change_pct": 0.52
+      "price": 62906.95,
+      "change_pct": -1.57
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32692.7,
-      "change_pct": 1.35
+      "price": 32741.8,
+      "change_pct": 0.15
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28436.2,
-      "change_pct": -0.36
+      "price": 28242.4,
+      "change_pct": -0.54
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48883.1,
-      "change_pct": 0.35
+      "price": 48556.65,
+      "change_pct": -1.11
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11590.8,
-      "change_pct": -0.48
+      "price": 11450.3,
+      "change_pct": -1.61
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 45236.34,
-      "change_pct": 1.04
+      "price": 45207.6,
+      "change_pct": -2.58
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1489.78,
-      "change_pct": 3.8
+      "price": 1493.15,
+      "change_pct": -3.05
     }
   ],
   "news": {
@@ -97,6 +97,12 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-15/openai-taps-chinese-ad-firms-to-boost-revenue-ahead-of-ipo",
             "published_at": "2026-12-15T10:14:08Z"
+          },
+          {
+            "title": "India’s rate swaps signal traders see end to RBI’s hiking cycle",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-rate-swaps-signal-traders-see-end-to-rbi-s-hiking-cycle",
+            "published_at": "2026-12-14T02:46:51Z"
           }
         ]
       },
@@ -118,22 +124,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Quick Heal zooms 115% in 2 weeks; Greaves Cotton soars 113% in 8 weeks",
+            "title": "Mutual funds add ₹8.65 trn in 2026, eye ₹100 trn in assets next year",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/buzzing-stocks-quick-heal-zooms-115-in-2-weeks-greaves-cotton-soars-113-in-8-weeks-126121700680_1.html",
-            "published_at": "2026-12-17T10:06:52Z"
+            "url": "https://www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html",
+            "published_at": "2026-12-20T10:08:51Z"
           },
           {
-            "title": "Poonawalla Fincorp jumps 3% to 52-week high after Jefferies raises target",
+            "title": "PSU banks' profit set to top ₹2 trillion in FY27 on record earnings",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/poonawalla-fincorp-share-price-jumps-3-to-52-week-high-after-jefferies-raises-target-126121700605_1.html",
-            "published_at": "2026-12-17T09:11:27Z"
+            "url": "https://www.business-standard.com/companies/news/psu-banks-profit-set-to-top-2-trillion-in-fy27-on-record-earnings-126122000339_1.html",
+            "published_at": "2026-12-20T09:20:28Z"
           },
           {
-            "title": "Zydus Lifesciences surges 8% on huge volumes; here's why",
+            "title": "Oil, FII trading, US GDP, inflation data likely to drive market this week",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/zydus-lifesciences-surges-8-on-huge-volumes-here-s-why-126121700577_1.html",
-            "published_at": "2026-12-17T08:59:45Z"
+            "url": "https://www.business-standard.com/markets/stock-market-news/oil-fii-trading-us-gdp-inflation-data-likely-to-drive-market-this-week-126122000320_1.html",
+            "published_at": "2026-12-20T09:06:30Z"
           }
         ]
       },
@@ -141,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Shriram Finance vs Bajaj Finance FD: Interest rate hiked — Check money gains on ₹1 lakh, ₹3 lakh and ₹5 lakh deposits",
+            "title": "FD vs Debt Mutual Funds vs Gold vs Savings Account: Where would ₹1 lakh have earned the highest returns in 2026?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/shriram-vs-bajaj-finance-fd-interest-rates-hiked-check-calculate-money-gains-rs-1-lakh-3-lakh-and-5-lakh-fixed-deposits-11797494376181.html",
-            "published_at": "2026-12-17T09:56:25Z"
+            "url": "https://www.livemint.com/money/personal-finance/fd-vs-debt-mutual-funds-vs-gold-vs-savings-account-where-would-rs-1-lakh-have-earned-the-highest-returns-in-2026-11797763461417.html",
+            "published_at": "2026-12-20T11:15:28Z"
           },
           {
-            "title": "Investing in equity mutual funds – 5 vs 10 years: Which is the best long-term investment horizon for better returns?",
+            "title": "Suryoday Small Finance Bank FD rates: Earn up to 8.25% on 5-year deposits; Here’s how much ₹1 lakh grows to",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/investing-in-equity-mutual-funds-5-vs-10-years-which-is-the-best-long-term-investment-horizon-for-better-returns-11797497838517.html",
-            "published_at": "2026-12-17T09:30:23Z"
+            "url": "https://www.livemint.com/money/personal-finance/suryoday-small-finance-bank-fd-rates-earn-up-to-8-25-on-5-year-deposits-here-s-how-much-1-lakh-grows-to-11797763360188.html",
+            "published_at": "2026-12-20T10:59:50Z"
           },
           {
-            "title": "A rising market isn't always good news for investors. Here's why",
+            "title": "Want to invest abroad? Overseas Fund of Funds saw nearly 11% CAGR over 5 years: ICRA lists top 10 performing FoF schemes",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/sip-investors-why-falling-markets-can-be-good-for-buyers-11796905630749.html",
-            "published_at": "2026-12-17T09:14:49Z"
+            "url": "https://www.livemint.com/money/want-to-invest-abroad-overseas-fund-of-funds-saw-nearly-11-pc-cagr-over-5-years-icra-lists-top-10-performing-fof-schemes-11797754605083.html",
+            "published_at": "2026-12-20T09:52:13Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NEWS",
+        "symbol": "FII",
         "cap": "Large/Mid Cap",
-        "title": "Quick Heal zooms 115% in 2 weeks; Greaves Cotton soars 113% in 8 weeks",
-        "url": "https://www.business-standard.com/markets/news/buzzing-stocks-quick-heal-zooms-115-in-2-weeks-greaves-cotton-soars-113-in-8-weeks-126121700680_1.html"
+        "title": "Oil, FII trading activity, US GDP, inflation data key market drivers next week: Analysts",
+        "url": "https://www.thehindubusinessline.com/markets/oil-fii-trading-activity-us-gdp-inflation-data-key-market-drivers-next-week-analysts/article71837801.ece"
       },
       {
-        "symbol": "USFDA",
+        "symbol": "FII",
         "cap": "Large/Mid Cap",
-        "title": "Glenmark arm receives USFDA 'Study May Proceed' notification for cancer drug ISB 2301",
-        "url": "https://www.thehindubusinessline.com/companies/glenmark-arm-receives-usfda-study-may-proceed-notification-for-cancer-drug-isb-2301/article71826452.ece"
+        "title": "Oil, FII trading, US GDP, inflation data likely to drive market this week",
+        "url": "https://www.business-standard.com/markets/stock-market-news/oil-fii-trading-us-gdp-inflation-data-likely-to-drive-market-this-week-126122000320_1.html"
       },
       {
-        "symbol": "USFDA",
+        "symbol": "GAIL",
         "cap": "Large/Mid Cap",
-        "title": "Glenmark arm receives USFDA 'Study May Proceed' notification for cancer drug ISB 2301",
-        "url": "https://m.economictimes.com/industry/healthcare/biotech/pharmaceuticals/glenmark-arm-receives-usfda-study-may-proceed-notification-for-cancer-drug-isb-2301/articleshow/136816418.cms"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "Zydus Lifesciences shares rally over 8% to hit 52-week high on Health Canada nod for Keytruda biosimilar review",
-        "url": "https://m.economictimes.com/markets/stocks/news/zydus-lifesciences-shares-rally-over-8-to-hit-52-week-high-on-health-canada-nod-for-keytruda-biosimilar-review/articleshow/136815996.cms"
+        "title": "Dividends, stock split & bonus issue: GAIL among 3 stocks turning ex-record date this Christmas week. Do you own any?",
+        "url": "https://m.economictimes.com/markets/stocks/news/dividends-stock-split-bonus-issue-gail-among-3-stocks-turning-ex-record-date-this-christmas-week-do-you-own-any/articleshow/136889652.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Poonawalla Fincorp jumps 3% to 52-week high after Jefferies raises target",
-        "url": "https://www.business-standard.com/markets/news/poonawalla-fincorp-share-price-jumps-3-to-52-week-high-after-jefferies-raises-target-126121700605_1.html"
+        "title": "5 penny stocks plunge up to 66% in the last 1 year",
+        "url": "https://m.economictimes.com/markets/stocks/news/5-penny-stocks-plunge-up-to-66-in-the-last-1-year/flashing-red/slideshow/136889633.cms"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Sun Pharma eyes revenue growth, cost synergies after Organon acquisition",
+        "url": "https://www.business-standard.com/markets/stock-market-news/markets-stock-market-sun-pharma-share-price-organon-acquisition-revenue-cost-synergies-126122000055_1.html"
       }
     ]
   }
