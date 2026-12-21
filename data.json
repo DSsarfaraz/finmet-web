@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T18:14:18.010Z",
+  "updated_at": "2026-12-21T19:50:57.741Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
@@ -13,8 +13,8 @@
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81.09,
-      "change_pct": -0.2,
+      "value": 77.73,
+      "change_pct": -1.84,
       "unit": "USD/bbl"
     },
     "gold_inr": {
