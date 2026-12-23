@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-22T17:35:19.655Z",
+  "updated_at": "2026-12-23T11:03:32.807Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25465.2,
-      "change_pct": -0.38
+      "value": 25526,
+      "change_pct": -0.14
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 82756.25,
-      "change_pct": -0.63
+      "value": 82965.33,
+      "change_pct": -0.38
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 84.22,
-      "change_pct": 2.78,
+      "value": 81.66,
+      "change_pct": -3.18,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 107586,
-      "change_pct": -0.8,
+      "value": 108067,
+      "change_pct": 0.36,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3606.7,
-      "change_pct": -0.8,
+      "value": 3620.3,
+      "change_pct": 0.36,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22422.35,
-      "change_pct": -0.62
+      "price": 22502.2,
+      "change_pct": -0.27
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19594.3,
-      "change_pct": -1.15
+      "price": 19832.5,
+      "change_pct": 1.22
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 62739,
-      "change_pct": -0.27
+      "price": 62990.5,
+      "change_pct": 0.13
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32772.1,
-      "change_pct": 0.09
+      "price": 32353.1,
+      "change_pct": -1.19
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28111.3,
-      "change_pct": -0.46
+      "price": 28382.9,
+      "change_pct": 0.5
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48290.85,
-      "change_pct": -0.55
+      "price": 48589.85,
+      "change_pct": 0.07
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11417.95,
-      "change_pct": -0.28
+      "price": 11433.3,
+      "change_pct": -0.15
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 44969.78,
-      "change_pct": -0.03
+      "price": 47174.82,
+      "change_pct": -1.69
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1459.52,
-      "change_pct": -1.76
+      "price": 1515.35,
+      "change_pct": -1.92
     }
   ],
   "news": {
@@ -86,6 +86,12 @@
       {
         "outlet": "bloomberg.com",
         "articles": [
+          {
+            "title": "Akasa Air eyes IPO by 2030, new jet order within two years",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-22/akasa-air-eyes-new-jet-order-within-two-years-india-ipo-by-2030",
+            "published_at": "2026-12-22T02:43:38Z"
+          },
           {
             "title": "Gold steadies as dollar weakens ahead of US inflation data",
             "source": "Bloomberg",
@@ -106,28 +112,41 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": []
+        "articles": [
+          {
+            "title": "No proposal under consideration to disinvest or merge public sector banks: MoS Finance",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/news/politics-and-nation/no-proposal-under-consideration-to-disinvest-or-merge-public-sector-banks-mos-finance/articleshow/136948466.cms",
+            "published_at": "2026-12-22T11:01:32Z"
+          },
+          {
+            "title": "Rupee logs 5th straight session of loss, slips 39 paise to 92.79 as Brent spikes, firm dollar weighs",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/markets/forex/forex-news/rupee-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79-as-brent-spikes-firm-dollar-weighs/articleshow/136948753.cms",
+            "published_at": "2026-12-22T10:52:05Z"
+          }
+        ]
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "BharatPe gets final RBI approval for its payment aggregator business",
+            "title": "Hubtown, Ratnaveer Precision, AGI Infra, Marson freeze at 20% lower circuit",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html",
-            "published_at": "2026-12-21T10:01:43Z"
+            "url": "https://www.business-standard.com/markets/news/hubtown-ratnaveer-precision-agi-infra-marson-freeze-at-20-lower-circuit-126122200595_1.html",
+            "published_at": "2026-12-22T09:20:02Z"
           },
           {
-            "title": "Nifty PSU Bank index tanks 4%; BOI, PNB, UBI, Indian Bank slip up to 6%",
+            "title": "Banks face worst cash crunch since 2010 as liquidity deficit hits ₹3.4 trn",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/nifty-psu-bank-index-tanks-4-boi-pnb-ubi-indian-bank-slip-up-to-6-126122100557_1.html",
-            "published_at": "2026-12-21T09:49:41Z"
+            "url": "https://www.business-standard.com/economy/news/banks-face-worst-cash-crunch-since-2010-as-liquidity-deficit-hits-3-4-trn-126122200621_1.html",
+            "published_at": "2026-12-22T09:19:49Z"
           },
           {
-            "title": "Sensex rejig: Trent gains 3%, Shriram Finance slips post changes",
+            "title": "RBI consults banks on rebuilding FX reserves without hurting rupee",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/sensex-rejig-trent-gains-3-shriram-finance-slips-post-changes-126122100564_1.html",
-            "published_at": "2026-12-21T09:43:16Z"
+            "url": "https://www.business-standard.com/economy/news/rbi-consults-banks-on-rebuilding-fx-reserves-without-hurting-rupee-126122200499_1.html",
+            "published_at": "2026-12-22T08:56:31Z"
           }
         ]
       },
@@ -135,22 +154,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Bank FD vs Post Office TD: Where will your ₹5 lakh investment grow faster? Interest rate comparison",
+            "title": "Bank holidays in 2027: Check full list of RBI holidays next year; see dates and cities wherein branches will be closed",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/bank-fd-vs-post-office-td-where-will-your-rs-5-lakh-investment-grow-faster-interest-rate-comparison-11797849448876.html",
-            "published_at": "2026-12-21T10:52:45Z"
+            "url": "https://www.livemint.com/money/bank-holidays-in-2027-check-full-list-of-rbi-holidays-next-year-see-dates-and-cities-wherein-branches-will-be-closed-11797930581518.html",
+            "published_at": "2026-12-22T10:39:05Z"
           },
           {
-            "title": "Top 5 multi-cap mutual funds that outperformed the category and peers in 2026, with top returns exceeding 20%",
+            "title": "Why payment delays to small firms need to be made visible on balance sheets",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/top-5-multi-cap-mutual-funds-that-outperformed-the-category-and-peers-in-2026-with-top-returns-exceeding-20-11797847681078.html",
-            "published_at": "2026-12-21T10:38:51Z"
+            "url": "https://www.livemint.com/opinion/online-views/why-payment-delays-to-small-firms-need-to-be-made-visible-on-balance-sheets-11797860362568.html",
+            "published_at": "2026-12-22T10:30:19Z"
           },
           {
-            "title": "Your grandparents may have forgotten money in old bank FDs: How grandchildren and legal heirs can trace and claim it",
+            "title": "Gold loan borrowers: RBI rules on LTV breaches, additional gold pledges and auction of pledged jewellery explained",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/your-grandparents-may-have-forgotten-money-in-old-bank-fds-how-grandchildren-and-legal-heirs-can-trace-and-claim-it-11797848225703.html",
-            "published_at": "2026-12-21T10:31:52Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-loan-borrowers-rbi-rules-on-ltv-breaches-additional-gold-pledges-and-auction-of-pledged-jewellery-explained-11797930078389.html",
+            "published_at": "2026-12-22T10:06:22Z"
           }
         ]
       }
@@ -159,32 +178,32 @@
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Who is Viren Shetty? Devi Shetty's son, Stanford alumnus and Narayana Hrudayalaya executive calls it quits, what's next?",
-        "url": "https://www.livemint.com/companies/people/who-is-viren-shetty-devi-shettys-son-stanford-alumnus-and-narayana-hrudayalaya-executive-calls-it-quits-whats-next-11797847923954.html"
+        "title": "Zydus Lifesciences partners with Sun Pharma, shares up",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/zydus-lifesciences-partners-with-sun-pharma-shares-up/article67475662.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Will potential easing of airport slot rules weigh on IndiGo shares? Jefferies decodes",
-        "url": "https://m.economictimes.com/markets/stocks/news/will-potential-easing-of-airport-slot-rules-weigh-on-indigo-shares-jefferies-decodes/articleshow/136918794.cms"
-      },
-      {
-        "symbol": "IPO",
-        "cap": "Large/Mid Cap",
-        "title": "Carlsberg India IPO draws over 55x bids so far, UJIN Pharma, APPL Containers, Hotel Polo also close today",
-        "url": "https://www.thehindubusinessline.com/markets/carlsberg-india-ipo-draws-over-55x-bids-so-far-ujin-pharma-appl-containers-hotel-polo-also-close-today/article71840747.ece"
-      },
-      {
-        "symbol": "NSE",
-        "cap": "Large/Mid Cap",
-        "title": "Pinkishe Foundation opens its first public issue on the NSE Social Stock Exchange",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/pinkishe-foundation-opens-its-first-public-issue-on-the-nse-social-stock-exchange/article71840663.ece"
+        "title": "Six New IPOs Open Next Week as 11 Companies Prepare for Market Debut",
+        "url": "https://trak.in/stories/six-new-ipos-open-next-week-11-companies-market-debut/"
       },
       {
         "symbol": "PSU",
         "cap": "Large/Mid Cap",
-        "title": "Nifty PSU Bank index tanks 4%; BOI, PNB, UBI, Indian Bank slip up to 6%",
-        "url": "https://www.business-standard.com/markets/news/nifty-psu-bank-index-tanks-4-boi-pnb-ubi-indian-bank-slip-up-to-6-126122100557_1.html"
+        "title": "PSU Bank Shares Fell 7% After the Pension Updation Verdict: Is Your Bank Pension at Risk? Cost, Facts and What Happens Next",
+        "url": "https://www.simpletaxindia.net/2026/12/psu-bank-shares-fell-7-after-pension.html"
+      },
+      {
+        "symbol": "HDFC",
+        "cap": "Large/Mid Cap",
+        "title": "HDFC Bank slips as sellers dominate",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-slips-as-sellers-dominate/article71844428.ece"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Adani says no ‘material engagement’ with Gangwal on airline",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/adani-says-no-material-engagement-with-gangwal-on-airline/article71844410.ece"
       }
     ]
   }
