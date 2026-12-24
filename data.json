@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-23T17:25:06.197Z",
+  "updated_at": "2026-12-24T11:04:28.823Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25526,
-      "change_pct": -0.14
+      "value": 25280.4,
+      "change_pct": -0.96
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 82815.05,
-      "change_pct": -0.56
+      "value": 82141.19,
+      "change_pct": -0.99
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81.61,
-      "change_pct": -3.24,
+      "value": 81.13,
+      "change_pct": -0.2,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 107826,
-      "change_pct": 0.15,
+      "value": 109427,
+      "change_pct": 1.22,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3612.6,
-      "change_pct": 0.15,
+      "value": 3662.9,
+      "change_pct": 1.22,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22502.2,
-      "change_pct": -0.27
+      "price": 22295.55,
+      "change_pct": -0.92
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19832.5,
-      "change_pct": 1.22
+      "price": 19742.8,
+      "change_pct": -0.45
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 62990.5,
-      "change_pct": 0.13
+      "price": 62977.1,
+      "change_pct": -0.02
     },
     {
       "symbol": "NIFTY IT",
-      "price": 32353.1,
-      "change_pct": -1.19
+      "price": 31582.5,
+      "change_pct": -2.38
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 28382.9,
-      "change_pct": 0.5
+      "price": 27921.15,
+      "change_pct": -1.63
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 48589.85,
-      "change_pct": 0.07
+      "price": 47574.65,
+      "change_pct": -2.09
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11433.3,
-      "change_pct": -0.15
+      "price": 11410.95,
+      "change_pct": -0.2
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 46984.15,
-      "change_pct": -2.08
+      "price": 48092.6,
+      "change_pct": 2.33
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1508.82,
-      "change_pct": -2.34
+      "price": 1561.42,
+      "change_pct": 2.45
     }
   ],
   "news": {
@@ -86,6 +86,12 @@
       {
         "outlet": "bloomberg.com",
         "articles": [
+          {
+            "title": "Asian stocks drop on concern over US chip curbs: Markets Wrap",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-22/stock-market-today-dow-s-p-live-updates",
+            "published_at": "2026-12-23T04:05:40Z"
+          },
           {
             "title": "Akasa Air eyes IPO by 2030, new jet order within two years",
             "source": "Bloomberg",
@@ -112,41 +118,28 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": [
-          {
-            "title": "No proposal under consideration to disinvest or merge public sector banks: MoS Finance",
-            "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/news/politics-and-nation/no-proposal-under-consideration-to-disinvest-or-merge-public-sector-banks-mos-finance/articleshow/136948466.cms",
-            "published_at": "2026-12-22T11:01:32Z"
-          },
-          {
-            "title": "Rupee logs 5th straight session of loss, slips 39 paise to 92.79 as Brent spikes, firm dollar weighs",
-            "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/markets/forex/forex-news/rupee-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79-as-brent-spikes-firm-dollar-weighs/articleshow/136948753.cms",
-            "published_at": "2026-12-22T10:52:05Z"
-          }
-        ]
+        "articles": []
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Hubtown, Ratnaveer Precision, AGI Infra, Marson freeze at 20% lower circuit",
+            "title": "Sanathan Textiles shares jump 4% to fresh high, up 47% YTD; here's why",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/hubtown-ratnaveer-precision-agi-infra-marson-freeze-at-20-lower-circuit-126122200595_1.html",
-            "published_at": "2026-12-22T09:20:02Z"
+            "url": "https://www.business-standard.com/markets/news/sanathan-textiles-shares-jump-4-to-fresh-high-up-47-ytd-here-s-why-126122300650_1.html",
+            "published_at": "2026-12-23T09:33:21Z"
           },
           {
-            "title": "Banks face worst cash crunch since 2010 as liquidity deficit hits ₹3.4 trn",
+            "title": "IREDA, Waaree to Premier Energies: What led to 3-10% rise in solar stocks?",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/economy/news/banks-face-worst-cash-crunch-since-2010-as-liquidity-deficit-hits-3-4-trn-126122200621_1.html",
-            "published_at": "2026-12-22T09:19:49Z"
+            "url": "https://www.business-standard.com/markets/news/ireda-waaree-to-premier-energies-what-led-to-3-10-rise-in-solar-stocks-126122300566_1.html",
+            "published_at": "2026-12-23T08:54:04Z"
           },
           {
-            "title": "RBI consults banks on rebuilding FX reserves without hurting rupee",
+            "title": "JBM Auto, Olectra shares rally up to 19% in a weak market on high volumes",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/economy/news/rbi-consults-banks-on-rebuilding-fx-reserves-without-hurting-rupee-126122200499_1.html",
-            "published_at": "2026-12-22T08:56:31Z"
+            "url": "https://www.business-standard.com/markets/news/jbm-auto-olectra-shares-rally-up-to-19-in-a-weak-market-on-high-volumes-126122300528_1.html",
+            "published_at": "2026-12-23T08:26:34Z"
           }
         ]
       },
@@ -154,22 +147,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Bank holidays in 2027: Check full list of RBI holidays next year; see dates and cities wherein branches will be closed",
+            "title": "Year-ender 2026: Buying a home or starting a business? 5 financial changes every woman should know before 2027",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/bank-holidays-in-2027-check-full-list-of-rbi-holidays-next-year-see-dates-and-cities-wherein-branches-will-be-closed-11797930581518.html",
-            "published_at": "2026-12-22T10:39:05Z"
+            "url": "https://www.livemint.com/money/personal-finance/yearender-2026-buying-a-home-or-starting-a-business-5-financial-changes-every-woman-should-know-before-2027-11798022165004.html",
+            "published_at": "2026-12-23T10:46:58Z"
           },
           {
-            "title": "Why payment delays to small firms need to be made visible on balance sheets",
+            "title": "Adani reclaims richest Indian spot in 2026 Forbes List, Ambani & Savitri Jindal follow: How rankings changed from 2025",
             "source": "Livemint",
-            "url": "https://www.livemint.com/opinion/online-views/why-payment-delays-to-small-firms-need-to-be-made-visible-on-balance-sheets-11797860362568.html",
-            "published_at": "2026-12-22T10:30:19Z"
+            "url": "https://www.livemint.com/companies/people/gautam-adani-is-richest-indian-spot-in-2026-forbes-list-ambani-savitri-jindal-follow-how-rankings-changed-from-2025-11798019214265.html",
+            "published_at": "2026-12-23T10:44:43Z"
           },
           {
-            "title": "Gold loan borrowers: RBI rules on LTV breaches, additional gold pledges and auction of pledged jewellery explained",
+            "title": "The RBI has raised rates. Will it cost India formal jobs?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-loan-borrowers-rbi-rules-on-ltv-breaches-additional-gold-pledges-and-auction-of-pledged-jewellery-explained-11797930078389.html",
-            "published_at": "2026-12-22T10:06:22Z"
+            "url": "https://www.livemint.com/opinion/online-views/the-rbi-has-raised-rates-will-it-cost-india-formal-jobs-11797914007829.html",
+            "published_at": "2026-12-23T10:14:32Z"
           }
         ]
       }
@@ -178,32 +171,32 @@
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Zydus Lifesciences partners with Sun Pharma, shares up",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/zydus-lifesciences-partners-with-sun-pharma-shares-up/article67475662.ece"
+        "title": "Two investors, two Gold ETFs: Why returns are not identical and what to check before investing | Explained",
+        "url": "https://www.livemint.com/money/personal-finance/two-investors-two-gold-etfs-why-returns-are-not-identical-and-what-to-check-before-investing-explained-11798012810447.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Six New IPOs Open Next Week as 11 Companies Prepare for Market Debut",
-        "url": "https://trak.in/stories/six-new-ipos-open-next-week-11-companies-market-debut/"
-      },
-      {
-        "symbol": "PSU",
-        "cap": "Large/Mid Cap",
-        "title": "PSU Bank Shares Fell 7% After the Pension Updation Verdict: Is Your Bank Pension at Risk? Cost, Facts and What Happens Next",
-        "url": "https://www.simpletaxindia.net/2026/12/psu-bank-shares-fell-7-after-pension.html"
-      },
-      {
-        "symbol": "HDFC",
-        "cap": "Large/Mid Cap",
-        "title": "HDFC Bank slips as sellers dominate",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-slips-as-sellers-dominate/article71844428.ece"
+        "title": "Currency futures trading up as regulators ease curbs",
+        "url": "https://www.thehindubusinessline.com/markets/currency-futures-trading-up-as-regulators-ease-curbs/article64604489.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Adani says no ‘material engagement’ with Gangwal on airline",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/adani-says-no-material-engagement-with-gangwal-on-airline/article71844410.ece"
+        "title": "The SpiceJet Operational and Regulatory Crisis",
+        "url": "https://www.thehindubusinessline.com/blconnect/caselet/the-spicejet-operational-and-regulatory-crisis/article71848412.ece"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "Knowledge Marine shares rise over 2% after ₹443 crore Paradip Port contract",
+        "url": "https://www.business-standard.com/markets/news/knowledge-marine-shares-rise-over-2-after-443-crore-paradip-port-contract-126122300680_1.html"
+      },
+      {
+        "symbol": "YTD",
+        "cap": "Large/Mid Cap",
+        "title": "Sanathan Textiles shares jump 4% to fresh high, up 47% YTD; here's why",
+        "url": "https://www.business-standard.com/markets/news/sanathan-textiles-shares-jump-4-to-fresh-high-up-47-ytd-here-s-why-126122300650_1.html"
       }
     ]
   }
