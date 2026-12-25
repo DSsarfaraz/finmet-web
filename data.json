@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:19:20.712Z",
+  "updated_at": "2026-12-25T11:15:11.929Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
@@ -13,20 +13,20 @@
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 81,
-      "change_pct": -0.36,
+      "value": 80.93,
+      "change_pct": -0.44,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108858,
-      "change_pct": 0.8,
+      "value": 108955,
+      "change_pct": 0.78,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3647.5,
-      "change_pct": 0.8,
+      "value": 3646.7,
+      "change_pct": 0.78,
       "unit": "USD/oz"
     }
   },
@@ -72,13 +72,13 @@
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 49839.38,
-      "change_pct": 6.04
+      "price": 50146.97,
+      "change_pct": 1.95
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1582.21,
-      "change_pct": 3.81
+      "price": 1606.21,
+      "change_pct": 2.96
     }
   ],
   "news": {
@@ -97,12 +97,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-22/akasa-air-eyes-new-jet-order-within-two-years-india-ipo-by-2030",
             "published_at": "2026-12-22T02:43:38Z"
-          },
-          {
-            "title": "Gold steadies as dollar weakens ahead of US inflation data",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-20/gold-steadies-as-traders-track-higher-dollar-ahead-of-key-data",
-            "published_at": "2026-12-21T05:21:16Z"
           }
         ]
       },
@@ -124,22 +118,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Sanathan Textiles shares jump 4% to fresh high, up 47% YTD; here's why",
+            "title": "As the world shifts to post-quantum cryptography, what to expect in 2027",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/sanathan-textiles-shares-jump-4-to-fresh-high-up-47-ytd-here-s-why-126122300650_1.html",
-            "published_at": "2026-12-23T09:33:21Z"
+            "url": "https://www.business-standard.com/technology/tech-news/as-the-world-shifts-to-post-quantum-cryptography-what-to-expect-in-2027-126122400698_1.html",
+            "published_at": "2026-12-24T10:38:54Z"
           },
           {
-            "title": "IREDA, Waaree to Premier Energies: What led to 3-10% rise in solar stocks?",
+            "title": "Volume shocker: OYO share price zooms 18%, up 37% against issue price",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/ireda-waaree-to-premier-energies-what-led-to-3-10-rise-in-solar-stocks-126122300566_1.html",
-            "published_at": "2026-12-23T08:54:04Z"
+            "url": "https://www.business-standard.com/markets/news/volume-shocker-oyo-share-price-zooms-18-up-37-against-issue-price-126122400617_1.html",
+            "published_at": "2026-12-24T09:57:14Z"
           },
           {
-            "title": "JBM Auto, Olectra shares rally up to 19% in a weak market on high volumes",
+            "title": "IndusInd Bank stock gains 4% in weak market, hits four-month high",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/jbm-auto-olectra-shares-rally-up-to-19-in-a-weak-market-on-high-volumes-126122300528_1.html",
-            "published_at": "2026-12-23T08:26:34Z"
+            "url": "https://www.business-standard.com/markets/news/indusind-bank-stock-gains-4-in-weak-market-hits-four-month-high-126122400558_1.html",
+            "published_at": "2026-12-24T09:36:12Z"
           }
         ]
       },
@@ -147,56 +141,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Year-ender 2026: Buying a home or starting a business? 5 financial changes every woman should know before 2027",
+            "title": "Larry Ellison loses $86 billion in a year: Why Oracle billionaire’s fortune plunged in 2026",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/yearender-2026-buying-a-home-or-starting-a-business-5-financial-changes-every-woman-should-know-before-2027-11798022165004.html",
-            "published_at": "2026-12-23T10:46:58Z"
+            "url": "https://www.livemint.com/companies/news/larry-ellison-loses-86-billion-in-a-year-why-oracle-billionaire-s-fortune-plunged-in-2026-11798108658094.html",
+            "published_at": "2026-12-24T11:13:35Z"
           },
           {
-            "title": "Adani reclaims richest Indian spot in 2026 Forbes List, Ambani & Savitri Jindal follow: How rankings changed from 2025",
+            "title": "Canara Bank revises MCLR rates from December 12, 2026; Check latest interest rates across all seven tenures",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/people/gautam-adani-is-richest-indian-spot-in-2026-forbes-list-ambani-savitri-jindal-follow-how-rankings-changed-from-2025-11798019214265.html",
-            "published_at": "2026-12-23T10:44:43Z"
+            "url": "https://www.livemint.com/money/personal-finance/canara-bank-revises-mclr-rates-from-december-12-2026-check-latest-interest-rates-across-all-seven-tenures-11798108597652.html",
+            "published_at": "2026-12-24T11:06:54Z"
           },
           {
-            "title": "The RBI has raised rates. Will it cost India formal jobs?",
+            "title": "₹5 lakh personal loan but receive only ₹4.70 lakh? Check how processing fees and GST reduce your actual payout",
             "source": "Livemint",
-            "url": "https://www.livemint.com/opinion/online-views/the-rbi-has-raised-rates-will-it-cost-india-formal-jobs-11797914007829.html",
-            "published_at": "2026-12-23T10:14:32Z"
+            "url": "https://www.livemint.com/money/personal-finance/5-lakh-personal-loan-but-receive-only-4-70-lakh-check-how-processing-fees-and-gst-reduce-your-actual-payout-11798108606818.html",
+            "published_at": "2026-12-24T10:51:40Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NEWS",
+        "symbol": "IPO",
         "cap": "Large/Mid Cap",
-        "title": "Two investors, two Gold ETFs: Why returns are not identical and what to check before investing | Explained",
-        "url": "https://www.livemint.com/money/personal-finance/two-investors-two-gold-etfs-why-returns-are-not-identical-and-what-to-check-before-investing-explained-11798012810447.html"
+        "title": "Hotel Polo Towers share price ends 10% below IPO price on debut day",
+        "url": "https://www.thehindubusinessline.com/markets/hotel-polo-towers-share-price-ends-10-below-ipo-price-on-debut-day/article71852484.ece"
+      },
+      {
+        "symbol": "APPL",
+        "cap": "Large/Mid Cap",
+        "title": "APPL Containers stock settles 19% above ₹819 IPO price",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/appl-containers-stock-settles-19-above-819-ipo-price/article71852441.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Currency futures trading up as regulators ease curbs",
-        "url": "https://www.thehindubusinessline.com/markets/currency-futures-trading-up-as-regulators-ease-curbs/article64604489.ece"
+        "title": "Tube Investments of India among 4 stocks hitting 52-week lows; slipped up to 10% in a month",
+        "url": "https://m.economictimes.com/markets/stocks/news/tube-investments-of-india-among-4-stocks-hitting-52-week-lows-slipped-up-to-10-in-a-month/fresh-lows/slideshow/137012742.cms"
+      },
+      {
+        "symbol": "ARCI",
+        "cap": "Large/Mid Cap",
+        "title": "RailTel Bags ₹14.25 Crore Order From ARCI, Network Infrastructure & Surveillance Upgrade In Focus",
+        "url": "https://www.freepressjournal.in/business/railtel-bags-1425-crore-order-from-arci-network-infrastructure-surveillance-upgrade-in-focus"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "The SpiceJet Operational and Regulatory Crisis",
-        "url": "https://www.thehindubusinessline.com/blconnect/caselet/the-spicejet-operational-and-regulatory-crisis/article71848412.ece"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "Knowledge Marine shares rise over 2% after ₹443 crore Paradip Port contract",
-        "url": "https://www.business-standard.com/markets/news/knowledge-marine-shares-rise-over-2-after-443-crore-paradip-port-contract-126122300680_1.html"
-      },
-      {
-        "symbol": "YTD",
-        "cap": "Large/Mid Cap",
-        "title": "Sanathan Textiles shares jump 4% to fresh high, up 47% YTD; here's why",
-        "url": "https://www.business-standard.com/markets/news/sanathan-textiles-shares-jump-4-to-fresh-high-up-47-ytd-here-s-why-126122300650_1.html"
+        "title": "pkscreener 0.46.20261224.952",
+        "url": "https://pypi.org/project/pkscreener/0.46.20261224.952/"
       }
     ]
   }
