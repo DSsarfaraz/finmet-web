@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-25T17:15:29.328Z",
+  "updated_at": "2026-12-28T12:41:01.915Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25280.4,
-      "change_pct": -0.96
+      "value": 25390.65,
+      "change_pct": 0.44
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 82141.19,
-      "change_pct": -0.99
+      "value": 82479.22,
+      "change_pct": 0.37
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.93,
-      "change_pct": -0.44,
+      "value": 80.97,
+      "change_pct": 0.05,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108955,
-      "change_pct": 0.78,
+      "value": 108379,
+      "change_pct": -1.13,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3646.7,
-      "change_pct": 0.78,
+      "value": 3605.5,
+      "change_pct": -1.13,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22295.55,
-      "change_pct": -0.92
+      "price": 22373.65,
+      "change_pct": 0.35
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19742.8,
-      "change_pct": -0.45
+      "price": 19667.7,
+      "change_pct": -0.38
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 62977.1,
-      "change_pct": -0.02
+      "price": 63391.75,
+      "change_pct": 0.66
     },
     {
       "symbol": "NIFTY IT",
-      "price": 31582.5,
-      "change_pct": -2.38
+      "price": 31871.55,
+      "change_pct": 0.92
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 27921.15,
-      "change_pct": -1.63
+      "price": 27983.05,
+      "change_pct": 0.22
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 47574.65,
-      "change_pct": -2.09
+      "price": 47714,
+      "change_pct": 0.29
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11410.95,
-      "change_pct": -0.2
+      "price": 11385.4,
+      "change_pct": -0.22
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 49433.94,
-      "change_pct": 0.5
+      "price": 48295.75,
+      "change_pct": -1.91
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1569.3,
-      "change_pct": 0.6
+      "price": 1534.42,
+      "change_pct": -2.73
     }
   ],
   "news": {
@@ -97,6 +97,12 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-22/akasa-air-eyes-new-jet-order-within-two-years-india-ipo-by-2030",
             "published_at": "2026-12-22T02:43:38Z"
+          },
+          {
+            "title": "Gold steadies as dollar weakens ahead of US inflation data",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-20/gold-steadies-as-traders-track-higher-dollar-ahead-of-key-data",
+            "published_at": "2026-12-21T05:21:16Z"
           }
         ]
       },
@@ -118,22 +124,22 @@
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "As the world shifts to post-quantum cryptography, what to expect in 2027",
+            "title": "Volatile ride ahead, but rupee set to navigate with more resilience in 2027",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/technology/tech-news/as-the-world-shifts-to-post-quantum-cryptography-what-to-expect-in-2027-126122400698_1.html",
-            "published_at": "2026-12-24T10:38:54Z"
+            "url": "https://www.business-standard.com/finance/news/volatile-ride-ahead-but-rupee-set-to-navigate-with-more-resilience-in-2027-126122700304_1.html",
+            "published_at": "2026-12-27T08:27:55Z"
           },
           {
-            "title": "Volume shocker: OYO share price zooms 18%, up 37% against issue price",
+            "title": "IT sector faces AI-led disruption as growth slows, visa curbs raise costs",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/volume-shocker-oyo-share-price-zooms-18-up-37-against-issue-price-126122400617_1.html",
-            "published_at": "2026-12-24T09:57:14Z"
+            "url": "https://www.business-standard.com/industry/news/it-sector-faces-ai-led-disruption-as-growth-slows-visa-curbs-raise-costs-126122700152_1.html",
+            "published_at": "2026-12-27T07:45:53Z"
           },
           {
-            "title": "IndusInd Bank stock gains 4% in weak market, hits four-month high",
+            "title": "FPIs pull out ₹1 trillion from Indian equities, inflows may return in 2027",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/indusind-bank-stock-gains-4-in-weak-market-hits-four-month-high-126122400558_1.html",
-            "published_at": "2026-12-24T09:36:12Z"
+            "url": "https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html",
+            "published_at": "2026-12-27T06:37:40Z"
           }
         ]
       },
@@ -141,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Larry Ellison loses $86 billion in a year: Why Oracle billionaire’s fortune plunged in 2026",
+            "title": "CRED to take 100% control of Newtap Finance after RBI nod — What does it mean for its ₹23,000 crore lending AUM",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/larry-ellison-loses-86-billion-in-a-year-why-oracle-billionaire-s-fortune-plunged-in-2026-11798108658094.html",
-            "published_at": "2026-12-24T11:13:35Z"
+            "url": "https://www.livemint.com/companies/news/cred-to-take-100-control-of-newtap-finance-after-rbi-nod-what-does-it-mean-for-its-23-000-crore-lending-aum-11798372146987.html",
+            "published_at": "2026-12-27T12:38:32Z"
           },
           {
-            "title": "Canara Bank revises MCLR rates from December 12, 2026; Check latest interest rates across all seven tenures",
+            "title": "Gold ETFs attract record ₹58,476 crore in 2026: How retail investors can buy, sell and choose a gold ETF in India?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/canara-bank-revises-mclr-rates-from-december-12-2026-check-latest-interest-rates-across-all-seven-tenures-11798108597652.html",
-            "published_at": "2026-12-24T11:06:54Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-etfs-attract-record-58-476-crore-in-2026-how-retail-investors-can-buy-sell-and-choose-a-gold-etf-in-india-11798370673417.html",
+            "published_at": "2026-12-27T11:40:18Z"
           },
           {
-            "title": "₹5 lakh personal loan but receive only ₹4.70 lakh? Check how processing fees and GST reduce your actual payout",
+            "title": "Real Estate Year Ender 2026: Key trends that shaped the property market; what to expect in 2027 | Forecast by experts",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/5-lakh-personal-loan-but-receive-only-4-70-lakh-check-how-processing-fees-and-gst-reduce-your-actual-payout-11798108606818.html",
-            "published_at": "2026-12-24T10:51:40Z"
+            "url": "https://www.livemint.com/industry/real-estate/real-estate-year-ender-2026-key-trends-that-shaped-the-property-market-what-to-expect-in-2027-forecast-by-experts-11798355564531.html",
+            "published_at": "2026-12-27T07:20:29Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "IPO",
+        "symbol": "NBFC",
         "cap": "Large/Mid Cap",
-        "title": "Hotel Polo Towers share price ends 10% below IPO price on debut day",
-        "url": "https://www.thehindubusinessline.com/markets/hotel-polo-towers-share-price-ends-10-below-ipo-price-on-debut-day/article71852484.ece"
+        "title": "Foreign investments, NBFC consolidation and AI to reshape India's financial sector in 2027: Equirus",
+        "url": "https://m.economictimes.com/news/economy/finance/foreign-investments-nbfc-consolidation-and-ai-to-reshape-indias-financial-sector-in-2027-equirus/articleshow/137081866.cms"
       },
       {
-        "symbol": "APPL",
+        "symbol": "ETF",
         "cap": "Large/Mid Cap",
-        "title": "APPL Containers stock settles 19% above ₹819 IPO price",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/appl-containers-stock-settles-19-above-819-ipo-price/article71852441.ece"
-      },
-      {
-        "symbol": "NEWS",
-        "cap": "Large/Mid Cap",
-        "title": "Tube Investments of India among 4 stocks hitting 52-week lows; slipped up to 10% in a month",
-        "url": "https://m.economictimes.com/markets/stocks/news/tube-investments-of-india-among-4-stocks-hitting-52-week-lows-slipped-up-to-10-in-a-month/fresh-lows/slideshow/137012742.cms"
-      },
-      {
-        "symbol": "ARCI",
-        "cap": "Large/Mid Cap",
-        "title": "RailTel Bags ₹14.25 Crore Order From ARCI, Network Infrastructure & Surveillance Upgrade In Focus",
-        "url": "https://www.freepressjournal.in/business/railtel-bags-1425-crore-order-from-arci-network-infrastructure-surveillance-upgrade-in-focus"
+        "title": "Gold ETFs attract record ₹58,476 crore in 2026: How retail investors can buy, sell and choose a gold ETF in India?",
+        "url": "https://www.livemint.com/money/personal-finance/gold-etfs-attract-record-58-476-crore-in-2026-how-retail-investors-can-buy-sell-and-choose-a-gold-etf-in-india-11798370673417.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "pkscreener 0.46.20261224.952",
-        "url": "https://pypi.org/project/pkscreener/0.46.20261224.952/"
+        "title": "indian-stock-market-backtesting-mcp 1.0.1",
+        "url": "https://pypi.org/project/indian-stock-market-backtesting-mcp/1.0.1/"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "indian-stock-market-backtesting-mcp added to PyPI",
+        "url": "https://pypi.org/project/indian-stock-market-backtesting-mcp/"
+      },
+      {
+        "symbol": "NEWS",
+        "cap": "Large/Mid Cap",
+        "title": "pkscreener 0.46.20261227.972",
+        "url": "https://pypi.org/project/pkscreener/0.46.20261227.972/"
       }
     ]
   }
