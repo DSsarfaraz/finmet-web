@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-28T12:41:01.915Z",
+  "updated_at": "2026-12-28T19:27:37.610Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
       "value": 25390.65,
-      "change_pct": 0.44
+      "change_pct": -0.53
     },
     "sensex": {
       "label": "SENSEX",
       "value": 82479.22,
-      "change_pct": 0.37
+      "change_pct": -0.59
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.97,
-      "change_pct": 0.05,
+      "value": 79.78,
+      "change_pct": -1.42,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108379,
-      "change_pct": -1.13,
+      "value": 108295,
+      "change_pct": -1.19,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3605.5,
-      "change_pct": -1.13,
+      "value": 3603.3,
+      "change_pct": -1.19,
       "unit": "USD/oz"
     }
   },
@@ -34,7 +34,7 @@
     {
       "symbol": "NIFTY MIDCAP 150",
       "price": 22373.65,
-      "change_pct": 0.35
+      "change_pct": -0.57
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
@@ -46,39 +46,39 @@
     {
       "symbol": "NIFTY BANK",
       "price": 63391.75,
-      "change_pct": 0.66
+      "change_pct": 0.64
     },
     {
       "symbol": "NIFTY IT",
       "price": 31871.55,
-      "change_pct": 0.92
+      "change_pct": -1.49
     },
     {
       "symbol": "NIFTY AUTO",
       "price": 27983.05,
-      "change_pct": 0.22
+      "change_pct": -1.41
     },
     {
       "symbol": "NIFTY FMCG",
       "price": 47714,
-      "change_pct": 0.29
+      "change_pct": -1.8
     },
     {
       "symbol": "NIFTY METAL",
       "price": 11385.4,
-      "change_pct": -0.22
+      "change_pct": -0.42
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 48295.75,
-      "change_pct": -1.91
+      "price": 48504.5,
+      "change_pct": -1.49
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1534.42,
-      "change_pct": -2.73
+      "price": 1545.98,
+      "change_pct": -2
     }
   ],
   "news": {
