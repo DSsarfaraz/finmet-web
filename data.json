@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-28T20:52:10.505Z",
+  "updated_at": "2026-12-29T11:51:12.282Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25390.65,
-      "change_pct": -0.53
+      "value": 25274.85,
+      "change_pct": -0.46
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 82479.22,
-      "change_pct": -0.59
+      "value": 81906.22,
+      "change_pct": -0.74
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 80.23,
-      "change_pct": -0.86,
+      "value": 79.99,
+      "change_pct": 0.13,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 108361,
-      "change_pct": -1.13,
+      "value": 108529,
+      "change_pct": 0.12,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3605.5,
-      "change_pct": -1.13,
+      "value": 3607.5,
+      "change_pct": 0.12,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22373.65,
-      "change_pct": -0.57
+      "price": 22335.9,
+      "change_pct": -0.17
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19667.7,
-      "change_pct": -0.38
+      "price": 19640.45,
+      "change_pct": -0.14
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 63391.75,
-      "change_pct": 0.64
+      "price": 62849.75,
+      "change_pct": -0.86
     },
     {
       "symbol": "NIFTY IT",
-      "price": 31871.55,
-      "change_pct": -1.49
+      "price": 31752.1,
+      "change_pct": -0.37
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 27983.05,
-      "change_pct": -1.41
+      "price": 27956.05,
+      "change_pct": -0.1
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 47714,
-      "change_pct": -1.8
+      "price": 47545.2,
+      "change_pct": -0.35
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11385.4,
-      "change_pct": -0.42
+      "price": 11313.65,
+      "change_pct": -0.63
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 48520.81,
-      "change_pct": -1.45
+      "price": 48258.73,
+      "change_pct": -1.44
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1549.31,
-      "change_pct": -1.79
+      "price": 1547.27,
+      "change_pct": -1.63
     }
   ],
   "news": {
@@ -87,22 +87,22 @@
         "outlet": "bloomberg.com",
         "articles": [
           {
-            "title": "Asian stocks drop on concern over US chip curbs: Markets Wrap",
+            "title": "Bitcoin slips under $50,000 as China chip curbs dent appetite",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-22/stock-market-today-dow-s-p-live-updates",
-            "published_at": "2026-12-23T04:05:40Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-12-28/bitcoin-btc-50-000-china-chip-curbs-dent-appetite-cryptocurrency",
+            "published_at": "2026-12-28T07:49:09Z"
           },
           {
-            "title": "Akasa Air eyes IPO by 2030, new jet order within two years",
+            "title": "India’s decade-long stock winning run at risk as AI hedge fades",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-22/akasa-air-eyes-new-jet-order-within-two-years-india-ipo-by-2030",
-            "published_at": "2026-12-22T02:43:38Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-12-28/india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fades",
+            "published_at": "2026-12-28T03:45:38Z"
           },
           {
-            "title": "Gold steadies as dollar weakens ahead of US inflation data",
+            "title": "Gold drops as investors track impact of rising West Asia tensions",
             "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-20/gold-steadies-as-traders-track-higher-dollar-ahead-of-key-data",
-            "published_at": "2026-12-21T05:21:16Z"
+            "url": "https://www.bloomberg.com/news/articles/2026-12-28/gold-edges-lower-as-investors-assess-rising-mideast-tensions",
+            "published_at": "2026-12-28T03:40:51Z"
           }
         ]
       },
@@ -118,28 +118,35 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": []
+        "articles": [
+          {
+            "title": "Fine Organic Industries among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/markets/stocks/news/fine-organic-industries-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/new-highs/slideshow/137108343.cms",
+            "published_at": "2026-12-28T11:20:47Z"
+          }
+        ]
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Volatile ride ahead, but rupee set to navigate with more resilience in 2027",
+            "title": "Ex-Dipam secy Neeraj Kumar Gupta joins FACE board as independent director",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/volatile-ride-ahead-but-rupee-set-to-navigate-with-more-resilience-in-2027-126122700304_1.html",
-            "published_at": "2026-12-27T08:27:55Z"
+            "url": "https://www.business-standard.com/finance/news/former-dipam-secretary-neeraj-kumar-gupta-joins-face-board-126122800606_1.html",
+            "published_at": "2026-12-28T09:52:50Z"
           },
           {
-            "title": "IT sector faces AI-led disruption as growth slows, visa curbs raise costs",
+            "title": "India's GDP growth seen at 7.5% in FY27, retail inflation at 5.3%: Ficci",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/industry/news/it-sector-faces-ai-led-disruption-as-growth-slows-visa-curbs-raise-costs-126122700152_1.html",
-            "published_at": "2026-12-27T07:45:53Z"
+            "url": "https://www.business-standard.com/economy/news/india-s-gdp-growth-seen-at-7-5-in-fy27-retail-inflation-at-5-3-ficci-126122800527_1.html",
+            "published_at": "2026-12-28T09:52:46Z"
           },
           {
-            "title": "FPIs pull out ₹1 trillion from Indian equities, inflows may return in 2027",
+            "title": "Auto ancillary stocks Lumax, Sharda Motor, Gabriel India rally up to 9%",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html",
-            "published_at": "2026-12-27T06:37:40Z"
+            "url": "https://www.business-standard.com/markets/news/auto-ancillary-stocks-lumax-sharda-motor-gabriel-india-rally-up-to-9-126122800494_1.html",
+            "published_at": "2026-12-28T08:55:53Z"
           }
         ]
       },
@@ -147,56 +154,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "CRED to take 100% control of Newtap Finance after RBI nod — What does it mean for its ₹23,000 crore lending AUM",
+            "title": "Gold price outlook 2027: Can prices hit ₹2 lakh per 10 grams after a record rally and sharp correction in 2026?",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/cred-to-take-100-control-of-newtap-finance-after-rbi-nod-what-does-it-mean-for-its-23-000-crore-lending-aum-11798372146987.html",
-            "published_at": "2026-12-27T12:38:32Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-price-outlook-2027-can-prices-hit-2-lakh-per-10-grams-after-a-record-rally-and-sharp-correction-in-2026-11798457894487.html",
+            "published_at": "2026-12-28T11:47:38Z"
           },
           {
-            "title": "Gold ETFs attract record ₹58,476 crore in 2026: How retail investors can buy, sell and choose a gold ETF in India?",
+            "title": "Kirloskar family dispute: Brothers move to oust Sanjay as KBL managing director",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-etfs-attract-record-58-476-crore-in-2026-how-retail-investors-can-buy-sell-and-choose-a-gold-etf-in-india-11798370673417.html",
-            "published_at": "2026-12-27T11:40:18Z"
+            "url": "https://www.livemint.com/companies/news/kirloskar-brothers-sanjay-kirloskar-md-reappointment-atul-rahul-kil-vote-11798453715270.html",
+            "published_at": "2026-12-28T11:37:46Z"
           },
           {
-            "title": "Real Estate Year Ender 2026: Key trends that shaped the property market; what to expect in 2027 | Forecast by experts",
+            "title": "Cyber fraud compensation from 1 January: When do customers get full refund, and who can claim ₹25,000? | Explained",
             "source": "Livemint",
-            "url": "https://www.livemint.com/industry/real-estate/real-estate-year-ender-2026-key-trends-that-shaped-the-property-market-what-to-expect-in-2027-forecast-by-experts-11798355564531.html",
-            "published_at": "2026-12-27T07:20:29Z"
+            "url": "https://www.livemint.com/money/personal-finance/cyber-fraud-compensation-from-1-january-when-do-customers-get-full-refund-and-who-can-claim-25-000-explained-11798448937734.html",
+            "published_at": "2026-12-28T09:45:33Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "NBFC",
+        "symbol": "KBL",
         "cap": "Large/Mid Cap",
-        "title": "Foreign investments, NBFC consolidation and AI to reshape India's financial sector in 2027: Equirus",
-        "url": "https://m.economictimes.com/news/economy/finance/foreign-investments-nbfc-consolidation-and-ai-to-reshape-indias-financial-sector-in-2027-equirus/articleshow/137081866.cms"
-      },
-      {
-        "symbol": "ETF",
-        "cap": "Large/Mid Cap",
-        "title": "Gold ETFs attract record ₹58,476 crore in 2026: How retail investors can buy, sell and choose a gold ETF in India?",
-        "url": "https://www.livemint.com/money/personal-finance/gold-etfs-attract-record-58-476-crore-in-2026-how-retail-investors-can-buy-sell-and-choose-a-gold-etf-in-india-11798370673417.html"
+        "title": "Kirloskar family dispute: Brothers move to oust Sanjay as KBL managing director",
+        "url": "https://www.livemint.com/companies/news/kirloskar-brothers-sanjay-kirloskar-md-reappointment-atul-rahul-kil-vote-11798453715270.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "indian-stock-market-backtesting-mcp 1.0.1",
-        "url": "https://pypi.org/project/indian-stock-market-backtesting-mcp/1.0.1/"
+        "title": "Fine Organic Industries among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
+        "url": "https://m.economictimes.com/markets/stocks/news/fine-organic-industries-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/new-highs/slideshow/137108343.cms"
+      },
+      {
+        "symbol": "DLM",
+        "cap": "Large/Mid Cap",
+        "title": "Cyient DLM shares tumble 20%; hit lower circuit limit on Q3 FY27 revenue growth guidance cut",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/cyient-dlm-shares-tumble-20-hit-lower-circuit-limit-on-q3-fy27-revenue-growth-guidance-cut/article71864522.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "indian-stock-market-backtesting-mcp added to PyPI",
-        "url": "https://pypi.org/project/indian-stock-market-backtesting-mcp/"
+        "title": "Auto ancillary stocks Lumax, Sharda Motor, Gabriel India rally up to 9%",
+        "url": "https://www.business-standard.com/markets/news/auto-ancillary-stocks-lumax-sharda-motor-gabriel-india-rally-up-to-9-126122800494_1.html"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "pkscreener 0.46.20261227.972",
-        "url": "https://pypi.org/project/pkscreener/0.46.20261227.972/"
+        "title": "Bank of India shares fall 5% after cyber incident; bank flags data breach",
+        "url": "https://www.business-standard.com/markets/news/bank-of-india-shares-fall-5-after-cyber-incident-bank-flags-data-breach-126122800496_1.html"
       }
     ]
   }
