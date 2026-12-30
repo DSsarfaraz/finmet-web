@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-29T18:07:14.027Z",
+  "updated_at": "2026-12-30T11:26:48.000Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25274.85,
-      "change_pct": -0.46
+      "value": 25078.65,
+      "change_pct": -0.78
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 81906.22,
-      "change_pct": -0.74
+      "value": 81642.69,
+      "change_pct": -0.66
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 79.25,
-      "change_pct": -0.8,
+      "value": 76.9,
+      "change_pct": -2.57,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 107175,
-      "change_pct": -1.12,
+      "value": 107052,
+      "change_pct": -0.27,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3562.7,
-      "change_pct": -1.12,
+      "value": 3554.5,
+      "change_pct": -0.27,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22335.9,
-      "change_pct": -0.17
+      "price": 22136.15,
+      "change_pct": -0.89
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19640.45,
-      "change_pct": -0.14
+      "price": 19259.55,
+      "change_pct": -1.94
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 62849.75,
-      "change_pct": -0.86
+      "price": 62653.45,
+      "change_pct": -0.31
     },
     {
       "symbol": "NIFTY IT",
-      "price": 31752.1,
-      "change_pct": -0.37
+      "price": 31749.55,
+      "change_pct": -0.01
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 27956.05,
-      "change_pct": -0.1
+      "price": 27725.3,
+      "change_pct": -0.83
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 47545.2,
-      "change_pct": -0.35
+      "price": 46683,
+      "change_pct": -1.81
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11313.65,
-      "change_pct": -0.63
+      "price": 11060.25,
+      "change_pct": -2.24
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 48045.52,
-      "change_pct": -1.88
+      "price": 48867.78,
+      "change_pct": 1.74
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1532.71,
-      "change_pct": -2.55
+      "price": 1584.37,
+      "change_pct": 3.13
     }
   ],
   "news": {
@@ -118,35 +118,28 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": [
-          {
-            "title": "Fine Organic Industries among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
-            "source": "Economictimes.com",
-            "url": "https://m.economictimes.com/markets/stocks/news/fine-organic-industries-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/new-highs/slideshow/137108343.cms",
-            "published_at": "2026-12-28T11:20:47Z"
-          }
-        ]
+        "articles": []
       },
       {
         "outlet": "business-standard.com",
         "articles": [
           {
-            "title": "Ex-Dipam secy Neeraj Kumar Gupta joins FACE board as independent director",
+            "title": "What to know about investing bonus in lump sum or staggered manner",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/finance/news/former-dipam-secretary-neeraj-kumar-gupta-joins-face-board-126122800606_1.html",
-            "published_at": "2026-12-28T09:52:50Z"
+            "url": "https://www.business-standard.com/finance/personal-finance/what-to-know-about-investing-bonus-in-lump-sum-or-staggered-manner-126122900508_1.html",
+            "published_at": "2026-12-29T08:38:58Z"
           },
           {
-            "title": "India's GDP growth seen at 7.5% in FY27, retail inflation at 5.3%: Ficci",
+            "title": "Mutual funds, stocks, gold: Getting the balance right in a portfolio",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/economy/news/india-s-gdp-growth-seen-at-7-5-in-fy27-retail-inflation-at-5-3-ficci-126122800527_1.html",
-            "published_at": "2026-12-28T09:52:46Z"
+            "url": "https://www.business-standard.com/finance/personal-finance/mutual-funds-stocks-gold-getting-the-balance-right-in-a-portfolio-126122900482_1.html",
+            "published_at": "2026-12-29T08:22:18Z"
           },
           {
-            "title": "Auto ancillary stocks Lumax, Sharda Motor, Gabriel India rally up to 9%",
+            "title": "Nifty PSU Bank tanks 2% amid cybersecurity woes; PNB, Canara Bank down 3%",
             "source": "Business Standard",
-            "url": "https://www.business-standard.com/markets/news/auto-ancillary-stocks-lumax-sharda-motor-gabriel-india-rally-up-to-9-126122800494_1.html",
-            "published_at": "2026-12-28T08:55:53Z"
+            "url": "https://www.business-standard.com/markets/news/nifty-psu-bank-tanks-2-amid-cybersecurity-woes-pnb-canara-bank-down-3-126122900468_1.html",
+            "published_at": "2026-12-29T08:21:51Z"
           }
         ]
       },
@@ -154,56 +147,56 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Gold price outlook 2027: Can prices hit ₹2 lakh per 10 grams after a record rally and sharp correction in 2026?",
+            "title": "Gold price in India vs global markets: Why Indian investors lost less | Explained",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-outlook-2027-can-prices-hit-2-lakh-per-10-grams-after-a-record-rally-and-sharp-correction-in-2026-11798457894487.html",
-            "published_at": "2026-12-28T11:47:38Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-price-in-india-vs-global-markets-why-indian-investors-lost-less-explained-11798538566063.html",
+            "published_at": "2026-12-29T10:46:26Z"
           },
           {
-            "title": "Kirloskar family dispute: Brothers move to oust Sanjay as KBL managing director",
+            "title": "Gold price outlook 2027: Prices could hit fresh record highs as US Fed runs out of room to raise interest rates",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/kirloskar-brothers-sanjay-kirloskar-md-reappointment-atul-rahul-kil-vote-11798453715270.html",
-            "published_at": "2026-12-28T11:37:46Z"
+            "url": "https://www.livemint.com/money/personal-finance/gold-price-outlook-2027-prices-could-hit-fresh-record-highs-as-us-fed-runs-out-of-room-to-raise-interest-rates-11798539840800.html",
+            "published_at": "2026-12-29T10:33:57Z"
           },
           {
-            "title": "Cyber fraud compensation from 1 January: When do customers get full refund, and who can claim ₹25,000? | Explained",
+            "title": "Tata Trusts to meet on January 4 after Maharashtra Charity Commissioner sets deadline to resolve disputes",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/cyber-fraud-compensation-from-1-january-when-do-customers-get-full-refund-and-who-can-claim-25-000-explained-11798448937734.html",
-            "published_at": "2026-12-28T09:45:33Z"
+            "url": "https://www.livemint.com/companies/news/tata-trusts-to-meet-on-january-4-after-maharashtra-charity-commissioner-sets-deadline-to-resolve-disputes-11798527920984.html",
+            "published_at": "2026-12-29T07:18:26Z"
           }
         ]
       }
     ],
     "stocks_in_news": [
       {
-        "symbol": "KBL",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Kirloskar family dispute: Brothers move to oust Sanjay as KBL managing director",
-        "url": "https://www.livemint.com/companies/news/kirloskar-brothers-sanjay-kirloskar-md-reappointment-atul-rahul-kil-vote-11798453715270.html"
+        "title": "Solar Industries bags ₹3,400-crore defence export orders",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/solar-industries-bags-3400-crore-defence-export-orders/article71868498.ece"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Fine Organic Industries among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
-        "url": "https://m.economictimes.com/markets/stocks/news/fine-organic-industries-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/new-highs/slideshow/137108343.cms"
+        "title": "tapetide-backtesting-sdk added to PyPI",
+        "url": "https://pypi.org/project/tapetide-backtesting-sdk/"
       },
       {
-        "symbol": "DLM",
+        "symbol": "BSE",
         "cap": "Large/Mid Cap",
-        "title": "Cyient DLM shares tumble 20%; hit lower circuit limit on Q3 FY27 revenue growth guidance cut",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/cyient-dlm-shares-tumble-20-hit-lower-circuit-limit-on-q3-fy27-revenue-growth-guidance-cut/article71864522.ece"
+        "title": "BSE to levy 15% additional margin on select equity derivatives from January 1",
+        "url": "https://www.thehindubusinessline.com/markets/bse-to-levy-15-additional-margin-on-select-equity-derivatives-from-january-1/article71868173.ece"
       },
       {
-        "symbol": "NEWS",
+        "symbol": "BSE",
         "cap": "Large/Mid Cap",
-        "title": "Auto ancillary stocks Lumax, Sharda Motor, Gabriel India rally up to 9%",
-        "url": "https://www.business-standard.com/markets/news/auto-ancillary-stocks-lumax-sharda-motor-gabriel-india-rally-up-to-9-126122800494_1.html"
+        "title": "Info Edge confirms Jeevansathi hit by cybersecurity incident; in BSE exchange filing company says: Incidents involved unauthorised access to certain systems and information pertaining to …",
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/info-edge-confirms-jeevansathi-hit-by-cybersecurity-incident-in-bse-exchange-filing-company-says-incidents-involved-unauthorised-access-to-certain-systems-and-information-pertaining-to-/articleshow/137133753.cms"
       },
       {
-        "symbol": "NEWS",
+        "symbol": "PSU",
         "cap": "Large/Mid Cap",
-        "title": "Bank of India shares fall 5% after cyber incident; bank flags data breach",
-        "url": "https://www.business-standard.com/markets/news/bank-of-india-shares-fall-5-after-cyber-incident-bank-flags-data-breach-126122800496_1.html"
+        "title": "Nifty PSU Bank tanks 2% amid cybersecurity woes; PNB, Canara Bank down 3%",
+        "url": "https://www.business-standard.com/markets/news/nifty-psu-bank-tanks-2-amid-cybersecurity-woes-pnb-canara-bank-down-3-126122900468_1.html"
       }
     ]
   }
