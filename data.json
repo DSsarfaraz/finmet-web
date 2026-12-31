@@ -1,84 +1,84 @@
 {
-  "updated_at": "2026-12-30T17:44:01.431Z",
+  "updated_at": "2026-12-31T11:45:34.252Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
-      "value": 25078.65,
-      "change_pct": -0.78
+      "value": 25309.9,
+      "change_pct": 0.92
     },
     "sensex": {
       "label": "SENSEX",
-      "value": 81642.69,
-      "change_pct": -0.66
+      "value": 82249.19,
+      "change_pct": 0.86
     },
     "crude": {
       "label": "CRUDE (WTI)",
-      "value": 76.89,
-      "change_pct": -5.41,
+      "value": 81.06,
+      "change_pct": 1.46,
       "unit": "USD/bbl"
     },
     "gold_inr": {
       "label": "GOLD (India, spot equiv.)",
-      "value": 106299,
-      "change_pct": -2.46,
+      "value": 107079,
+      "change_pct": -1.1,
       "unit": "INR/10g*"
     },
     "gold_usd": {
       "label": "GOLD (USD)",
-      "value": 3529.5,
-      "change_pct": -2.46,
+      "value": 3563.6,
+      "change_pct": -1.1,
       "unit": "USD/oz"
     }
   },
   "broad_indices": [
     {
       "symbol": "NIFTY MIDCAP 150",
-      "price": 22136.15,
-      "change_pct": -0.89
+      "price": 22297.65,
+      "change_pct": 0.73
     },
     {
       "symbol": "NIFTY SMALLCAP 100",
-      "price": 19259.55,
-      "change_pct": -1.94
+      "price": 19322.55,
+      "change_pct": 0.33
     }
   ],
   "sector_indices": [
     {
       "symbol": "NIFTY BANK",
-      "price": 62653.45,
-      "change_pct": -0.31
+      "price": 62959.55,
+      "change_pct": 0.49
     },
     {
       "symbol": "NIFTY IT",
-      "price": 31749.55,
-      "change_pct": -0.01
+      "price": 32097.05,
+      "change_pct": 1.09
     },
     {
       "symbol": "NIFTY AUTO",
-      "price": 27725.3,
-      "change_pct": -0.83
+      "price": 28129.65,
+      "change_pct": 1.46
     },
     {
       "symbol": "NIFTY FMCG",
-      "price": 46683,
-      "change_pct": -1.81
+      "price": 47206.85,
+      "change_pct": 1.12
     },
     {
       "symbol": "NIFTY METAL",
-      "price": 11060.25,
-      "change_pct": -2.24
+      "price": 11298.2,
+      "change_pct": 2.15
     }
   ],
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 48533.95,
-      "change_pct": 1.04
+      "price": 51015.4,
+      "change_pct": 2.16
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1563.4,
-      "change_pct": 1.77
+      "price": 1639.31,
+      "change_pct": 2.81
     }
   ],
   "news": {
@@ -86,6 +86,12 @@
       {
         "outlet": "bloomberg.com",
         "articles": [
+          {
+            "title": "India opens path to Tata listing vote by easing curbs on trusts",
+            "source": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-29/key-tata-trust-gets-regulator-nod-to-appoint-members-by-jan-15",
+            "published_at": "2026-12-30T09:33:20Z"
+          },
           {
             "title": "Bitcoin slips under $50,000 as China chip curbs dent appetite",
             "source": "Bloomberg",
@@ -97,12 +103,6 @@
             "source": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2026-12-28/india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fades",
             "published_at": "2026-12-28T03:45:38Z"
-          },
-          {
-            "title": "Gold drops as investors track impact of rising West Asia tensions",
-            "source": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-12-28/gold-edges-lower-as-investors-assess-rising-mideast-tensions",
-            "published_at": "2026-12-28T03:40:51Z"
           }
         ]
       },
@@ -118,7 +118,14 @@
     "indian": [
       {
         "outlet": "economictimes.indiatimes.com",
-        "articles": []
+        "articles": [
+          {
+            "title": "Suzlon Energy among 9 stocks hitting 52-week low; slipped up to 17% in a month",
+            "source": "Economictimes.com",
+            "url": "https://m.economictimes.com/markets/stocks/news/suzlon-energy-among-9-stocks-hitting-52-week-low-slipped-up-to-17-in-a-month/new-lows/slideshow/137168734.cms",
+            "published_at": "2026-12-30T11:18:16Z"
+          }
+        ]
       },
       {
         "outlet": "business-standard.com",
@@ -147,22 +154,22 @@
         "outlet": "livemint.com",
         "articles": [
           {
-            "title": "Gold price in India vs global markets: Why Indian investors lost less | Explained",
+            "title": "Best performing mutual funds in India in last 1 year, all top 5 schemes from healthcare sector | check returns in 2026",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-in-india-vs-global-markets-why-indian-investors-lost-less-explained-11798538566063.html",
-            "published_at": "2026-12-29T10:46:26Z"
+            "url": "https://www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html",
+            "published_at": "2026-12-30T11:01:30Z"
           },
           {
-            "title": "Gold price outlook 2027: Prices could hit fresh record highs as US Fed runs out of room to raise interest rates",
+            "title": "Yes Bank clears Sumitomo investment; Japanese lender to own 62% stake",
             "source": "Livemint",
-            "url": "https://www.livemint.com/money/personal-finance/gold-price-outlook-2027-prices-could-hit-fresh-record-highs-as-us-fed-runs-out-of-room-to-raise-interest-rates-11798539840800.html",
-            "published_at": "2026-12-29T10:33:57Z"
+            "url": "https://www.livemint.com/companies/news/yes-bank-smfg-smbc-sumitomo-investment-deal-majority-stake-open-offer-india-11798548416883.html",
+            "published_at": "2026-12-30T10:39:23Z"
           },
           {
-            "title": "Tata Trusts to meet on January 4 after Maharashtra Charity Commissioner sets deadline to resolve disputes",
+            "title": "Year-ender 2026: 6 key investment lessons and financial resolutions investors should follow to build wealth in 2027",
             "source": "Livemint",
-            "url": "https://www.livemint.com/companies/news/tata-trusts-to-meet-on-january-4-after-maharashtra-charity-commissioner-sets-deadline-to-resolve-disputes-11798527920984.html",
-            "published_at": "2026-12-29T07:18:26Z"
+            "url": "https://www.livemint.com/money/personal-finance/yearender-2026-6-key-investment-lessons-and-financial-resolutions-investors-should-follow-to-build-wealth-in-2027-11798618867561.html",
+            "published_at": "2026-12-30T08:54:14Z"
           }
         ]
       }
@@ -171,32 +178,32 @@
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Solar Industries bags ₹3,400-crore defence export orders",
-        "url": "https://www.thehindubusinessline.com/markets/stock-markets/solar-industries-bags-3400-crore-defence-export-orders/article71868498.ece"
+        "title": "Suzlon Energy among 9 stocks hitting 52-week low; slipped up to 17% in a month",
+        "url": "https://m.economictimes.com/markets/stocks/news/suzlon-energy-among-9-stocks-hitting-52-week-low-slipped-up-to-17-in-a-month/new-lows/slideshow/137168734.cms"
       },
       {
         "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "tapetide-backtesting-sdk added to PyPI",
-        "url": "https://pypi.org/project/tapetide-backtesting-sdk/"
+        "title": "Best performing mutual funds in India in last 1 year, all top 5 schemes from healthcare sector | check returns in 2026",
+        "url": "https://www.livemint.com/money/personal-finance/best-performing-mutual-funds-in-india-in-last-1-year-all-top-5-schemes-from-healthcare-sector-check-returns-in-2026-11798615764449.html"
       },
       {
         "symbol": "BSE",
         "cap": "Large/Mid Cap",
-        "title": "BSE to levy 15% additional margin on select equity derivatives from January 1",
-        "url": "https://www.thehindubusinessline.com/markets/bse-to-levy-15-additional-margin-on-select-equity-derivatives-from-january-1/article71868173.ece"
+        "title": "Sensex today | Stock Market Highlights: Sensex ends 635 pts down at 81,546, Nifty closes at 25,078; BSE, Shriram Finance lose most",
+        "url": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-highlights-30th-december-2026/article71869139.ece"
       },
       {
-        "symbol": "BSE",
+        "symbol": "HDFC",
         "cap": "Large/Mid Cap",
-        "title": "Info Edge confirms Jeevansathi hit by cybersecurity incident; in BSE exchange filing company says: Incidents involved unauthorised access to certain systems and information pertaining to …",
-        "url": "https://timesofindia.indiatimes.com/technology/tech-news/info-edge-confirms-jeevansathi-hit-by-cybersecurity-incident-in-bse-exchange-filing-company-says-incidents-involved-unauthorised-access-to-certain-systems-and-information-pertaining-to-/articleshow/137133753.cms"
+        "title": "HDFC Bank shares dip around 2%",
+        "url": "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-shares-dip-around-2/article71871943.ece"
       },
       {
-        "symbol": "PSU",
+        "symbol": "NEWS",
         "cap": "Large/Mid Cap",
-        "title": "Nifty PSU Bank tanks 2% amid cybersecurity woes; PNB, Canara Bank down 3%",
-        "url": "https://www.business-standard.com/markets/news/nifty-psu-bank-tanks-2-amid-cybersecurity-woes-pnb-canara-bank-down-3-126122900468_1.html"
+        "title": "Sensex falls 277 points, Nifty slips below 25,200 as markets reverse morning gains",
+        "url": "https://www.thehindubusinessline.com/markets/sensex-falls-277-points-nifty-slips-below-25200-as-markets-reverse-morning-gains/article71871841.ece"
       }
     ]
   }
