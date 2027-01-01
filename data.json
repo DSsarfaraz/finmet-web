@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T11:59:12.511Z",
+  "updated_at": "2027-01-01T16:56:21.287Z",
   "indices": {
     "nifty": {
       "label": "NIFTY 50",
@@ -72,13 +72,13 @@
   "crypto": [
     {
       "symbol": "BITCOIN",
-      "price": 49399.66,
-      "change_pct": 0.16
+      "price": 49066.2,
+      "change_pct": -0.52
     },
     {
       "symbol": "ETHEREUM",
-      "price": 1611.68,
-      "change_pct": 0.88
+      "price": 1613.7,
+      "change_pct": 1.01
     }
   ],
   "news": {
